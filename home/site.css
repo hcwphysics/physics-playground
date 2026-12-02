@@ -165,7 +165,11 @@ body[data-paused] .ground-hint { visibility: hidden; }
 }
 .book-list summary::-webkit-details-marker { display: none; }
 .book-list summary::after { content: '+'; margin-left: auto; font: 18px var(--mono); }
-.book-list details[open] > summary::after { content: '−'; }
+.book-list:has(details[open]) > details:not([open]), .book-return { display: none; }
+.book-list details[open] > summary::after { display: none; }
+.book-list details[open] .book-return {
+  display: inline; margin-left: auto; font: 500 13px/1.4 var(--chinese);
+}
 .book-list summary:hover, .book-list details[open] > summary { background: #edf1fb; }
 .book-list :focus-visible { outline-offset: -2px; }
 .book-number { font: 500 13px var(--mono); }
