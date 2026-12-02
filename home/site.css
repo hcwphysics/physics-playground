@@ -180,3 +180,6 @@ body[data-paused] .ground-hint { visibility: hidden; }
   .sheet[data-directory] .copy { align-items: start; padding-top: 12px; }
   .book-list { width: min(88vw, 470px); }
 }
+
+.dog-foreground { position: fixed; inset: 0 auto auto 0; z-index: 4; pointer-events: none; }
+body:not([data-animated]) .dog-foreground { display: none; }
