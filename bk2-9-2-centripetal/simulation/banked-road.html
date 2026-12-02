@@ -2,7 +2,10 @@
 <html lang="zh-Hant-HK">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1424" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>HKDSE 物理 Bk2 圓周運動：平路與傾斜彎道 3D 實驗室</title>
   <script type="importmap">
     {
@@ -36,23 +39,41 @@
       --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: var(--bg-app);
       color: var(--text-main);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+    }
+
+    button, .pick-btn, .mode-tab, .cam-btn, .dock-btn, .chip-toggle, .step-btn, .insp-tab {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
     /* Layout Shell */
     .app-shell {
       display: grid;
-      grid-template-rows: 56px 1fr;
+      grid-template-rows: calc(54px + env(safe-area-inset-top, 0px)) 1fr;
       height: 100vh;
+      height: 100dvh;
       width: 100vw;
     }
 
@@ -61,34 +82,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
+      padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
       background: linear-gradient(180deg, #121b2e 0%, #0d1424 100%);
       border-bottom: 1px solid var(--border);
-      gap: 12px;
+      gap: 10px;
       z-index: 30;
+      min-width: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .brand-badge {
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       color: #fff;
       font-weight: 800;
-      font-size: 12px;
-      padding: 4px 8px;
+      font-size: 11.5px;
+      padding: 4px 7px;
       border-radius: 7px;
       letter-spacing: 0.4px;
       white-space: nowrap;
+      flex-shrink: 0;
       box-shadow: 0 2px 10px rgba(14, 165, 233, 0.35);
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: 0.2px;
       white-space: nowrap;
@@ -110,6 +134,7 @@
       padding: 3px;
       border-radius: 10px;
       gap: 3px;
+      flex-shrink: 0;
     }
 
     .mode-tab {
@@ -117,15 +142,15 @@
       background: transparent;
       color: var(--text-sub);
       font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.18s ease;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
     }
 
@@ -151,16 +176,25 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .cam-group {
+    /* Floating Camera Switcher on 3D Stage (always accessible on Desktop & iPad) */
+    .stage-cam-bar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
       display: flex;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(11, 18, 34, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 2px;
+      border-radius: 10px;
+      padding: 3px;
       gap: 2px;
+      z-index: 16;
+      box-shadow: var(--shadow);
     }
 
     .cam-btn {
@@ -169,9 +203,9 @@
       color: var(--text-sub);
       font-family: var(--font-sans);
       font-size: 12px;
-      font-weight: 600;
-      padding: 5px 9px;
-      border-radius: 6px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
@@ -179,13 +213,14 @@
 
     .cam-btn:hover { color: var(--text-main); }
     .cam-btn.active {
-      background: rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.24);
       color: #7dd3fc;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4);
     }
 
     .icon-btn {
       border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.7);
+      background: rgba(30, 41, 59, 0.72);
       color: var(--text-main);
       border-radius: 8px;
       padding: 6px 10px;
@@ -193,30 +228,44 @@
       font-weight: 600;
       font-family: var(--font-sans);
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
       transition: all 0.15s ease;
       white-space: nowrap;
+      text-decoration: none;
     }
 
     .icon-btn:hover {
-      background: rgba(51, 65, 85, 0.9);
+      background: rgba(51, 65, 85, 0.92);
       border-color: var(--border-strong);
     }
 
     .icon-btn.active-on {
       border-color: rgba(56, 189, 248, 0.6);
       color: #7dd3fc;
-      background: rgba(14, 165, 233, 0.16);
+      background: rgba(14, 165, 233, 0.18);
     }
 
     /* Main Workspace Grid */
     .workspace {
       display: grid;
-      grid-template-columns: 1fr 430px;
-      height: calc(100vh - 56px);
+      grid-template-columns: 1fr 436px;
+      height: 100%;
+      min-height: 0;
       overflow: hidden;
+      transition: grid-template-columns 0.22s ease;
+    }
+
+    .workspace.panel-collapsed {
+      grid-template-columns: 1fr 0px;
+    }
+
+    .workspace.panel-collapsed .inspector {
+      opacity: 0;
+      pointer-events: none;
+      padding: 0;
+      border-left: none;
     }
 
     /* 3D Stage */
@@ -224,6 +273,8 @@
       position: relative;
       width: 100%;
       height: 100%;
+      min-width: 0;
+      min-height: 0;
       overflow: hidden;
       background: #0c1628;
     }
@@ -233,6 +284,7 @@
       height: 100%;
       display: block;
       outline: none;
+      touch-action: none;
     }
 
     /* 3D Floating Vector Labels */
@@ -263,22 +315,24 @@
     /* Top-left HUD Telemetry */
     .hud-telemetry {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 12px;
+      left: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       z-index: 12;
       pointer-events: none;
-      max-width: 310px;
+      width: 242px;
+      max-width: calc(100% - 24px);
     }
 
     .hud-pill {
-      background: rgba(11, 18, 34, 0.82);
-      backdrop-filter: blur(10px);
+      background: rgba(11, 18, 34, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       box-shadow: var(--shadow);
       pointer-events: auto;
     }
@@ -286,29 +340,107 @@
     .speed-readout {
       display: flex;
       align-items: baseline;
-      gap: 8px;
+      gap: 6px;
     }
 
     .speed-big {
       font-family: var(--font-mono);
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       line-height: 1;
       color: #fff;
     }
 
     .speed-unit {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-sub);
       font-weight: 600;
     }
 
     .speed-ms {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12px;
       color: #7dd3fc;
       margin-left: auto;
       font-weight: 600;
+    }
+
+    .hud-collapse-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-sub);
+      border-radius: 6px;
+      width: 22px;
+      height: 22px;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+    .hud-collapse-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.16); }
+
+    .hud-pill.compact .grip-bar-wrap,
+    .hud-pill.compact .fric-dir-hint {
+      display: none;
+    }
+
+    /* Mission Floating Banner on 3D Stage (sits cleanly below camera pill) */
+    .mission-banner {
+      position: absolute;
+      top: 56px;
+      right: 12px;
+      width: 300px;
+      max-width: calc(100% - 24px);
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      z-index: 15;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .mission-banner.show { display: block; }
+
+    .mission-banner.collapsed .mission-desc,
+    .mission-banner.collapsed .mission-progress-wrap,
+    .mission-banner.collapsed .mission-status-text {
+      display: none;
+    }
+
+    .mission-banner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .mission-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Desktop Keyboard Shortcut Hint */
+    .kbd-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      font-size: 11px;
+      color: rgba(203, 213, 225, 0.72);
+      background: rgba(11, 18, 34, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(8px);
+      padding: 5px 10px;
+      border-radius: 8px;
+      z-index: 10;
+      pointer-events: none;
+      font-family: var(--font-mono), var(--font-sans);
     }
 
     .status-row {
@@ -394,31 +526,6 @@
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    /* Mission Floating Banner on 3D Stage */
-    .mission-banner {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 340px;
-      background: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 13px;
-      padding: 12px 14px;
-      z-index: 15;
-      box-shadow: var(--shadow);
-      display: none;
-    }
-
-    .mission-banner.show { display: block; }
-
-    .mission-banner-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
     }
 
     .mission-tag {
@@ -571,25 +678,83 @@
       color: #e0f2fe;
     }
 
-    /* Right Inspector Panel */
+    /* Right Inspector Panel (Pinned FBD Top + Tabbed Scrollable Body) */
     .inspector {
       background: var(--bg-panel);
       border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      padding: 10px 12px max(12px, env(safe-area-inset-bottom, 0px));
+      gap: 9px;
+      transition: opacity 0.18s ease;
+    }
+
+    .inspector-fbd-pin {
+      flex: 0 0 auto;
+    }
+
+    .inspector-tabs {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .insp-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .insp-tab:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.04); }
+    .insp-tab.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(37, 99, 235, 0.28));
+      color: #e0f2fe;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
+    .insp-tab-fbd-only { display: none; }
+
+    .inspector-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
-      padding: 12px 14px 20px;
-      gap: 12px;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
       scrollbar-width: thin;
       scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
     }
+
+    .insp-pane { display: none; flex-direction: column; gap: 10px; }
+    .insp-pane.active { display: flex; }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 11px 12px;
     }
 
     .card-header {
@@ -619,7 +784,7 @@
     .fbd-canvas-box {
       position: relative;
       width: 100%;
-      height: 224px;
+      height: 204px;
       border-radius: 10px;
       overflow: hidden;
       background: radial-gradient(circle at 50% 25%, #162238 0%, #0b1220 100%);
@@ -767,26 +932,74 @@
       cursor: not-allowed;
     }
 
+    .slider-stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      flex: 0 0 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-main);
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: all 0.12s ease;
+    }
+
+    .step-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
     input[type="range"] {
+      flex: 1 1 auto;
       width: 100%;
       appearance: none;
-      height: 6px;
+      -webkit-appearance: none;
+      height: 7px;
       border-radius: 99px;
-      background: rgba(148, 163, 184, 0.22);
+      background: rgba(148, 163, 184, 0.25);
       outline: none;
       cursor: pointer;
+      touch-action: none;
     }
 
     input[type="range"]::-webkit-slider-thumb {
       appearance: none;
-      width: 16px;
-      height: 16px;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #38bdf8;
       border: 2px solid #0f172a;
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
       cursor: pointer;
       transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+      cursor: pointer;
     }
 
     input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
@@ -1121,24 +1334,97 @@
       margin-bottom: 14px;
     }
 
-    /* Responsive adjustments for tablets / smaller projector resolutions */
-    @media (max-width: 1024px) {
-      .workspace {
-        grid-template-columns: 1fr 370px;
-      }
+    /* Touch devices (iPad / Tablets): bigger hit targets & comfortable sliders */
+    @media (pointer: coarse) {
+      .kbd-hint { display: none; }
+      .mode-tab { padding: 7px 12px; font-size: 13px; }
+      .cam-btn { padding: 7px 11px; font-size: 12.5px; }
+      .dock-btn { padding: 9px 14px; font-size: 13px; }
+      .icon-btn { padding: 7px 11px; min-height: 36px; }
+      .chip-toggle { padding: 6px 11px; font-size: 12px; }
+      .quick-mini-btn { padding: 4px 9px; font-size: 11.5px; }
+      .pick-btn { padding: 9px 6px; }
+      .insp-tab { padding: 9px 8px; font-size: 12.5px; }
+      .step-btn { flex: 0 0 36px; height: 36px; font-size: 18px; border-radius: 9px; }
+      input[type="range"] { height: 9px; }
+      input[type="range"]::-webkit-slider-thumb { width: 25px; height: 25px; }
+      input[type="range"]::-moz-range-thumb { width: 25px; height: 25px; }
+    }
+
+    /* Hide desktop keyboard hint below 1200px */
+    @media (max-width: 1199px) {
+      .kbd-hint { display: none; }
       .brand-title span { display: none; }
     }
 
-    @media (max-width: 820px) {
+    /* iPad Landscape & Compact Laptops (901px – 1180px) */
+    @media (max-width: 1180px) and (min-width: 901px) {
+      .workspace {
+        grid-template-columns: 1fr 376px;
+      }
+      .fbd-canvas-box { height: 178px; }
+      .hud-telemetry { width: 214px; }
+      .speed-big { font-size: 22px; }
+      .mission-banner { width: 268px; }
+      .brand-title { font-size: 13.5px; }
+    }
+
+    /* Short Landscape Screens (e.g. 1024×768 iPad / 1366×768 projector) */
+    @media (max-height: 790px) and (min-width: 901px) {
+      .fbd-canvas-box { height: 168px; }
+      .inspector { padding: 8px 10px; gap: 7px; }
+      .card { padding: 9px 10px; }
+      .control-row { margin-bottom: 8px; }
+    }
+
+    /* iPad Portrait & Narrow Screens (≤ 900px) */
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-rows: calc(52px + env(safe-area-inset-top, 0px)) 1fr;
+      }
+      .brand-title { display: none; }
+      #btnTogglePanel { display: none; }
+
       .workspace {
         grid-template-columns: 1fr;
-        grid-template-rows: 52vh 1fr;
+        grid-template-rows: 47% 53%;
       }
+      .workspace.panel-collapsed {
+        grid-template-columns: 1fr;
+        grid-template-rows: 47% 53%;
+      }
+
       .inspector {
         border-left: none;
-        border-top: 1px solid var(--border);
+        border-top: 1px solid var(--border-strong);
+        padding: 8px max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+        gap: 8px;
       }
-      .cam-group { display: none; }
+
+      /* On Portrait, move FBD into its own spacious tab instead of pinning */
+      .inspector-fbd-pin { display: none; }
+      .inspector-fbd-pin.portrait-active { display: block; flex: 1 1 auto; overflow-y: auto; }
+      .inspector-fbd-pin.portrait-active .fbd-canvas-box { height: 220px; }
+      .inspector-scroll.portrait-hidden { display: none; }
+      .insp-tab-fbd-only { display: inline-flex; }
+
+      .hud-telemetry { width: 196px; top: 10px; left: 10px; }
+      .speed-big { font-size: 21px; }
+      .hud-pill { padding: 7px 10px; }
+      .stage-cam-bar { top: 10px; right: 10px; }
+      .cam-btn { padding: 5px 8px; font-size: 11.5px; }
+      .mission-banner { top: 50px; right: 10px; width: 248px; padding: 8px 10px; }
+      .stage-dock { bottom: 10px; gap: 5px; padding: 5px 7px; max-width: calc(100% - 16px); }
+      .dock-btn { padding: 7px 9px; font-size: 11.5px; gap: 4px; }
+      .dock-btn .btn-long { display: none; }
+      .dock-divider { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .mode-tab { padding: 6px 8px; font-size: 11.5px; }
+      .topbar { gap: 6px; padding: env(safe-area-inset-top, 0px) 8px 0; }
+      .brand-badge { display: none; }
+      #btnFullscreen { display: none; }
     }
   </style>
 </head>
@@ -1147,30 +1433,26 @@
     <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand">
-        <a href="../../index.html#simulations" class="icon-btn" style="text-decoration:none; padding:4px 8px;" title="返回 Physics Playground 目錄">← 目錄</a>
-        <div class="brand-badge">HKDSE Bk2</div>
-        <div class="brand-title">圓周運動：平路與傾斜彎道 3D 實驗室<span>Flat &amp; Banked Road Lab</span></div>
+        <a href="../../index.html#simulations" class="icon-btn" style="padding:5px 8px;" title="返回 Physics Playground 目錄">← 目錄</a>
+        <div class="brand-badge">9.2</div>
+        <div class="brand-title">平路與傾斜彎道 3D 實驗室<span>HKDSE Circular Motion</span></div>
       </div>
 
       <nav class="mode-tabs" aria-label="模式切換">
-        <button class="mode-tab active" id="tabSandbox">🧪 自由實驗室</button>
-        <button class="mode-tab" id="tabMissions">🏆 工程師挑戰 <span class="badge-count" id="missionBadge">0/5</span></button>
-        <button class="mode-tab" id="tabPOE">💡 課堂 POE 提問</button>
+        <button class="mode-tab active" id="tabSandbox">🧪 自由實驗</button>
+        <button class="mode-tab" id="tabMissions">🏆 挑戰 <span class="badge-count" id="missionBadge">0/5</span></button>
+        <button class="mode-tab" id="tabPOE">💡 POE 提問</button>
       </nav>
 
       <div class="topbar-actions">
-        <div class="cam-group" title="切換 3D 鏡頭視角">
-          <button class="cam-btn active" data-cam="chase">追焦</button>
-          <button class="cam-btn" data-cam="top">俯視</button>
-          <button class="cam-btn" data-cam="rear">車尾橫切</button>
-          <button class="cam-btn" data-cam="free">自由</button>
-        </div>
-        <button class="icon-btn" id="btnSound" title="音效開關">🔇 靜音</button>
+        <button class="icon-btn" id="btnTogglePanel" title="收合／展開右側面板">◧ 面板</button>
+        <button class="icon-btn" id="btnFullscreen" title="全螢幕演示">⛶ 全螢幕</button>
+        <button class="icon-btn" id="btnSound" title="音效開關">🔇</button>
       </div>
     </header>
 
     <!-- MAIN WORKSPACE -->
-    <main class="workspace">
+    <main class="workspace" id="workspace">
       <!-- 3D THREE.JS VIEWPORT -->
       <section class="stage-wrap" id="stageWrap">
         <canvas id="threeCanvas"></canvas>
@@ -1178,11 +1460,12 @@
 
         <!-- Top-left Telemetry HUD -->
         <div class="hud-telemetry">
-          <div class="hud-pill">
+          <div class="hud-pill" id="hudPill">
             <div class="speed-readout">
               <div class="speed-big" id="hudSpeedKmh">60.0</div>
               <div class="speed-unit">km/h</div>
               <div class="speed-ms" id="hudSpeedMs">16.7 m/s</div>
+              <button class="hud-collapse-btn" id="btnHudCompact" title="精簡／展開儀錶">▾</button>
             </div>
             <div class="status-row">
               <div class="status-badge safe" id="hudStatusBadge">● 安全抓地過彎</div>
@@ -1200,11 +1483,22 @@
           </div>
         </div>
 
+        <!-- Floating Camera Switcher (always accessible on Desktop & iPad) -->
+        <div class="stage-cam-bar" role="group" aria-label="切換 3D 鏡頭視角">
+          <button class="cam-btn active" data-cam="chase">追焦</button>
+          <button class="cam-btn" data-cam="top">俯視</button>
+          <button class="cam-btn" data-cam="rear">橫切</button>
+          <button class="cam-btn" data-cam="free">自由</button>
+        </div>
+
         <!-- Mission Active Banner -->
         <aside class="mission-banner" id="missionBanner">
           <div class="mission-banner-head">
             <span class="mission-tag" id="mbTag">LEVEL 1</span>
-            <button class="quick-mini-btn" id="mbRetry">重新測試</button>
+            <div class="mission-banner-actions">
+              <button class="quick-mini-btn" id="mbRetry">重試</button>
+              <button class="hud-collapse-btn" id="mbCollapse" title="摺疊／展開任務說明">−</button>
+            </div>
           </div>
           <div class="mission-title" id="mbTitle">黑雨大帽山急彎</div>
           <div class="mission-desc" id="mbDesc">說明文字</div>
@@ -1220,152 +1514,187 @@
         <!-- Toast feedback -->
         <div class="stage-toast" id="stageToast"></div>
 
+        <!-- Desktop Keyboard Shortcut Hint -->
+        <div class="kbd-hint">Space 試車 · R 重置 · 1–4 鏡頭 · S 慢動作 · F 受力圖</div>
+
         <!-- Bottom Dock -->
         <div class="stage-dock">
           <button class="dock-btn primary" id="btnPlay">▶ 開始試車</button>
-          <button class="dock-btn" id="btnReset">↺ 重置</button>
-          <button class="dock-btn" id="btnSlowMo">🐢 慢動作 0.3×</button>
+          <button class="dock-btn" id="btnReset">↺<span class="btn-long"> 重置</span></button>
+          <button class="dock-btn" id="btnSlowMo">🐢<span class="btn-long"> 慢動作</span> 0.3×</button>
           <div class="dock-divider"></div>
-          <button class="dock-btn active" id="btnVec3D">↗ 3D 受力箭嘴</button>
-          <button class="dock-btn active" id="btnTrail">◌ 顯示軌跡對比</button>
+          <button class="dock-btn active" id="btnVec3D">↗<span class="btn-long"> 3D </span>箭嘴</button>
+          <button class="dock-btn active" id="btnTrail">◌ 軌跡<span class="btn-long">對比</span></button>
         </div>
       </section>
 
       <!-- RIGHT INSPECTOR -->
-      <aside class="inspector">
-        <!-- Mission Selector Card (visible only in Mission mode) -->
-        <section class="card" id="missionListCard" style="display: none;">
+      <aside class="inspector" id="inspector">
+        <!-- Pinned Top: 2D Cross-Section & FBD Card (becomes tab in Portrait) -->
+        <section class="card inspector-fbd-pin" id="fbdPinCard">
           <div class="card-header">
-            <div class="card-title">🏆 彎道工程師 5 大關卡 <span class="en">Missions</span></div>
-          </div>
-          <div class="mission-list" id="missionList"></div>
-        </section>
-
-        <!-- 2D Cross-Section & FBD Card -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title">📐 車尾橫切面 &amp; 受力分析圖 <span class="en">Rear FBD</span></div>
+            <div class="card-title">📐 車尾橫切面 &amp; 受力圖 <span class="en">Rear FBD</span></div>
           </div>
           <div class="fbd-canvas-box">
             <canvas id="fbdCanvas"></canvas>
           </div>
           <div class="fbd-toggles">
-            <button class="chip-toggle on" id="togFBD">受力箭嘴 FBD</button>
+            <button class="chip-toggle on" id="togFBD">受力箭嘴</button>
             <button class="chip-toggle on" id="togComp">水平/垂直分量</button>
-            <button class="chip-toggle" id="togNet">合力 F_net &amp; ac</button>
-            <button class="chip-toggle" id="togWhyHoriz">💡 點解水平分解？</button>
+            <button class="chip-toggle" id="togNet">合力 &amp; ac</button>
+            <button class="chip-toggle" id="togWhyHoriz">💡 為何水平分解?</button>
           </div>
           <div class="fbd-note" id="whyHorizNote">
             <strong>DSE 防錯重點：</strong>普通斜面題物體沿斜面加速，所以沿斜面分解重力；但<strong>傾斜彎道</strong>的圓周軌跡是<strong>水平的</strong>，向心加速度 a<sub>c</sub> 指向水平圓心 O，因此必須把 <strong>正向力 R（及摩擦力 f）分解為水平與垂直分量</strong>！
           </div>
         </section>
 
-        <!-- Parameters Card -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title">🎛️ 實驗參數控制 <span class="en">Controls</span></div>
-            <button class="quick-mini-btn" id="btnDualTest" style="display:none;">🚀 測試雙車通關</button>
+        <!-- Inspector Section Switcher Tabs -->
+        <div class="inspector-tabs" role="tablist" aria-label="面板分頁">
+          <button class="insp-tab active" data-pane="controls">🎛️ 控制</button>
+          <button class="insp-tab insp-tab-fbd-only" data-pane="fbd">📐 受力圖</button>
+          <button class="insp-tab" data-pane="analytics">📈 圖表公式</button>
+          <button class="insp-tab" data-pane="missions" id="inspTabMissions">🏆 關卡</button>
+        </div>
+
+        <!-- Scrollable Body Panes -->
+        <div class="inspector-scroll" id="inspectorScroll">
+          <!-- PANE 1: Controls -->
+          <div class="insp-pane active" id="paneControls">
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">🎛️ 實驗參數控制 <span class="en">Controls</span></div>
+                <button class="quick-mini-btn" id="btnDualTest" style="display:none;">🚀 測試雙車通關</button>
+              </div>
+
+              <!-- Vehicle Picker -->
+              <div class="picker-grid" id="vehiclePicker">
+                <button class="pick-btn active" data-vehicle="sports">
+                  <span class="pick-icon">🏎️</span>
+                  <span class="pick-name">跑車 AE86</span>
+                  <span class="pick-sub">1,000 kg</span>
+                </button>
+                <button class="pick-btn" data-vehicle="minibus">
+                  <span class="pick-icon">🚐</span>
+                  <span class="pick-name">香港紅 Van</span>
+                  <span class="pick-sub">2,500 kg</span>
+                </button>
+                <button class="pick-btn" data-vehicle="bus">
+                  <span class="pick-icon">🚌</span>
+                  <span class="pick-name">雙層巴士</span>
+                  <span class="pick-sub">15,000 kg</span>
+                </button>
+              </div>
+
+              <!-- Weather Picker -->
+              <div class="picker-grid" id="weatherPicker">
+                <button class="pick-btn active" data-weather="dry">
+                  <span class="pick-icon">☀️</span>
+                  <span class="pick-name">晴天乾地</span>
+                  <span class="pick-sub">μ = 0.80</span>
+                </button>
+                <button class="pick-btn" data-weather="rain">
+                  <span class="pick-icon">🌧️</span>
+                  <span class="pick-name">黑雨濕地</span>
+                  <span class="pick-sub">μ = 0.35</span>
+                </button>
+                <button class="pick-btn" data-weather="ice">
+                  <span class="pick-icon">❄️</span>
+                  <span class="pick-name">極滑冰面</span>
+                  <span class="pick-sub">μ = 0.00</span>
+                </button>
+              </div>
+
+              <!-- Speed Slider + Steppers -->
+              <div class="control-row">
+                <div class="control-head">
+                  <span class="control-label">車速 v <button class="quick-mini-btn" id="btnIdealSpeed" title="跳至零摩擦力理想車速">理想速度 v₀</button></span>
+                  <span class="control-val" id="valSpeed">60 km/h (16.7 m/s)</span>
+                </div>
+                <div class="slider-stepper-row">
+                  <button class="step-btn" data-step-target="slSpeed" data-step-delta="-2" aria-label="減慢車速">−</button>
+                  <input type="range" id="slSpeed" min="0" max="180" step="1" value="60" />
+                  <button class="step-btn" data-step-target="slSpeed" data-step-delta="2" aria-label="加快車速">+</button>
+                </div>
+                <div class="range-hints"><span>0 km/h</span><span id="hintSafeRange">安全上限: 78.1 km/h</span><span>180 km/h</span></div>
+              </div>
+
+              <!-- Bank Angle Slider + Steppers -->
+              <div class="control-row">
+                <div class="control-head">
+                  <span class="control-label">路面傾角 θ <button class="quick-mini-btn" id="btnFlatRoad">平路 0°</button></span>
+                  <span class="control-val" id="valAngle">0.0° (平路)</span>
+                </div>
+                <div class="slider-stepper-row">
+                  <button class="step-btn" data-step-target="slAngle" data-step-delta="-0.5" aria-label="減少傾角">−</button>
+                  <input type="range" id="slAngle" min="0" max="35" step="0.5" value="0" />
+                  <button class="step-btn" data-step-target="slAngle" data-step-delta="0.5" aria-label="增加傾角">+</button>
+                </div>
+                <div class="range-hints"><span>0° 平路</span><span>15° 公路</span><span>35° 賽道</span></div>
+              </div>
+
+              <!-- Radius Slider + Steppers -->
+              <div class="control-row">
+                <div class="control-head">
+                  <span class="control-label">彎道半徑 r</span>
+                  <span class="control-val" id="valRadius">60 m</span>
+                </div>
+                <div class="slider-stepper-row">
+                  <button class="step-btn" data-step-target="slRadius" data-step-delta="-5" aria-label="縮小半徑">−</button>
+                  <input type="range" id="slRadius" min="30" max="150" step="5" value="60" />
+                  <button class="step-btn" data-step-target="slRadius" data-step-delta="5" aria-label="加大半徑">+</button>
+                </div>
+                <div class="range-hints"><span>30 m 急彎</span><span>90 m</span><span>150 m 大彎</span></div>
+              </div>
+
+              <!-- Friction Slider + Steppers -->
+              <div class="control-row">
+                <div class="control-head">
+                  <span class="control-label">靜摩擦係數 μ</span>
+                  <span class="control-val" id="valMu">0.80</span>
+                </div>
+                <div class="slider-stepper-row">
+                  <button class="step-btn" data-step-target="slMu" data-step-delta="-0.05" aria-label="減少摩擦係數">−</button>
+                  <input type="range" id="slMu" min="0" max="1" step="0.01" value="0.80" />
+                  <button class="step-btn" data-step-target="slMu" data-step-delta="0.05" aria-label="增加摩擦係數">+</button>
+                </div>
+                <div class="range-hints"><span>0.00 純冰</span><span>0.35 濕地</span><span>1.00 熱熔胎</span></div>
+              </div>
+            </section>
           </div>
 
-          <!-- Vehicle Picker -->
-          <div class="picker-grid" id="vehiclePicker">
-            <button class="pick-btn active" data-vehicle="sports">
-              <span class="pick-icon">🏎️</span>
-              <span class="pick-name">跑車 AE86</span>
-              <span class="pick-sub">1,000 kg</span>
-            </button>
-            <button class="pick-btn" data-vehicle="minibus">
-              <span class="pick-icon">🚐</span>
-              <span class="pick-name">香港紅 Van</span>
-              <span class="pick-sub">2,500 kg</span>
-            </button>
-            <button class="pick-btn" data-vehicle="bus">
-              <span class="pick-icon">🚌</span>
-              <span class="pick-name">雙層巴士</span>
-              <span class="pick-sub">15,000 kg</span>
-            </button>
+          <!-- PANE 2: Graph + DSE Formulas combined (zero nested tabs!) -->
+          <div class="insp-pane" id="paneAnalytics">
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">📈 摩擦力–車速關係圖 <span class="en">f–v Graph</span></div>
+              </div>
+              <div class="graph-box">
+                <canvas id="graphCanvas"></canvas>
+              </div>
+              <div style="font-size: 11px; color: var(--text-sub); margin-top: 6px; line-height: 1.45;">
+                正值（+f）代表摩擦力<strong>指向圓心／沿斜面向下</strong>；負值（−f）代表<strong>沿斜面向上</strong>防止下滑。藍色陰影為安全區。
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">📝 HKDSE 即時公式與數據 <span class="en">Live Equations</span></div>
+              </div>
+              <div class="formula-grid" id="formulaGrid"></div>
+            </section>
           </div>
 
-          <!-- Weather Picker -->
-          <div class="picker-grid" id="weatherPicker">
-            <button class="pick-btn active" data-weather="dry">
-              <span class="pick-icon">☀️</span>
-              <span class="pick-name">晴天乾地</span>
-              <span class="pick-sub">μ = 0.80</span>
-            </button>
-            <button class="pick-btn" data-weather="rain">
-              <span class="pick-icon">🌧️</span>
-              <span class="pick-name">黑雨濕地</span>
-              <span class="pick-sub">μ = 0.35</span>
-            </button>
-            <button class="pick-btn" data-weather="ice">
-              <span class="pick-icon">❄️</span>
-              <span class="pick-name">極滑冰面</span>
-              <span class="pick-sub">μ = 0.00</span>
-            </button>
+          <!-- PANE 3: 5 Gamified Missions -->
+          <div class="insp-pane" id="paneMissions">
+            <section class="card" id="missionListCard">
+              <div class="card-header">
+                <div class="card-title">🏆 彎道工程師 5 大關卡 <span class="en">Missions</span></div>
+              </div>
+              <div class="mission-list" id="missionList"></div>
+            </section>
           </div>
-
-          <!-- Speed Slider -->
-          <div class="control-row">
-            <div class="control-head">
-              <span class="control-label">車速 v <button class="quick-mini-btn" id="btnIdealSpeed" title="跳至零摩擦力理想車速">設為理想車速 v₀</button></span>
-              <span class="control-val" id="valSpeed">60.0 km/h (16.7 m/s)</span>
-            </div>
-            <input type="range" id="slSpeed" min="0" max="180" step="1" value="60" />
-            <div class="range-hints"><span>0 km/h</span><span id="hintSafeRange">安全上限: 78.3 km/h</span><span>180 km/h</span></div>
-          </div>
-
-          <!-- Bank Angle Slider -->
-          <div class="control-row">
-            <div class="control-head">
-              <span class="control-label">路面傾角 θ <button class="quick-mini-btn" id="btnFlatRoad">平路 0°</button></span>
-              <span class="control-val" id="valAngle">0.0° (平路)</span>
-            </div>
-            <input type="range" id="slAngle" min="0" max="35" step="0.5" value="0" />
-            <div class="range-hints"><span>0° 平路</span><span>15° 公路</span><span>35° 賽道</span></div>
-          </div>
-
-          <!-- Radius Slider -->
-          <div class="control-row">
-            <div class="control-head">
-              <span class="control-label">彎道半徑 r</span>
-              <span class="control-val" id="valRadius">60 m</span>
-            </div>
-            <input type="range" id="slRadius" min="30" max="150" step="5" value="60" />
-            <div class="range-hints"><span>30 m 急彎</span><span>90 m</span><span>150 m 大彎</span></div>
-          </div>
-
-          <!-- Friction Slider -->
-          <div class="control-row">
-            <div class="control-head">
-              <span class="control-label">靜摩擦係數 μ</span>
-              <span class="control-val" id="valMu">0.80</span>
-            </div>
-            <input type="range" id="slMu" min="0" max="1" step="0.01" value="0.80" />
-            <div class="range-hints"><span>0.00 純冰</span><span>0.35 濕地</span><span>1.00 熱熔胎</span></div>
-          </div>
-        </section>
-
-        <!-- Graph & DSE Formula Tabs -->
-        <section class="card">
-          <div class="subtabs">
-            <button class="subtab active" data-subtab="graph">📈 摩擦力–車速圖 (f–v)</button>
-            <button class="subtab" data-subtab="formula">📝 DSE 公式與實時數據</button>
-          </div>
-
-          <div id="panelGraph">
-            <div class="graph-box">
-              <canvas id="graphCanvas"></canvas>
-            </div>
-            <div style="font-size: 11px; color: var(--text-sub); margin-top: 6px; line-height: 1.45;">
-              正值（+f）代表摩擦力<strong>指向圓心／沿斜面向下</strong>；負值（−f）代表摩擦力<strong>沿斜面向上</strong>防止下滑。藍色陰影為安全區。
-            </div>
-          </div>
-
-          <div id="panelFormula" style="display: none;">
-            <div class="formula-grid" id="formulaGrid"></div>
-          </div>
-        </section>
+        </div>
       </aside>
     </main>
   </div>
@@ -3553,10 +3882,48 @@
       el.btnFlatRoad.disabled = !!locks.angleDeg;
       el.slSpeed.disabled = !!locks.speedKmh;
       el.btnIdealSpeed.disabled = !!locks.speedKmh;
+      // Sync stepper button disabled states with their paired sliders
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        const targetSlider = document.getElementById(btn.dataset.stepTarget);
+        if (targetSlider) btn.disabled = targetSlider.disabled;
+      });
+    }
+
+    let activeInspectorPane = 'controls';
+    const fbdPinCard = document.getElementById('fbdPinCard');
+    const inspectorScroll = document.getElementById('inspectorScroll');
+
+    function setInspectorPane(pane) {
+      const isPortrait = window.innerWidth <= 900;
+      if (!isPortrait && pane === 'fbd') pane = 'controls';
+      activeInspectorPane = pane;
+
+      document.querySelectorAll('.insp-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.pane === pane);
+      });
+
+      if (isPortrait && pane === 'fbd') {
+        fbdPinCard.classList.add('portrait-active');
+        inspectorScroll.classList.add('portrait-hidden');
+      } else {
+        fbdPinCard.classList.remove('portrait-active');
+        inspectorScroll.classList.remove('portrait-hidden');
+        document.getElementById('paneControls').classList.toggle('active', pane === 'controls');
+        document.getElementById('paneAnalytics').classList.toggle('active', pane === 'analytics');
+        document.getElementById('paneMissions').classList.toggle('active', pane === 'missions');
+      }
+
+      requestAnimationFrame(() => {
+        const phys = computePhysics(state.params);
+        drawFBD(phys);
+        drawGraph(phys);
+      });
     }
 
     function renderMissionList() {
       el.missionBadge.textContent = `${state.completedMissions.size}/${MISSIONS.length}`;
+      const inspTabM = document.getElementById('inspTabMissions');
+      if (inspTabM) inspTabM.textContent = `🏆 關卡 ${state.completedMissions.size}/${MISSIONS.length}`;
       el.missionList.innerHTML = MISSIONS.map((m, idx) => {
         const done = state.completedMissions.has(idx);
         const active = state.mode === 'mission' && state.activeMissionIdx === idx;
@@ -3593,7 +3960,8 @@
 
       // Update Mission Banner
       el.missionBanner.classList.add('show');
-      el.missionListCard.style.display = 'block';
+      el.missionBanner.classList.remove('collapsed');
+      document.getElementById('mbCollapse').textContent = '−';
       el.mbTag.textContent = m.tag;
       el.mbTitle.textContent = m.title;
       el.mbDesc.textContent = m.desc;
@@ -3604,6 +3972,7 @@
 
       el.tabSandbox.classList.remove('active');
       el.tabMissions.classList.add('active');
+      setInspectorPane('controls');
       renderMissionList();
       updateAllUI();
 
@@ -3679,11 +4048,11 @@
       state.running = false;
       state.dualTestPhase = 0;
       el.missionBanner.classList.remove('show');
-      el.missionListCard.style.display = 'none';
       el.btnDualTest.style.display = 'none';
       el.tabSandbox.classList.add('active');
       el.tabMissions.classList.remove('active');
       applyControlLocks({});
+      setInspectorPane('controls');
       resetCarPosition();
       updateAllUI();
     }
@@ -3789,9 +4158,112 @@
 
     el.btnSound.addEventListener('click', () => {
       const on = soundFX.toggle();
-      el.btnSound.textContent = on ? '🔊 音效開' : '🔇 靜音';
+      el.btnSound.textContent = on ? '🔊' : '🔇';
       el.btnSound.classList.toggle('active-on', on);
       if (on) soundFX.playBeep(620, 0.08);
+    });
+
+    // Panel collapse toggle (Desktop & iPad Landscape full-width 3D view)
+    const workspaceEl = document.getElementById('workspace');
+    const btnTogglePanel = document.getElementById('btnTogglePanel');
+    btnTogglePanel.addEventListener('click', () => {
+      const collapsed = workspaceEl.classList.toggle('panel-collapsed');
+      btnTogglePanel.classList.toggle('active-on', collapsed);
+      btnTogglePanel.textContent = collapsed ? '◨ 展開面板' : '◧ 面板';
+      setTimeout(handleResize, 240);
+    });
+
+    // Fullscreen toggle (gracefully hidden if unsupported on older iOS)
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const docEl = document.documentElement;
+    const canFullscreen = Boolean(docEl.requestFullscreen || docEl.webkitRequestFullscreen);
+    if (!canFullscreen) {
+      btnFullscreen.style.display = 'none';
+    } else {
+      btnFullscreen.addEventListener('click', () => {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (!isFs) {
+          (docEl.requestFullscreen || docEl.webkitRequestFullscreen).call(docEl);
+        } else {
+          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        }
+      });
+      const syncFsBtn = () => {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        btnFullscreen.textContent = isFs ? '✕ 退出' : '⛶ 全螢幕';
+        btnFullscreen.classList.toggle('active-on', isFs);
+        setTimeout(handleResize, 120);
+      };
+      document.addEventListener('fullscreenchange', syncFsBtn);
+      document.addEventListener('webkitfullscreenchange', syncFsBtn);
+    }
+
+    // Telemetry compact toggle & Mission banner collapse toggle
+    const hudPill = document.getElementById('hudPill');
+    const btnHudCompact = document.getElementById('btnHudCompact');
+    btnHudCompact.addEventListener('click', () => {
+      const compact = hudPill.classList.toggle('compact');
+      btnHudCompact.textContent = compact ? '▸' : '▾';
+    });
+
+    const mbCollapse = document.getElementById('mbCollapse');
+    mbCollapse.addEventListener('click', () => {
+      const collapsed = el.missionBanner.classList.toggle('collapsed');
+      mbCollapse.textContent = collapsed ? '+' : '−';
+    });
+
+    // Inspector Tabs (Controls | FBD [portrait] | Analytics | Missions)
+    document.querySelectorAll('.insp-tab').forEach(tab => {
+      tab.addEventListener('click', () => setInspectorPane(tab.dataset.pane));
+    });
+
+    // Slider Fine-Tuning Stepper Buttons (− / +) for iPad & Precision Desktop Control
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slider = document.getElementById(btn.dataset.stepTarget);
+        if (!slider || slider.disabled) return;
+        const delta = Number(btn.dataset.stepDelta);
+        const min = Number(slider.min);
+        const max = Number(slider.max);
+        const next = Math.min(max, Math.max(min, Math.round((Number(slider.value) + delta) * 100) / 100));
+        slider.value = next;
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+
+    // Desktop Keyboard Shortcuts (Space: play/pause, R: reset, 1-4: camera, S: slowMo, F: FBD, Arrows: speed)
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (el.poeModal.classList.contains('show') || el.debriefModal.classList.contains('show')) {
+        if (e.key === 'Escape') {
+          el.poeModal.classList.remove('show');
+          el.debriefModal.classList.remove('show');
+        }
+        return;
+      }
+      if (e.code === 'Space') {
+        e.preventDefault();
+        el.btnPlay.click();
+      } else if (e.key === 'r' || e.key === 'R') {
+        el.btnReset.click();
+      } else if (e.key === 's' || e.key === 'S') {
+        el.btnSlowMo.click();
+      } else if (e.key === 'f' || e.key === 'F') {
+        document.getElementById('togFBD').click();
+      } else if (e.key === '1') {
+        setCameraMode('chase');
+      } else if (e.key === '2') {
+        setCameraMode('top');
+      } else if (e.key === '3') {
+        setCameraMode('rear');
+      } else if (e.key === '4') {
+        setCameraMode('free');
+      } else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !el.slSpeed.disabled) {
+        e.preventDefault();
+        const delta = e.key === 'ArrowRight' ? 2 : -2;
+        el.slSpeed.value = Math.min(180, Math.max(0, Number(el.slSpeed.value) + delta));
+        el.slSpeed.dispatchEvent(new Event('input', { bubbles: true }));
+      }
     });
 
     el.btnPlay.addEventListener('click', () => {
@@ -3862,18 +4334,6 @@
       state.showWhyHoriz = !state.showWhyHoriz;
       e.target.classList.toggle('on', state.showWhyHoriz);
       document.getElementById('whyHorizNote').classList.toggle('show', state.showWhyHoriz);
-    });
-
-    // Subtabs (Graph vs Formula)
-    document.querySelectorAll('.subtab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.subtab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const isGraph = tab.dataset.subtab === 'graph';
-        document.getElementById('panelGraph').style.display = isGraph ? 'block' : 'none';
-        document.getElementById('panelFormula').style.display = isGraph ? 'none' : 'block';
-        if (isGraph) drawGraph(computePhysics(state.params));
-      });
     });
 
     // Vehicle picker
@@ -4165,6 +4625,10 @@
     }
 
     function handleResize() {
+      // Ensure Portrait FBD tab cleanly reverts to Controls when rotated to Landscape
+      if (window.innerWidth > 900 && activeInspectorPane === 'fbd') {
+        setInspectorPane('controls');
+      }
       const w = stageWrap.clientWidth;
       const h = stageWrap.clientHeight;
       if (w > 0 && h > 0) {
@@ -4177,6 +4641,13 @@
       drawGraph(phys);
     }
     window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', () => setTimeout(handleResize, 180));
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => handleResize());
+      ro.observe(stageWrap);
+      ro.observe(fbdCanvas);
+      ro.observe(graphCanvas);
+    }
 
     // Main Render Loop
     let lastTime = performance.now();
