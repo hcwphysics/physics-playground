@@ -1014,6 +1014,71 @@
       margin-top: 2px;
     }
 
+    .fmax-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .fmax-strip strong {
+      font-family: var(--font-mono);
+      color: #fbbf24;
+      font-size: 12.5px;
+    }
+
+    .ext-details {
+      margin-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+      padding-top: 8px;
+    }
+
+    .ext-details summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+      user-select: none;
+    }
+
+    .ext-details summary::-webkit-details-marker { display: none; }
+    .ext-details summary:hover { color: var(--text-main); }
+
+    .ext-pill {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+    }
+
+    .ext-body {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(11, 18, 34, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .ext-note {
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
     /* Subtabs for Graph vs Formulas vs Missions */
     .subtabs {
       display: flex;
@@ -1586,23 +1651,29 @@
                 </button>
               </div>
 
-              <!-- Weather Picker -->
+              <!-- Weather Picker (HKDSE-friendly qualitative road conditions) -->
               <div class="picker-grid" id="weatherPicker">
                 <button class="pick-btn active" data-weather="dry">
                   <span class="pick-icon">☀️</span>
                   <span class="pick-name">晴天乾地</span>
-                  <span class="pick-sub">μ = 0.80</span>
+                  <span class="pick-sub">抓地力強</span>
                 </button>
                 <button class="pick-btn" data-weather="rain">
                   <span class="pick-icon">🌧️</span>
                   <span class="pick-name">黑雨濕地</span>
-                  <span class="pick-sub">μ = 0.35</span>
+                  <span class="pick-sub">抓地力弱</span>
                 </button>
                 <button class="pick-btn" data-weather="ice">
                   <span class="pick-icon">❄️</span>
                   <span class="pick-name">極滑冰面</span>
-                  <span class="pick-sub">μ = 0.00</span>
+                  <span class="pick-sub">零摩擦力</span>
                 </button>
+              </div>
+
+              <!-- Live Max Static Friction Readout (Direct HKDSE Force Value) -->
+              <div class="fmax-strip">
+                <span>目前路面最大靜摩擦力 f<sub>max</sub></span>
+                <strong id="valFmaxStrip">7.85 kN</strong>
               </div>
 
               <!-- Speed Slider + Steppers -->
@@ -1647,19 +1718,30 @@
                 <div class="range-hints"><span>30 m 急彎</span><span>90 m</span><span>150 m 大彎</span></div>
               </div>
 
-              <!-- Friction Slider + Steppers -->
-              <div class="control-row">
-                <div class="control-head">
-                  <span class="control-label">靜摩擦係數 μ</span>
-                  <span class="control-val" id="valMu">0.80</span>
+              <!-- Collapsible Extension Drawer for Friction Coefficient μ (Non-HKDSE) -->
+              <details class="ext-details" id="extMuDetails">
+                <summary>
+                  <span>🔬 延伸設定（非 DSE 考綱）：摩擦係數 μ ▾</span>
+                  <span class="ext-pill" id="valMuSummary">μ = 0.80</span>
+                </summary>
+                <div class="ext-body">
+                  <div class="ext-note">
+                    <strong>教學備註：</strong>HKDSE 必修物理不考核摩擦係數 μ；在進階力學中，路面粗糙度可用 μ 描述（f<sub>max</sub> = μR），可在此微調路面抓地力。
+                  </div>
+                  <div class="control-row">
+                    <div class="control-head">
+                      <span class="control-label">靜摩擦係數 μ</span>
+                      <span class="control-val" id="valMu">0.80</span>
+                    </div>
+                    <div class="slider-stepper-row">
+                      <button class="step-btn" data-step-target="slMu" data-step-delta="-0.05" aria-label="減少摩擦係數">−</button>
+                      <input type="range" id="slMu" min="0" max="1" step="0.01" value="0.80" />
+                      <button class="step-btn" data-step-target="slMu" data-step-delta="0.05" aria-label="增加摩擦係數">+</button>
+                    </div>
+                    <div class="range-hints"><span>0.00 純冰</span><span>0.35 濕地</span><span>1.00 熱熔胎</span></div>
+                  </div>
                 </div>
-                <div class="slider-stepper-row">
-                  <button class="step-btn" data-step-target="slMu" data-step-delta="-0.05" aria-label="減少摩擦係數">−</button>
-                  <input type="range" id="slMu" min="0" max="1" step="0.01" value="0.80" />
-                  <button class="step-btn" data-step-target="slMu" data-step-delta="0.05" aria-label="增加摩擦係數">+</button>
-                </div>
-                <div class="range-hints"><span>0.00 純冰</span><span>0.35 濕地</span><span>1.00 熱熔胎</span></div>
-              </div>
+              </details>
             </section>
           </div>
 
@@ -3364,20 +3446,21 @@
       const plotH = H - padT - padB;
       const maxV = 180; // km/h
 
-      // Compute vertical scale in units of mg (-0.8 to +1.4 mg)
-      const yMinRatio = -0.75;
-      const yMaxRatio = 1.45;
+      // Compute vertical scale directly in kN (HKDSE-friendly, proportional to vehicle weight)
+      const mgKn = phys.mg / 1000;
+      const yMinKn = -0.75 * mgKn;
+      const yMaxKn = 1.45 * mgKn;
       const xOf = (vKmh) => padL + (vKmh / maxV) * plotW;
-      const yOf = (fOverMg) => padT + ((yMaxRatio - fOverMg) / (yMaxRatio - yMinRatio)) * plotH;
+      const yOf = (fKn) => padT + ((yMaxKn - fKn) / (yMaxKn - yMinKn)) * plotH;
 
       const sinT = phys.sinT, cosT = phys.cosT, r = phys.r, mu = phys.mu;
-      const fReqRatio = (vKmh) => {
+      const fReqKn = (vKmh) => {
         const v = vKmh / 3.6;
-        return ((v * v) / (r * G)) * cosT - sinT;
+        return (phys.m * ((v * v) / r) * cosT - phys.mg * sinT) / 1000;
       };
-      const fMaxRatio = (vKmh) => {
+      const fMaxKn = (vKmh) => {
         const v = vKmh / 3.6;
-        return mu * (cosT + ((v * v) / (r * G)) * sinT);
+        return (mu * (phys.mg * cosT + phys.m * ((v * v) / r) * sinT)) / 1000;
       };
 
       // Safe zone shaded polygon between -fMax and +fMax
@@ -3389,12 +3472,12 @@
       ctx.beginPath();
       for (let vk = 0; vk <= maxV; vk += 4) {
         const px = xOf(vk);
-        const py = yOf(fMaxRatio(vk));
+        const py = yOf(fMaxKn(vk));
         if (vk === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       }
       for (let vk = maxV; vk >= 0; vk -= 4) {
-        ctx.lineTo(xOf(vk), yOf(-fMaxRatio(vk)));
+        ctx.lineTo(xOf(vk), yOf(-fMaxKn(vk)));
       }
       ctx.closePath();
       ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
@@ -3406,14 +3489,14 @@
       ctx.setLineDash([4, 3]);
       ctx.beginPath();
       for (let vk = 0; vk <= maxV; vk += 4) {
-        const px = xOf(vk), py = yOf(fMaxRatio(vk));
+        const px = xOf(vk), py = yOf(fMaxKn(vk));
         vk === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
       ctx.stroke();
 
       ctx.beginPath();
       for (let vk = 0; vk <= maxV; vk += 4) {
-        const px = xOf(vk), py = yOf(-fMaxRatio(vk));
+        const px = xOf(vk), py = yOf(-fMaxKn(vk));
         vk === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
       ctx.stroke();
@@ -3448,14 +3531,14 @@
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       for (let vk = 0; vk <= maxV; vk += 2) {
-        const px = xOf(vk), py = yOf(fReqRatio(vk));
+        const px = xOf(vk), py = yOf(fReqKn(vk));
         vk === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
       ctx.stroke();
 
       // Current operating point dot
       const curX = xOf(phys.vKmh);
-      const curY = yOf(phys.fReq / phys.mg);
+      const curY = yOf(phys.fReq / 1000);
       const isBad = phys.status === 'skid_out' || phys.status === 'slide_in';
       ctx.fillStyle = isBad ? '#ef4444' : (phys.status === 'ideal' ? '#38bdf8' : '#22c55e');
       ctx.beginPath();
@@ -3481,15 +3564,20 @@
       ctx.fillText('車速 v (km/h)', padL + plotW / 2, H - 1);
 
       ctx.textAlign = 'right';
-      ctx.fillText('+f_max', padL - 4, Math.max(padT + 10, Math.min(padT + plotH - 4, yOf(fMaxRatio(0)))));
+      const fMax0 = fMaxKn(0);
+      if (fMax0 > 0.05) {
+        ctx.fillStyle = '#fca5a5';
+        ctx.fillText(`+${fMax0.toFixed(1)}`, padL - 4, Math.max(padT + 18, Math.min(padT + plotH - 4, yOf(fMax0) + 3)));
+      }
+      ctx.fillStyle = '#94a3b8';
       ctx.fillText('0', padL - 5, y0 + 3);
-      ctx.fillText('f/mg', padL - 4, padT + 9);
+      ctx.fillText('f(kN)', padL - 4, padT + 9);
 
       ctx.restore();
     }
 
     /* =========================================================================
-       11. LIVE DSE FORMULA PANEL
+       11. LIVE DSE FORMULA PANEL (PURE HKDSE SYLLABUS — NO μ REQUIRED)
     ========================================================================= */
     const formulaGrid = document.getElementById('formulaGrid');
 
@@ -3507,41 +3595,43 @@
         : (phys.fReq > 0 ? (isFlat ? '水平指向圓心' : '沿斜面向下') : '沿斜面向上');
 
       if (isFlat) {
+        const fMaxVal = phys.fMax;
         formulaGrid.innerHTML = `
           <div class="eq-box">
             <div class="eq-label">① 所需向心力 (Centripetal Force)</div>
             <div class="eq-math">F<sub>c</sub> = mv² / r = ${phys.m} × ${phys.v.toFixed(1)}² / ${phys.r} = <span class="hl">${(phys.Fc / 1000).toFixed(2)} kN</span></div>
           </div>
           <div class="eq-box">
-            <div class="eq-label">② 平路轉彎：靜摩擦力提供向心力</div>
-            <div class="eq-math">R = mg = <span class="hl">${(phys.R / 1000).toFixed(2)} kN</span><br/>
-            f<sub>max</sub> = μR = ${phys.mu.toFixed(2)} × ${(phys.R / 1000).toFixed(2)} = <span class="hl-a">${(phys.fMax / 1000).toFixed(2)} kN</span><br/>
-            所需 f = <span class="${phys.status === 'skid_out' ? 'hl-r' : 'hl-g'}">${(phys.fReq / 1000).toFixed(2)} kN</span>（${fDirWord}）</div>
+            <div class="eq-label">② 平路轉彎：由靜摩擦力提供向心力</div>
+            <div class="eq-math">垂直平衡：R = mg = <span class="hl">${(phys.R / 1000).toFixed(2)} kN</span><br/>
+            所需摩擦力 f = mv² / r = <span class="${phys.status === 'skid_out' ? 'hl-r' : 'hl-g'}">${(phys.fReq / 1000).toFixed(2)} kN</span>（${fDirWord}）<br/>
+            路面最大靜摩擦力 f<sub>max</sub> = <span class="hl-a">${(fMaxVal / 1000).toFixed(2)} kN</span></div>
           </div>
           <div class="eq-box">
-            <div class="eq-label">③ 最高安全車速（質量 m 約走！）</div>
-            <div class="eq-math">v<sub>max</sub> = √(μgr) = √(${phys.mu.toFixed(2)} × 9.81 × ${phys.r})<br/>
-            = <span class="hl-g">${vMaxStr}</span></div>
+            <div class="eq-label">③ 不打滑極限車速（DSE 必考公式）</div>
+            <div class="eq-math">mv² / r ≤ f<sub>max</sub> ⇒ v<sub>max</sub> = √(f<sub>max</sub> · r / m)<br/>
+            = √(${fMaxVal.toFixed(0)} × ${phys.r} / ${phys.m}) = <span class="hl-g">${vMaxStr}</span></div>
           </div>
         `;
       } else {
         formulaGrid.innerHTML = `
           <div class="eq-box">
-            <div class="eq-label">① 傾斜彎道水平 &amp; 垂直方程</div>
+            <div class="eq-label">① 零摩擦理想車速 v₀（DSE 必考核心）</div>
+            <div class="eq-math">R sinθ = mv₀² / r，R cosθ = mg<br/>
+            相除約走 m ⇒ tanθ = v₀² / (rg)<br/>
+            v₀ = √(rg tanθ) = <span class="hl">${phys.vIdealKmh.toFixed(1)} km/h</span> (${phys.vIdeal.toFixed(1)} m/s)</div>
+          </div>
+          <div class="eq-box">
+            <div class="eq-label">② 傾斜彎道實時水平／垂直力平衡</div>
             <div class="eq-math">水平（向心）：R sinθ ± f cosθ = mv²/r = <span class="hl">${(phys.Fc / 1000).toFixed(2)} kN</span><br/>
-            垂直（平衡）：R cosθ ∓ f sinθ = mg = <span class="hl">${(phys.mg / 1000).toFixed(2)} kN</span></div>
+            垂直（平衡）：R cosθ ∓ f sinθ = mg = <span class="hl">${(phys.mg / 1000).toFixed(2)} kN</span><br/>
+            R = ${(phys.R / 1000).toFixed(2)} kN（水平分量 R sinθ = ${(phys.Rh / 1000).toFixed(2)} kN）</div>
           </div>
           <div class="eq-box">
-            <div class="eq-label">② 正向力 R 與所需靜摩擦力 f</div>
-            <div class="eq-math">R = <span class="hl">${(phys.R / 1000).toFixed(2)} kN</span> （水平分量 R sinθ = ${(phys.Rh / 1000).toFixed(2)} kN）<br/>
-            所需 f = <span class="${(phys.status === 'skid_out' || phys.status === 'slide_in') ? 'hl-r' : 'hl-g'}">${(Math.abs(phys.fReq) / 1000).toFixed(2)} kN</span>（${fDirWord}）<br/>
-            上限 f<sub>max</sub> = μR = <span class="hl-a">${(phys.fMax / 1000).toFixed(2)} kN</span></div>
-          </div>
-          <div class="eq-box">
-            <div class="eq-label">③ 零摩擦理想車速 v₀ 與安全車速範圍</div>
-            <div class="eq-math">v₀ = √(rg tanθ) = <span class="hl">${phys.vIdealKmh.toFixed(1)} km/h</span> (${phys.vIdeal.toFixed(1)} m/s)<br/>
-            安全下限 v<sub>min</sub> = <span class="hl-a">${vMinStr}</span><br/>
-            安全上限 v<sub>max</sub> = <span class="hl-g">${vMaxStr}</span></div>
+            <div class="eq-label">③ 實時靜摩擦力與安全車速區間</div>
+            <div class="eq-math">所需 f = <span class="${(phys.status === 'skid_out' || phys.status === 'slide_in') ? 'hl-r' : 'hl-g'}">${(Math.abs(phys.fReq) / 1000).toFixed(2)} kN</span>（${fDirWord}）<br/>
+            目前路面最大摩擦力 f<sub>max</sub> = <span class="hl-a">${(phys.fMax / 1000).toFixed(2)} kN</span><br/>
+            安全範圍：<span class="hl-a">${vMinStr}</span> ～ <span class="hl-g">${vMaxStr}</span></div>
           </div>
         `;
       }
@@ -3555,8 +3645,8 @@
         id: 0,
         tag: 'LEVEL 1 · 平路極限',
         title: '黑雨大帽山急彎',
-        short: '平路濕地（μ=0.35, r=50m），找出最快又安全過彎嘅時速（≥ 44 km/h）！',
-        desc: '黑雨警告生效！路面為平路（θ = 0°）、半徑 r = 50 m、摩擦係數 μ = 0.35。請調節車速，以至少 44 km/h 安全過彎而不打滑撞欄！',
+        short: '平路濕地最大靜摩擦力 f_max = 3.43 kN（r = 50 m），找出安全過彎快車速（≥ 44 km/h）！',
+        desc: '黑雨警告生效！平路急彎（θ = 0°, r = 50 m）上，跑車（1,000 kg）輪胎最大靜摩擦力跌至 f_max = 3.43 kN。請調節車速，以至少 44 km/h 安全過彎而不打滑撞欄！',
         setup: { vehicle: 'sports', weather: 'rain', mu: 0.35, radius: 50, angleDeg: 0, speedKmh: 62 },
         locks: { vehicle: true, weather: true, mu: true, radius: true, angleDeg: true, speedKmh: false },
         checkPass(phys) {
@@ -3564,45 +3654,23 @@
         },
         failHint(phys) {
           if (phys.vKmh < 44) return '太慢啦！任務要求最少 44 km/h 過彎，試下再快少少！';
-          return '超速打滑撞欄！留心平路最高安全車速 v_max = √(μgr) ≈ 47.2 km/h。';
+          return '超速打滑撞欄！由 mv²/r ≤ f_max 計出平路最高安全車速約為 47.2 km/h。';
         },
         debrief: {
           title: '🏆 Lv 1 通關：平路轉彎嘅安全極速！',
-          body: '落雨令靜摩擦係數 μ 由 0.80 大跌至 0.35，輪胎能提供的最大向心力大幅下降。一旦車速超過極限，車就會因慣性沿較貼近<strong>切線方向</strong>滑出外欄（而唔係受「離心力」向外扯！）。',
-          formula: 'v_max = √(μ g r) = √(0.35 × 9.81 × 50) = 13.1 m/s ≈ 47.2 km/h'
+          body: '落雨令輪胎與路面之間的最大靜摩擦力 f_max 大幅下降，能夠提供的最大向心力變細。一旦所需向心力 mv²/r 超過 f_max，車就會因慣性沿較貼近<strong>切線方向</strong>滑出外欄（絕非受「離心力」向外扯！）。',
+          formula: 'mv² / r ≤ f_max ⇒ v_max = √(f_max · r / m) = √(3434 × 50 / 1000) ≈ 13.1 m/s ≈ 47.2 km/h'
         }
       },
       {
         id: 1,
-        tag: 'LEVEL 2 · 破除迷思',
-        title: '跑車 vs 雙層巴士大對決',
-        short: '同一條濕滑彎道換成重 15 倍嘅雙層巴士，安全極速會唔會改變？',
-        desc: '同一條黑雨急彎（r = 50 m, μ = 0.35, θ = 0°），依家換咗重 15,000 kg 嘅雙層巴士！請揀選「雙層巴士」並以 45 km/h 親身驗證佢過唔過到彎！',
-        setup: { vehicle: 'sports', weather: 'rain', mu: 0.35, radius: 50, angleDeg: 0, speedKmh: 45 },
-        locks: { vehicle: false, weather: true, mu: true, radius: true, angleDeg: true, speedKmh: true },
-        requiresPrediction: true,
-        checkPass(phys) {
-          return state.params.vehicle === 'bus' && phys.status !== 'skid_out';
-        },
-        failHint() {
-          return '請先切換車輛為「🚌 雙層巴士 (15,000 kg)」再開始試車！';
-        },
-        debrief: {
-          title: '🏆 Lv 2 通關：質量 m 竟然約走咗！',
-          body: '雖然雙層巴士重 15 倍，所需向心力 mv²/r 大咗 15 倍，但同時地面正向力 R = mg 亦大咗 15 倍，令最大靜摩擦力 μmg 同樣大咗 15 倍！兩邊質量 m 互相抵消，所以只要輪胎 μ 相同，<strong>防滑最高車速與車重無關</strong>！（註：現實巴士要減速主要是防止重心過高翻側。）',
-          formula: 'mv² / r ≤ μmg  ⇒  v_max = √(μ g r)（與 m 無關！）'
-        }
-      },
-      {
-        id: 2,
-        tag: 'LEVEL 3 · 傾斜彎道核心',
-        title: '結冰路面奇蹟（μ = 0）',
-        short: '純冰路面完全冇摩擦力！調校傾角 θ 令架車 72 km/h 照樣安全過彎！',
-        desc: '極寒結冰路面（μ = 0.00）！車速鎖定 72 km/h（20 m/s），彎道半徑 r = 70 m。作為道路工程師，請調節路面傾角 θ，只靠正向力水平分量安全過彎！',
+        tag: 'LEVEL 2 · 傾斜彎道核心',
+        title: '結冰路面奇蹟（零摩擦力）',
+        short: '純冰路面完全冇摩擦力！調校傾角 θ 令跑車 72 km/h 照樣安全過彎！',
+        desc: '極寒結冰路面（最大摩擦力 f_max = 0 kN）！車速鎖定 72 km/h（20 m/s），彎道半徑 r = 70 m。作為道路工程師，請調節路面傾角 θ，只靠正向力水平分量安全過彎！',
         setup: { vehicle: 'sports', weather: 'ice', mu: 0.00, radius: 70, angleDeg: 0, speedKmh: 72 },
         locks: { vehicle: true, weather: true, mu: true, radius: true, angleDeg: false, speedKmh: true },
         checkPass(phys) {
-          // On pure ice, exact ideal angle is atan(20^2 / (70 * 9.81)) = 30.22 deg
           return Math.abs(phys.vKmh - phys.vIdealKmh) <= 2.2;
         },
         failHint(phys) {
@@ -3610,17 +3678,38 @@
           return '傾角太大啦！R sinθ 大過所需向心力，架車反而滑咗入內圈！';
         },
         debrief: {
-          title: '🏆 Lv 3 通關：零摩擦「冰上奇蹟」解密！',
+          title: '🏆 Lv 2 通關：零摩擦「冰上奇蹟」解密！',
           body: '即使路面零摩擦，只要把路面傾斜至理想角度，<strong>正向力 R 的水平分量 R sinθ</strong> 就能獨自提供全部向心力，而垂直分量 R cosθ 則平衡重力 mg！這正是賽車場與高速公路彎道必須向外傾斜的原因。',
           formula: 'tan θ = v₀² / (r g) = 20² / (70 × 9.81) = 0.5825  ⇒  θ ≈ 30.2°'
+        }
+      },
+      {
+        id: 2,
+        tag: 'LEVEL 3 · DSE 必考迷思',
+        title: '跑車 vs 雙層巴士（冰上斜彎）',
+        short: '同一條結冰 30° 傾斜彎道換成重 15 倍嘅雙層巴士，理想車速會唔會改變？',
+        desc: '剛才 1,000 kg 跑車在結冰 30° 斜彎（r = 70 m, f_max = 0 kN）能以 72 km/h 無摩擦安全過彎。依家換成重 15 倍嘅「🚌 雙層巴士」，以同樣 72 km/h 試車驗證！',
+        setup: { vehicle: 'sports', weather: 'ice', mu: 0.00, radius: 70, angleDeg: 30.0, speedKmh: 72 },
+        locks: { vehicle: false, weather: true, mu: true, radius: true, angleDeg: true, speedKmh: true },
+        requiresPrediction: true,
+        checkPass(phys) {
+          return state.params.vehicle === 'bus' && phys.status !== 'skid_out' && phys.status !== 'slide_in';
+        },
+        failHint() {
+          return '請先切換車輛為「🚌 雙層巴士 (15,000 kg)」再開始試車！';
+        },
+        debrief: {
+          title: '🏆 Lv 3 通關：傾斜彎道上質量 m 約走咗！',
+          body: '雖然雙層巴士重 15 倍，所需向心力 mv²/r 大咗 15 倍，但平衡重力的正向力 R = mg / cosθ 同樣大咗 15 倍，所以水平分量 R sinθ 剛好大 15 倍！將兩條方程相除後質量 m 完全約走，<strong>無摩擦傾斜彎道的理想車速與車重無關</strong>！（DSE 超級常見 MC 題！）',
+          formula: 'R sinθ = mv₀²/r  ÷  R cosθ = mg  ⇒  v₀ = √(r g tanθ)（與質量 m 無關！）'
         }
       },
       {
         id: 3,
         tag: 'LEVEL 4 · 逆向思考',
         title: '太慢都會炒車？！',
-        short: '斜路（θ=28°, μ=0.10）上試下開慢車（25 km/h），睇下會點，再搵出安全速度！',
-        desc: '這是一條超斜的濕滑賽道（θ = 28°, μ = 0.10, r = 60 m）。步驟①：先用 25 km/h 試車觀察「向內下滑」；步驟②：再調至安全車速範圍成功過彎！',
+        short: '濕滑斜道（θ = 28°, r = 60 m）上試下開慢車（25 km/h）睇下會點，再搵出安全速度！',
+        desc: '這是一條超斜的濕滑低抓地賽道（θ = 28°, r = 60 m，最大摩擦力只有約 2.6 kN）。步驟①：先用 25 km/h 試車觀察「向內下滑」；步驟②：再調至安全車速範圍成功過彎！',
         setup: { vehicle: 'minibus', weather: 'rain', mu: 0.10, radius: 60, angleDeg: 28, speedKmh: 25 },
         locks: { vehicle: true, weather: true, mu: true, radius: true, angleDeg: true, speedKmh: false },
         checkPass(phys) {
@@ -3635,16 +3724,16 @@
         },
         debrief: {
           title: '🏆 Lv 4 通關：斜彎道竟然有「最低速限」！',
-          body: '當傾斜彎道太斜而摩擦力又低（tan θ > μ），車開得比理想速度 v₀ 慢太多時，會有向內下滑的傾向，此時靜摩擦力會<strong>轉向沿斜面向上</strong>托住架車；如果連最大靜摩擦力都托唔住，架車就會直接滑落內側護欄！',
-          formula: 'v_min ≈ 55.9 km/h  ≤  安全車速  ≤  v_max ≈ 71.3 km/h（v₀ ≈ 63.7 km/h）'
+          body: '當傾斜彎道好斜而路面又濕滑時，車速低於理想車速 v₀ 太多會有向內下滑的傾向，此時靜摩擦力會<strong>轉向沿斜面向上</strong>托住架車；如果連最大靜摩擦力都托唔住，架車就會直接滑落內側護欄！',
+          formula: '低於理想車速 v₀ ≈ 63.7 km/h 時摩擦力向上斜；安全範圍約 55.9 – 71.3 km/h'
         }
       },
       {
         id: 4,
         tag: 'LEVEL 5 · 終極設計',
         title: '全天候 F1 彎道總工程師',
-        short: '雨天（μ=0.35）下設計 r 與 θ，令慢車（40 km/h）同快車（120 km/h）都能安全通過！',
-        desc: '香港要起一條全天候高速彎道（黑雨 μ = 0.35）！請自由設計彎道半徑 r 及傾角 θ，確保慢駛小巴（40 km/h）不會內滑、而且高速跑車（120 km/h）不會外甩！調好後按右邊「🚀 測試雙車通關」。',
+        short: '黑雨濕滑路面上設計 r 與 θ，令慢車（40 km/h）同快車（120 km/h）都能安全通過！',
+        desc: '香港要起一條全天候高速彎道（黑雨濕地）！請自由設計彎道半徑 r 及傾角 θ，確保慢駛小巴（40 km/h）不會向內滑落、而且高速跑車（120 km/h）不會向外打滑！調好後按右邊「🚀 測試雙車通關」。',
         setup: { vehicle: 'sports', weather: 'rain', mu: 0.35, radius: 80, angleDeg: 10, speedKmh: 120 },
         locks: { vehicle: true, weather: true, mu: true, radius: false, angleDeg: false, speedKmh: false },
         isDualTest: true,
@@ -3659,8 +3748,8 @@
         },
         debrief: {
           title: '🎓 恭喜成為首席彎道工程師！',
-          body: '你已經完全掌握平路與傾斜彎道的工程取捨：<strong>傾角 θ 太大</strong>會令慢車在雨天向內下滑（受限於 tan θ ≤ μ 或 v_min）；<strong>半徑 r 太細或 θ 太細</strong>則令快車向外打滑。現實公路設計正是要在安全區間 [v_min, v_max] 之間取得最佳平衡！',
-          formula: '同時滿足：v_min(r, θ, μ) ≤ 40 km/h  且  120 km/h ≤ v_max(r, θ, μ)'
+          body: '你已經完全掌握平路與傾斜彎道的工程取捨：<strong>傾角 θ 太大</strong>會令慢車在雨天向內下滑；<strong>半徑 r 太細或 θ 太細</strong>則令快車向外打滑。現實公路設計正是要在快慢車之間取得最安全的速度區間 [v_min, v_max]！',
+          formula: '同時滿足：v_min ≤ 40 km/h（慢車不內滑） 且 120 km/h ≤ v_max（快車不外甩）'
         }
       }
     ];
@@ -3668,7 +3757,7 @@
     const POE_QUESTIONS = [
       {
         num: 'POE 題目 1 · 破除離心力迷思',
-        q: '一輛跑車在完全結冰的平路（μ = 0, θ = 0°）高速入彎，瞬間失去所有摩擦力。俯視看，跑車會沿哪個方向飛出？',
+        q: '一輛跑車在完全結冰的平路（零摩擦力，θ = 0°）高速入彎。俯視看，跑車會沿哪個方向飛出？',
         opts: [
           'A. 沿半徑方向筆直向外飛出（遠離圓心）',
           'B. 沿當時速度的切線方向筆直飛出',
@@ -3679,16 +3768,16 @@
         preset: { vehicle: 'sports', weather: 'ice', mu: 0.0, radius: 55, angleDeg: 0, speedKmh: 75, cam: 'top' }
       },
       {
-        num: 'POE 題目 2 · 車重會影響安全極速嗎？',
-        q: '同一條落雨平路彎道上，1,000 kg 的跑車與 15,000 kg 的雙層巴士使用相同橡膠輪胎（μ 相同）。若只考慮會否橫向打滑，哪一輛的最高安全入彎車速較高？',
+        num: 'POE 題目 2 · 車重會影響傾斜彎道的理想車速嗎？',
+        q: '同一條完全無摩擦的傾斜彎道（θ = 30°, r = 70 m）上，1,000 kg 跑車與 15,000 kg 雙層巴士要完全不靠摩擦力安全過彎，哪一輛的理想車速 v₀ 較高？',
         opts: [
-          'A. 雙層巴士較高（車身重，抓地力更大）',
+          'A. 雙層巴士較高（車身重，正向力較大）',
           'B. 跑車較高（車身輕，所需向心力較細）',
-          'C. 兩者最高安全車速完全相同'
+          'C. 兩者的理想車速 v₀ 完全相同'
         ],
         ansIdx: 2,
-        explain: '平路轉彎極限方程為 mv²/r = μmg，兩邊質量 m 互相約走，得 v_max = √(μgr)，因此與質量 m 無關！',
-        preset: { vehicle: 'bus', weather: 'rain', mu: 0.35, radius: 50, angleDeg: 0, speedKmh: 46, cam: 'chase' }
+        explain: '將水平方程 R sinθ = mv₀²/r 與垂直方程 R cosθ = mg 相除，兩邊質量 m 互相約走，得 tanθ = v₀²/(rg) ⇒ v₀ = √(rg tanθ)，因此與車重 m 無關！',
+        preset: { vehicle: 'bus', weather: 'ice', mu: 0.0, radius: 70, angleDeg: 30, speedKmh: 72, cam: 'chase' }
       },
       {
         num: 'POE 題目 3 · 傾斜彎道摩擦力方向',
@@ -3794,6 +3883,12 @@
       el.valAngle.textContent = phys.angleDeg < 0.2 ? '0.0° (平路)' : `${phys.angleDeg.toFixed(1)}° (傾斜彎道)`;
       el.valRadius.textContent = `${phys.r} m`;
       el.valMu.textContent = phys.mu.toFixed(2);
+      const valMuSum = document.getElementById('valMuSummary');
+      if (valMuSum) valMuSum.textContent = `μ = ${phys.mu.toFixed(2)}`;
+      const valFmaxStrip = document.getElementById('valFmaxStrip');
+      if (valFmaxStrip) {
+        valFmaxStrip.textContent = phys.fMax < 1 ? '0.00 kN（零摩擦）' : `${(phys.fMax / 1000).toFixed(2)} kN`;
+      }
 
       // Safe range hint under speed slider
       const maxTxt = Number.isFinite(phys.vMaxKmh) ? `${phys.vMaxKmh.toFixed(1)}` : '∞';
@@ -3983,18 +4078,18 @@
     }
 
     function showLv2PredictionModal() {
-      el.debriefTitle.textContent = '🤔 Lv 2 試車前預測（POE）';
+      el.debriefTitle.textContent = '🤔 Lv 3 試車前預測（POE）';
       el.debriefBody.innerHTML = `
         <p style="font-size:13.5px; line-height:1.6; color:#e2e8f0; margin-bottom:12px;">
-          剛才 1,000 kg 跑車在黑雨急彎（r = 50 m, μ = 0.35）能以 45 km/h 安全過彎。<br/>
-          現在換成重 15 倍的<strong>雙層巴士（15,000 kg）</strong>，在同樣 45 km/h 入彎前，你預測會點？
+          剛才 1,000 kg 跑車在完全結冰（零摩擦力）的 30° 傾斜彎道（r = 70 m）能以 72 km/h 安全過彎。<br/>
+          現在換成重 15 倍的<strong>雙層巴士（15,000 kg）</strong>，在同樣 72 km/h 入彎前，你預測會點？
         </p>
         <div class="poe-opts" id="lv2PredOpts">
-          <button class="poe-opt-btn" data-p="skid">A. 巴士太重慣性太大，45 km/h 一定會打滑撞欄</button>
-          <button class="poe-opt-btn" data-p="same">B. 只要輪胎 μ 一樣，巴士同樣能以 45 km/h 安全過彎</button>
-          <button class="poe-opt-btn" data-p="faster">C. 巴士重得多，抓地力強，甚至可以開 100 km/h</button>
+          <button class="poe-opt-btn" data-p="skid">A. 巴士太重所需向心力大 15 倍，一定會滑出外欄</button>
+          <button class="poe-opt-btn" data-p="same">B. 巴士同樣能以 72 km/h 無摩擦安全過彎（質量 m 約走）</button>
+          <button class="poe-opt-btn" data-p="slide">C. 巴士重力大得多，會向內滑落斜底</button>
         </div>
-        <p style="font-size:12px; color:#94a3b8;">揀完預測之後，親自切換雙層巴士開車驗證答案！</p>
+        <p style="font-size:12px; color:#94a3b8;">揀完預測之後，親自切換「🚌 雙層巴士」開車驗證答案！</p>
       `;
       el.debriefModal.classList.add('show');
       el.debriefBody.querySelectorAll('.poe-opt-btn').forEach(btn => {
