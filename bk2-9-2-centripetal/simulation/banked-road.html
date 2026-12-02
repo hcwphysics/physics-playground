@@ -2085,6 +2085,7 @@
       running: false,
       slowMo: false,
       cameraMode: 'chase', // 'chase' | 'top' | 'rear' | 'free'
+      rearOrbit: { yaw: 0, pitch: 0.14, dist: 12.0 },
       showVec3D: true,
       showTrail: true,
 
@@ -3076,18 +3077,32 @@
         camera.position.lerp(desiredPos, 1 - Math.exp(-6.5 * dt));
         const lookAt = carPos.clone().addScaledVector(tangent, 10).add(new THREE.Vector3(0, 1.5, 0));
         controls.target.lerp(lookAt, 1 - Math.exp(-8 * dt));
+        camera.lookAt(controls.target);
       } else if (state.cameraMode === 'top') {
         const h = Math.max(95, state.params.radius * 2.45);
         camera.position.lerp(new THREE.Vector3(0, h, 8), 1 - Math.exp(-5 * dt));
         controls.target.lerp(new THREE.Vector3(0, 0, 0), 1 - Math.exp(-6 * dt));
+        camera.lookAt(controls.target);
       } else if (state.cameraMode === 'rear') {
-        // Directly behind car looking forward — matches 2D Rear FBD 1:1!
-        const desiredPos = carPos.clone()
-          .addScaledVector(tangent, -11.5 * vehScale)
-          .add(new THREE.Vector3(0, 2.3 * vehScale, 0));
-        camera.position.lerp(desiredPos, 1 - Math.exp(-10 * dt));
-        const lookAt = carPos.clone().addScaledVector(tangent, 12).add(new THREE.Vector3(0, 1.6 * vehScale, 0));
-        controls.target.lerp(lookAt, 1 - Math.exp(-10 * dt));
+        // Car-following Rear Cross-Section view: user can drag/pinch to orbit & zoom while staying locked to the moving car!
+        const { yaw, pitch, dist } = state.rearOrbit;
+        const scaledDist = dist * vehScale;
+        const horizDist = scaledDist * Math.cos(pitch);
+        const vertOffset = scaledDist * Math.sin(pitch);
+        const lookTarget = carPos.clone().add(new THREE.Vector3(0, 1.55 * vehScale, 0));
+        const back = tangent.clone().negate();
+        const desiredPos = lookTarget.clone()
+          .addScaledVector(back, horizDist * Math.cos(yaw))
+          .addScaledVector(rOut, horizDist * Math.sin(yaw))
+          .add(new THREE.Vector3(0, vertOffset, 0));
+        // Keep camera safely above ground
+        desiredPos.y = Math.max(0.8, desiredPos.y);
+        camera.position.lerp(desiredPos, 1 - Math.exp(-14 * dt));
+        controls.target.lerp(lookTarget, 1 - Math.exp(-16 * dt));
+        camera.lookAt(controls.target);
+      } else {
+        // Free orbit mode (only entered when user explicitly clicks "自由")
+        controls.update();
       }
 
       // Subtle crash camera shake
@@ -3097,8 +3112,6 @@
         camera.position.x += (Math.random() - 0.5) * amp;
         camera.position.y += (Math.random() - 0.5) * amp;
       }
-
-      controls.update();
 
       // Update projected HTML labels for 3D vectors & center O
       for (const key of Object.keys(arrows3D)) {
@@ -4220,26 +4233,75 @@
     /* =========================================================================
        14. EVENT LISTENERS
     ========================================================================= */
-    function setCameraMode(mode) {
+    function setCameraMode(mode, notifyRear = false) {
       state.cameraMode = mode;
       document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.dataset.cam === mode));
-      controls.enabled = true;
+      // Only enable free world OrbitControls when user explicitly chooses "自由"
+      controls.enabled = (mode === 'free');
+      if (mode === 'rear') {
+        // Reset to straight-behind cross-section angle whenever "橫切" is pressed
+        state.rearOrbit.yaw = 0;
+        state.rearOrbit.pitch = 0.14;
+        state.rearOrbit.dist = 12.0;
+        if (notifyRear) {
+          showToast('橫切跟車視角：可拖曳旋轉／雙指縮放角度，鏡頭會持續跟隨車輛；按「自由」才切回自由視角。', 'info', 3400);
+        }
+      }
     }
 
-    // Dragging or zooming directly on the 3D canvas seamlessly switches to Free Orbit
-    controls.addEventListener('start', () => {
-      if (state.cameraMode !== 'free') {
-        state.cameraMode = 'free';
-        document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.dataset.cam === 'free'));
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => setCameraMode(btn.dataset.cam, btn.dataset.cam === 'rear'));
+    });
+
+    // Car-following Orbit & Pinch-Zoom Controls specifically for "橫切" (rear) mode
+    const rearPointers = new Map();
+    let rearPrevPinchDist = null;
+
+    threeCanvas.addEventListener('pointerdown', (e) => {
+      if (state.cameraMode !== 'rear') return;
+      threeCanvas.setPointerCapture(e.pointerId);
+      rearPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (rearPointers.size === 2) {
+        const pts = Array.from(rearPointers.values());
+        rearPrevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       }
     });
 
-    document.querySelectorAll('.cam-btn').forEach(btn => {
-      btn.addEventListener('click', () => setCameraMode(btn.dataset.cam));
+    threeCanvas.addEventListener('pointermove', (e) => {
+      if (state.cameraMode !== 'rear' || !rearPointers.has(e.pointerId)) return;
+      const prev = rearPointers.get(e.pointerId);
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      rearPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (rearPointers.size === 1) {
+        // 1-finger / mouse drag rotates angle around moving car while continuing to follow it
+        state.rearOrbit.yaw -= dx * 0.0075;
+        state.rearOrbit.pitch = THREE.MathUtils.clamp(state.rearOrbit.pitch + dy * 0.006, 0.02, 1.32);
+      } else if (rearPointers.size === 2) {
+        const pts = Array.from(rearPointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (rearPrevPinchDist && dist > 1) {
+          const ratio = rearPrevPinchDist / dist;
+          state.rearOrbit.dist = THREE.MathUtils.clamp(state.rearOrbit.dist * ratio, 5.5, 42);
+        }
+        rearPrevPinchDist = dist;
+      }
     });
 
-    // If user drags mouse on canvas while not in free mode, gently switch to free mode on wheel/drag?
-    // Keep deliberate camera mode buttons clean so students don't accidentally lose chase cam!
+    function clearRearPointer(e) {
+      rearPointers.delete(e.pointerId);
+      if (rearPointers.size < 2) rearPrevPinchDist = null;
+    }
+    threeCanvas.addEventListener('pointerup', clearRearPointer);
+    threeCanvas.addEventListener('pointercancel', clearRearPointer);
+
+    threeCanvas.addEventListener('wheel', (e) => {
+      if (state.cameraMode !== 'rear') return;
+      e.preventDefault();
+      const factor = e.deltaY > 0 ? 1.08 : 0.92;
+      state.rearOrbit.dist = THREE.MathUtils.clamp(state.rearOrbit.dist * factor, 5.5, 42);
+    }, { passive: false });
 
     el.tabSandbox.addEventListener('click', enterSandboxMode);
     el.tabMissions.addEventListener('click', () => startMission(state.activeMissionIdx));
