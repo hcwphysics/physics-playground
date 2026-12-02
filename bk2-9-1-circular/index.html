@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101d2c">
+  <title>9.1 描述圓周運動</title>
+  <link rel="stylesheet" href="vendor/package/dist/reset.css">
+  <link rel="stylesheet" href="vendor/package/dist/reveal.css">
+  <link rel="stylesheet" href="styles.css?v=20261201">
+  <link rel="stylesheet" href="../home/catalog-return.css">
+</head>
+<body>
+  <a class="catalog-return catalog-return--deck" href="../index.html#lessons" aria-label="返回教材目錄" title="返回教材目錄">🔙</a>
+  <div class="reveal">
+    <div class="slides">
+      <section id="intro" class="cover" aria-labelledby="cover-title">
+        <div class="cover-layout">
+          <div>
+            <p class="topic">第 9.1 節</p>
+            <h1 id="cover-title">描述<br>圓周運動</h1>
+            <p class="lead">轉了多少？轉得多快？多久轉一圈？</p>
+            <nav class="chapter-menu" aria-label="章節目錄">
+              <a href="#/radian">弧度與角位移</a>
+              <a href="#/angular-speed">角速率與線速率</a>
+              <a href="#/period">週期</a>
+              <a href="#/quick-2-table">快測 2</a>
+            </nav>
+          </div>
+          <figure class="motion hero-motion">
+            <canvas data-motion="cover" width="760" height="435" role="img" aria-label="摩天輪轉動，橙色車廂的懸掛點沿圓形路徑移動。"></canvas>
+            <figcaption><span>摩天輪的車廂</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+          </figure>
+        </div>
+        <aside class="notes"><p>約 1 分鐘。摩天輪會自動循環。請學生跟着橙色車廂指出它繞哪一點移動，並用手比劃路徑。車廂懸掛點繞轉軸沿圓形路徑移動。接下來用第 2 頁的原教材照片找另外兩個例子。</p></aside>
+      </section>
+
+      <section id="examples">
+        <div class="frame">
+          <header><p class="topic">圓周運動</p><h2>沿圓形路徑移動</h2></header>
+          <div class="photo-grid">
+            <figure class="photo"><img src="media/ferris.webp" alt="摩天輪的車廂沿輪緣移動，紅箭嘴標出圓形路徑"><figcaption>摩天輪的車廂</figcaption></figure>
+            <figure class="photo"><img src="media/clock.webp" alt="時鐘指針的末端繞錶面中心轉動"><figcaption>時鐘指針的末端</figcaption></figure>
+            <figure class="photo"><img src="media/roundabout.webp" alt="汽車沿迴旋處行駛，紅箭嘴指示路線"><figcaption>沿迴旋處行駛的汽車</figcaption></figure>
+          </div>
+          <p class="note">物體沿圓形路徑移動時，所作的運動稱為<strong>圓周運動</strong>。</p>
+        </div>
+        <aside class="notes"><p>原簡報 p.3。指時鐘指針的末端和它所繞的圓心。之後以從圓心看的角度描述轉動。</p></aside>
+      </section>
+
+      <section id="radian">
+        <div class="frame">
+          <header><p class="topic">弧度</p><h2>弧長等於半徑時，圓心角是 1 rad</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="radian" width="760" height="435" role="img" aria-label="橙色弧沿圓周增長，直至與半徑一樣長。"></canvas>
+              <figcaption><span>橙色弧長 <var>s</var> 與藍色半徑 <var>r</var></span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <p>弧度（rad）是角的國際單位制單位。</p>
+              <div class="formula"><var>θ</var> = <var>s</var> / <var>r</var></div>
+              <dl class="definitions"><div><dt><var>s</var></dt><dd>弧長（m）</dd></div><div><dt><var>r</var></dt><dd>半徑（m）</dd></div></dl>
+              <p class="note">當 <var>s</var> = <var>r</var>，<br><strong><var>θ</var> = 1 rad ≈ 57.3°</strong>。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.4。按「播放」，待動畫在弧長等於半徑時自行停住。請學生指出橙色弧長、藍色半徑和圓心角各在哪裏。弧長和半徑應用相同長度單位。</p></aside>
+      </section>
+
+      <section id="full-turn">
+        <div class="frame">
+          <header><p class="topic">弧度</p><h2>轉一整圈是 2π rad</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="full-turn" width="760" height="435" role="img" aria-label="小球從起點沿圓周走一整圈，弧長增加至二倍圓周率乘半徑。"></canvas>
+              <figcaption><span>追蹤一圈的弧長</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <p>半徑為 <var>r</var> 的圓，圓周長是 <strong>2π<var>r</var></strong>。</p>
+              <div class="formula"><var>θ</var> = 2π<var>r</var> / <var>r</var> = 2π</div>
+              <p class="note"><strong>2π rad = 360°</strong><br>以 π 表示弧度時，通常省略「rad」。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.5。按「播放」，用手跟着小球走一整個圓周，讓學生說出弧長是 2πr。半徑在比值中約去，所以不同大小的圓轉一整圈都是 2π rad。</p></aside>
+      </section>
+
+      <section id="conversion">
+        <div class="frame">
+          <header><p class="topic">弧度</p><h2>用一整圈作基準換算</h2></header>
+          <div class="formula centered">弧度數 / 2π = 度數 / 360</div>
+          <div class="angle-grid">
+            <figure><canvas data-angle="0.25" width="290" height="175" role="img" aria-label="四分一圈"></canvas><figcaption>90° = π/2 rad</figcaption></figure>
+            <figure><canvas data-angle="0.5" width="290" height="175" role="img" aria-label="半圈"></canvas><figcaption>180° = π rad</figcaption></figure>
+            <figure><canvas data-angle="1" width="290" height="175" role="img" aria-label="一整圈"></canvas><figcaption>360° = 2π rad</figcaption></figure>
+          </div>
+          <div class="two-notes"><p class="note">度數 → 弧度數<br><strong>乘 π/180</strong></p><p class="note">弧度數 → 度數<br><strong>乘 180/π</strong></p></div>
+        </div>
+        <aside class="notes"><p>合併原簡報 p.6–7。以半圈對照 π 和 180°。提醒計算 s＝rθ 時，θ 必須先換成弧度。</p></aside>
+      </section>
+
+      <section id="displacement">
+        <div class="frame">
+          <header><p class="topic">角位移</p><h2>從 P 到 Q，量度轉過的角</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="displacement" width="760" height="435" role="img" aria-label="小球以 O 為圓心從 P 移到 Q，弧長為 s，從 OP 到 OQ 轉過角 θ。"></canvas>
+              <figcaption><span>順着橙色弧，由 P 移到 Q</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <p>假設物體沿半徑為 <var>r</var> 的圓形路徑從 P 移動到 Q。它的位置轉動了角 <var>θ</var>，這個角就是它的<strong>角位移</strong>。</p>
+              <div class="formula"><var>θ</var> = <var>s</var> / <var>r</var></div>
+              <p class="note">完整轉一圈的角位移是 <strong>2π rad</strong>，此時物體回到起點。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>合併原簡報 p.8、10。播放後請學生分別指出圓心角和所走的弧。如果學生認為回到起點就是轉過 0，可跳回「轉一整圈是 2π rad」重播，跟着弧線完整走一圈。</p></aside>
+      </section>
+
+      <section id="same-angle">
+        <div class="frame">
+          <header><p class="topic">角位移</p><h2>同一角位移，外圈走得較遠</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="same-angle" width="760" height="435" role="img" aria-label="A 和 B 從同一半徑方向出發，沿同心圓轉過相同角度，外圈 B 的弧長較大。"></canvas>
+              <figcaption><span>A 在內圈，B 在外圈</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <p>A 和 B 在同一條半徑方向上起步，亦同時到達另一條半徑方向。</p>
+              <div class="formula"><var>θ</var><sub>A</sub> = <var>θ</var><sub>B</sub><br><var>d</var><sub>A</sub> &lt; <var>d</var><sub>B</sub></div>
+              <p class="note">角位移所量度的是<strong>轉過的角</strong>。同一轉角下，半徑越大，沿弧經過的距離 <var>d</var> 越大。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.9，沿用 dₐ、dᵦ 表示沿弧經過的距離。按「播放」，讓 A、B 同時停下來。請學生先指出兩者轉過的角相同，再比較兩段弧的長度。</p></aside>
+      </section>
+
+      <section id="quick-1-conversion" class="quiz">
+        <div class="frame">
+          <header><p class="topic">快測 1｜第 1 題</p><h2>把各角換成另一種單位</h2></header>
+          <table class="values">
+            <tbody>
+              <tr><th scope="row">角度（°）</th><td>45°</td><td class="blank"><span class="fragment" data-fragment-index="1">30°</span></td><td>165°</td><td class="blank"><span class="fragment" data-fragment-index="3">150°</span></td><td>321°</td></tr>
+              <tr><th scope="row">角度（rad）</th><td class="blank"><span class="fragment" data-fragment-index="0">π/4</span></td><td>π/6</td><td class="blank"><span class="fragment" data-fragment-index="2">11π/12</span></td><td>2.62</td><td class="blank"><span class="fragment" data-fragment-index="4">5.60</span></td></tr>
+            </tbody>
+          </table>
+          <p class="fragment note" data-fragment-index="5">例如 165 × π/180 = 11π/12 rad。2.62 rad 是約數，換回度數得約 150°。</p>
+        </div>
+        <aside class="notes"><p>原簡報 p.11。留時間讓學生先填空，再由左至右揭示。含 π 的答案保留精確值。</p></aside>
+      </section>
+
+      <section id="quick-1-turns" class="quiz">
+        <div class="frame">
+          <header><p class="topic">快測 1｜第 2、3 題</p><h2>轉動圈數與弧度</h2></header>
+          <table class="values">
+            <tbody>
+              <tr><th scope="row">角位移（rad）</th><td class="blank"><span class="fragment" data-fragment-index="0">2π</span></td><td>π/2</td><td class="blank"><span class="fragment" data-fragment-index="2">0.8π</span></td></tr>
+              <tr><th scope="row">轉動圈數</th><td>1</td><td class="blank"><span class="fragment" data-fragment-index="1">0.25</span></td><td>0.4</td></tr>
+            </tbody>
+          </table>
+          <div class="question-card">
+            <h3>把 <var>a</var>、<var>b</var>、<var>c</var> 由小至大排列</h3>
+            <p><var>a</var> = 280°　 <var>b</var> = 3.14 rad　 <var>c</var> = 3π/2</p>
+            <p class="answer fragment">約 179.9° &lt; 270° &lt; 280°，所以 <var>b</var> &lt; <var>c</var> &lt; <var>a</var>。</p>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.12–13。先把所有角換成同一單位，才比較數值。以 2π rad 對應一圈。</p></aside>
+      </section>
+
+      <section id="quick-1-paths" class="quiz">
+        <div class="frame">
+          <header><p class="topic">快測 1｜第 4 題</p><h2>比較角位移和移動距離</h2></header>
+          <div class="split">
+            <figure class="diagram"><img src="media/paths-abc.webp" alt="X、Y、Z 從 O 左方的同一直線起步。X 和 Z 到達同一條虛線方向，Y 的轉角較小。"></figure>
+            <div class="stack quiz-stack">
+              <p>X、Y、Z 繞 O 移動。判斷敍述是否正確。</p>
+              <ol class="statements">
+                <li>X 和 Z 的角位移相同。<span class="answer fragment">正確</span></li>
+                <li>Z 的角位移比 Y 大。<span class="answer fragment">正確</span></li>
+                <li>X 和 Z 經過的距離相同。<span class="answer fragment">不正確</span></li>
+                <li>X 經過的距離比 Y 大。<span class="answer fragment">不正確</span></li>
+              </ol>
+              <p class="fragment note">比較角位移時看轉角。比較距離時沿各自的弧線看。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>合併原簡報 p.14–17。同一圖保留在一頁，逐項揭示答案。指圖比較：X、Z 的終點在同一條虛線方向，Y 的轉角較小，但 Y 的弧比 X 長。</p></aside>
+      </section>
+
+      <section id="angular-speed">
+        <div class="frame">
+          <header><p class="topic">角速度和角速率</p><h2>同一時間，轉角越大，角速率越大</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="angular-speed" width="760" height="435" role="img" aria-label="兩圓半徑相同。右邊每秒轉過的角是左邊的兩倍。"></canvas>
+              <figcaption><span>兩者同時起步，3 s 後停止示範</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <p><strong>角速度</strong>是每單位時間的角位移。<strong>角速率</strong>是角速度的量值。</p>
+              <div class="formula"><var>ω</var> = <var>θ</var> / <var>t</var><small>恆定角速率（rad s<sup>−1</sup>）</small></div>
+              <p class="note">1 rev s<sup>−1</sup> = 2π rad s<sup>−1</sup><br>物體以恆定的角速度作圓周運動時，<br>這種運動就稱為<strong>勻速圓周運動</strong>。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.18–19。角位移和角速度是矢量，本節聚焦量值。按「播放」，比較 3 s 內的角位移 2.10 rad 和 4.20 rad。時間相同，角位移兩倍，角速率亦是兩倍。</p></aside>
+      </section>
+
+      <section id="tangent">
+        <div class="frame">
+          <header><p class="topic">線速率</p><h2>線速度沿切線，方向持續改變</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="tangent" width="760" height="435" role="img" aria-label="勻速圓周運動的小球帶着等長的速度箭嘴，箭嘴沿切線，並與半徑垂直。"></canvas>
+              <figcaption><span>追蹤藍色速度箭嘴</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <p><strong>線速率 <var>v</var></strong> 是線速度的量值。</p>
+              <dl class="definitions"><div><dt>箭嘴長度</dt><dd>相同，代表線速率恆定</dd></div><div><dt>箭嘴方向</dt><dd>沿當前位置的切線，與半徑垂直</dd></div></dl>
+              <p class="note">勻速圓周運動的線速度方向隨位置改變。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.20。畫面自動循環。可在兩個相距約四分一圈的位置暫停，比較兩支箭嘴的長度和方向。學生如只提「速度一樣」，先追問是長度還是方向。</p></aside>
+      </section>
+
+      <section id="speed-derivation" class="guided">
+        <div class="frame">
+          <header><p class="topic">線速率｜推導</p><h2>怎樣由轉角求線速率？</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="displacement" width="760" height="435" role="img" aria-label="由 P 到 Q 的弧長 s 等於半徑 r 乘以弧度角 θ。"></canvas>
+              <figcaption><span>在時間 <var>t</var> 內沿弧移動</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <p>物體由 P 到 Q，轉過 <var>θ</var>，用了 <var>t</var>。</p>
+              <div class="step fragment"><span>用轉角表示弧長</span><strong><var>s</var> = <var>rθ</var></strong></div>
+              <div class="step fragment"><span>用弧長除以時間</span><strong><var>v</var> = <var>s</var>/<var>t</var> = <var>rθ</var>/<var>t</var></strong></div>
+              <div class="step fragment"><span>代入 <var>ω</var> = <var>θ</var>/<var>t</var></span><strong><var>v</var> = <var>rω</var></strong></div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.21。先播放 P 到 Q，請學生從圖找 s、r 和 θ。再逐次揭示三步，除以時間後辨認 θ/t。θ 要用 rad。</p></aside>
+      </section>
+
+      <section id="equal-omega">
+        <div class="frame">
+          <header><p class="topic">線速率｜固定角速率</p><h2>同一角速率，半徑越大，線速率越大</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="equal-omega" width="760" height="435" role="img" aria-label="A、B 以相同的角速率轉動。改變外圈半徑時，外圈的切向速度箭嘴隨線速率變長或變短。"></canvas>
+              <figcaption><span>轉角同步，速度箭嘴長度不同</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <p>A 和 B 以相同的 <var>ω</var> 轉動。</p>
+              <div class="formula"><var>v</var> = <var>rω</var><br><var>v</var> ∝ <var>r</var></div>
+              <div class="radius-control">
+                <div class="radius-heading">
+                  <label for="outer-radius">外圈半徑 <var>r</var><sub>B</sub></label>
+                  <output id="outer-radius-value" for="outer-radius">2.0 m</output>
+                </div>
+                <div class="radius-adjust">
+                  <input id="outer-radius" type="range" min="1.4" max="2.2" step="0.1" value="2" aria-describedby="radius-fixed">
+                  <button type="button" id="reset-radius">還原</button>
+                </div>
+                <p id="radius-fixed">固定 <var>r</var><sub>A</sub> = 1.0 m、<var>ω</var> = 0.80 rad s<sup>−1</sup></p>
+                <p class="sr-only">外圈線速率 <output id="outer-speed-value" for="outer-radius">1.60 m s⁻¹</output></p>
+              </div>
+              <p class="note">若 <var>r</var><sub>B</sub> = 2<var>r</var><sub>A</sub>，則<br><strong><var>v</var><sub>B</sub> = 2<var>v</var><sub>A</sub></strong>。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.22。先用初始值 rₐ＝1.0 m、rᵦ＝2.0 m 比較 0.80 和 1.60 m s⁻¹。再把 rᵦ 減至 1.5 m，讓學生找出 vᵦ 變為 1.20 m s⁻¹，以及兩點仍一起轉動。指出半徑和箭嘴長度均按比例繪畫。按「還原」回到 2.0 m，再到下一頁比較固定線速率的情況。</p></aside>
+      </section>
+
+      <section id="equal-speed">
+        <div class="frame">
+          <header><p class="topic">線速率｜固定線速率</p><h2>同一線速率，半徑越小，角速率越大</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="equal-speed" width="760" height="435" role="img" aria-label="P、Q 的切向速度箭嘴等長。內圈 P 轉得更快，所用時間相同時走過的弧長相同。"></canvas>
+              <figcaption><span>箭嘴等長，內圈轉得較快</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <p>P 和 Q 以相同的 <var>v</var> 沿各自的圓軌道移動。</p>
+              <div class="formula"><var>ω</var> = <var>v</var> / <var>r</var></div>
+              <p class="note">若 <var>r</var><sub>P</sub> &lt; <var>r</var><sub>Q</sub>，則<br><strong><var>ω</var><sub>P</sub> &gt; <var>ω</var><sub>Q</sub></strong>。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.23。沿用前頁的箭嘴比例。提醒在這一頁固定的是 v，同一時間所走弧長相同，轉角則不同。</p></aside>
+      </section>
+
+      <section id="carousel">
+        <div class="frame">
+          <header><p class="topic">例題 1｜角速率與線速率</p><h2>旋轉木馬上的思薇和珊妮</h2></header>
+          <div class="split">
+            <figure class="photo"><img src="media/carousel.webp" alt="原教材照片，兩人坐在離轉台中心不同距離的旋轉木馬上。"><figcaption>珊妮距中心 2 m　｜　思薇距中心 3 m</figcaption></figure>
+            <figure class="motion">
+              <canvas data-motion="carousel" width="760" height="435" role="img" aria-label="思薇和珊妮分別在半徑三米和二米的位置，同時轉動半圈。"></canvas>
+              <figcaption><span>半圈需 10 s，動畫以 5 s 示意</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+          </div>
+          <p class="note">兩人和轉台一起轉動。在相同時間內，兩人的角位移相同。</p>
+        </div>
+        <aside class="notes"><p>原簡報 p.24。先由照片辨認不同半徑，再按「播放」看俯視圖。圖中時間以題目量值標示，示範以兩倍速度播放。請學生比較兩人轉過的角與走過的弧長，再到下一頁列式。</p></aside>
+      </section>
+
+      <section id="carousel-solution" class="guided">
+        <div class="frame">
+          <header><p class="topic">例題 1｜列式及代入</p><h2>先求共同角速率，再分別求線速率</h2></header>
+          <p class="lead">思薇距中心 3 m，珊妮距中心 2 m。兩人以恆角速率轉動半圈需時 10 s。</p>
+          <div class="worked-list">
+            <div><h3>(a) 求角速率</h3><p class="fragment"><var>ω</var> = <var>θ</var>/<var>t</var> = π/10 ≈ <strong>0.314 rad s<sup>−1</sup></strong></p></div>
+            <div><h3>(b) 求 8 s 內的角位移</h3><p class="fragment"><var>θ</var> = <var>ωt</var> = (π/10) × 8 = 0.8π ≈ <strong>2.51 rad</strong>，即 <strong>144°</strong>。</p></div>
+            <div><h3>(c) 求兩人的線速率</h3><div class="fragment"><p>思薇　<var>v</var> = <var>rω</var> = 3 × π/10 ≈ <strong>0.942 m s<sup>−1</sup></strong></p><p>珊妮　<var>v</var> = <var>rω</var> = 2 × π/10 ≈ <strong>0.628 m s<sup>−1</sup></strong></p></div></div>
+          </div>
+        </div>
+        <aside class="notes"><p>合併原簡報 p.25–27。每問停留至學生選好式子，再揭示完整列式。以π/10代入，最後才取約數。</p></aside>
+      </section>
+
+      <section id="period">
+        <div class="frame">
+          <header><p class="topic">週期</p><h2>週期是一整圈所需的時間</h2></header>
+          <div class="split">
+            <figure class="motion">
+              <canvas data-motion="period" width="760" height="435" role="img" aria-label="計時從起點開始，小球返回起點時滿一圈，示例週期為四秒。"></canvas>
+              <figcaption><span>由起點運動至第一次回到起點</span><div class="motion-actions"><button type="button" data-toggle>播放</button><button type="button" data-replay>↻ 重播</button></div></figcaption>
+            </figure>
+            <div class="stack">
+              <div class="step"><span>一圈轉過 2π rad</span><strong><var>T</var> = 2π / <var>ω</var></strong></div>
+              <div class="step"><span>一圈走過 2π<var>r</var></span><strong><var>T</var> = 2π<var>r</var> / <var>v</var></strong></div>
+              <p class="note"><strong>週期 <var>T</var> 的單位是 s。</strong>已知角速率用第一式，已知線速率和半徑用第二式。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>合併原簡報 p.28–29。按「播放」並在半圈時暫停，請學生指出小球還未完成一圈。繼續播放，待小球第一次回到起點，從讀數辨認 4.00 s、2π rad 和一圈。以同一圈的弧長 2πr 連接兩式。</p></aside>
+      </section>
+
+      <section id="quick-2-table" class="quiz">
+        <div class="frame">
+          <header><p class="topic">快測 2｜第 1 題</p><h2>應用 <var>v</var> = <var>rω</var> 完成下表</h2></header>
+          <table class="values">
+            <thead><tr><th scope="col">小題</th><th scope="col"><var>r</var> / m</th><th scope="col"><var>ω</var> / rad s<sup>−1</sup></th><th scope="col"><var>v</var> / m s<sup>−1</sup></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">(a)</th><td>0.23</td><td>1600π</td><td class="blank"><span class="fragment">1160</span></td></tr>
+              <tr><th scope="row">(b)</th><td class="blank"><span class="fragment">2.00</span></td><td>10.4π</td><td>65.3</td></tr>
+              <tr><th scope="row">(c)</th><td>5</td><td class="blank"><span class="fragment">2.5</span></td><td>12.5</td></tr>
+            </tbody>
+          </table>
+          <p class="fragment note">三列的未知量各不相同。由 <var>v</var> = <var>rω</var> 可移項得 <var>r</var> = <var>v</var>/<var>ω</var> 或 <var>ω</var> = <var>v</var>/<var>r</var>。</p>
+        </div>
+        <aside class="notes"><p>原簡報 p.30，沿用原表指定的數值精度。可先讓學生指出每列的未知量，再核對代入式和單位。</p></aside>
+      </section>
+
+      <section id="quick-2-velocity" class="quiz">
+        <div class="frame">
+          <header><p class="topic">快測 2｜第 2 題</p><h2>勻速圓周運動的線速度恆定嗎？</h2></header>
+          <div class="split">
+            <div class="question-card">
+              <p class="lead">作勻速圓周運動的物體以恆定的線速度移動。</p>
+              <p>判斷敍述是否正確。</p>
+              <p class="answer fragment"><strong>不正確。</strong>線速率恆定，線速度方向沿切線持續改變。</p>
+            </div>
+            <p class="note fragment">回看等長的速度箭嘴，它們在圓周上指向不同方向。<br><a href="#/tangent">重看切線動畫</a></p>
+          </div>
+        </div>
+        <aside class="notes"><p>原簡報 p.31。先收學生答案和理由，再揭示結論。如果有人只注意「勻速」，回看切線動畫比較箭嘴方向。</p></aside>
+      </section>
+
+      <section id="quick-2-paths" class="quiz">
+        <div class="frame">
+          <header><p class="topic">快測 2｜第 3 題</p><h2>同一時間，怎樣比較三個物體？</h2></header>
+          <div class="split">
+            <figure class="diagram"><img src="media/paths-xyz.webp" alt="X、Y、Z 由線 L 同時起步。半徑比一比二比四，X 和 Z 到達同一虛線方向，Y 的轉角較小。"></figure>
+            <div class="stack quiz-stack">
+              <p>X、Y、Z 在同一時間由線 L 起步作勻速圓周運動。<var>r</var><sub>1</sub> : <var>r</var><sub>2</sub> : <var>r</var><sub>3</sub> = 1 : 2 : 4。</p>
+              <ol class="statements">
+                <li>X 和 Z 的線速率比是 1 : 4。<span class="answer fragment">正確</span></li>
+                <li>X 和 Y 的角速率比是 1 : 2。<span class="answer fragment">不正確</span></li>
+                <li>Y 和 Z 的週期比是 1 : 2。<span class="answer fragment">不正確</span></li>
+              </ol>
+              <p class="fragment note">同一時間內，<var>θ</var><sub>X</sub> = <var>θ</var><sub>Z</sub> &gt; <var>θ</var><sub>Y</sub>，所以 <var>ω</var><sub>Y</sub> &lt; <var>ω</var><sub>Z</sub>，<var>T</var><sub>Y</sub> &gt; <var>T</var><sub>Z</sub>。</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes"><p>合併原簡報 p.32–34。先比較轉角，由於用時相同，X 和 Z 的角速率相同，兩者的線速率比與半徑比相同。Y 的角速率較小，週期較長。</p></aside>
+      </section>
+
+      <section id="summary">
+        <div class="frame">
+          <header><p class="topic">9.1 小結</p><h2>用四個物理量描述圓周運動</h2></header>
+          <div class="summary-grid">
+            <div><h3>轉角</h3><p class="formula"><var>θ</var> = <var>s</var> / <var>r</var></p><p>角位移以 rad 表示。</p></div>
+            <div><h3>每秒轉角</h3><p class="formula"><var>ω</var> = <var>θ</var> / <var>t</var></p><p>角速率以 rad s<sup>−1</sup> 表示。</p></div>
+            <div><h3>每秒弧長</h3><p class="formula"><var>v</var> = <var>rω</var></p><p>線速率以 m s<sup>−1</sup> 表示。</p></div>
+            <div><h3>一圈用時</h3><p class="formula"><var>T</var> = 2π/<var>ω</var> = 2π<var>r</var>/<var>v</var></p><p>週期以 s 表示。</p></div>
+          </div>
+          <p class="note">勻速圓周運動的線速率恆定，線速度方向沿切線持續改變。</p>
+        </div>
+        <aside class="notes"><p>由 θ、ω、v、T 四條式連回圖上的弧、半徑和轉角。下一節可由「速度方向改變」銜接向心加速度。</p><p>教材來源：Oxford《9.1 描述圓周運動》，p.3–34。保留原圖、例題及快測，原 p.35–40 的簡易練習略去。</p></aside>
+      </section>
+    </div>
+  </div>
+  <script src="vendor/package/dist/reveal.js"></script>
+  <script src="vendor/package/plugin/notes/notes.js"></script>
+  <script src="deck.js?v=20261201"></script>
+</body>
+</html>
