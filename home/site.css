@@ -163,6 +163,10 @@ body[data-paused] .ground-hint { visibility: hidden; }
   display: flex; align-items: center; gap: .8em; min-height: 44px; padding: .45em .4em;
   list-style: none; cursor: pointer; font: 650 17px/1.35 var(--chinese);
 }
+/* Match the five 44px book rows, their dividers and the list's top border. */
+#lessons .book-list { height: calc(5 * (44px + 1px) + 1px); min-height: 0; }
+#lessons details[open] > summary { position: sticky; top: 0; z-index: 3; }
+#lessons .book-list { scroll-padding-top: 44px; }
 .book-list summary::-webkit-details-marker { display: none; }
 .book-list summary::after { content: '+'; margin-left: auto; font: 18px var(--mono); }
 .book-list:has(details[open]) > details:not([open]), .book-return { display: none; }
