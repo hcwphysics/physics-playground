@@ -167,6 +167,8 @@ body[data-paused] .ground-hint { visibility: hidden; }
 #lessons .book-list { height: calc(5 * (44px + 1px) + 1px); min-height: 0; }
 #lessons details[open] > summary { position: sticky; top: 0; z-index: 3; }
 #lessons .book-list { scroll-padding-top: 44px; }
+#lessons .entries a { min-height: 44px; padding-block: 4px; font-size: 17px; }
+#lessons .entries .topic { font-size: 13px; }
 .book-list summary::-webkit-details-marker { display: none; }
 .book-list summary::after { content: '+'; margin-left: auto; font: 18px var(--mono); }
 .book-list:has(details[open]) > details:not([open]), .book-return { display: none; }
