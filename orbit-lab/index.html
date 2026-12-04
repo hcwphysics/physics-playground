@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101318"><title>Orbit Lab · 雙衛星軌道實驗室</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three.min.js"></script><script defer src="vendor/earth-texture.js"></script>
+  <script defer src="lessons.js"></script><script defer src="scene.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-orbit" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="currentColor" stroke="none"/><ellipse cx="16" cy="16" rx="15" ry="6" transform="rotate(-37 16 16)" stroke-width="1.7"/><circle cx="26" cy="6" r="2.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-mission" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Zm4 3v5c3 3 7 3 10 0v-5m4-3v7"/></symbol>
+    <symbol id="i-demo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m8 21 4-4 4 4"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="6" width="13" height="15" rx="2"/><path d="M4 17V5a2 2 0 0 1 2-2h10M10 11h7m-7 4h5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v6h6M5 10a8 8 0 1 1 .5 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-view" viewBox="0 0 24 24"><path d="m3 12 9-6 9 6-9 6-9-6Zm0 4 9 6 9-6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 13h5l3-8 4 15 3-9h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </defs></svg>
+  <header id="top"><div class="head-inner"><a class="brand" href="#top" aria-label="返回頁首"><svg><use href="#i-orbit"/></svg>Orbit <b>Lab</b></a>
+    <nav aria-label="實驗室導覽"><button id="studentNav"></button><button id="teacherNav"></button><button id="cardsNav"></button></nav>
+  </div></header>
+  <main><section class="intro"><div><p class="eyebrow"><span></span> HKDSE PHYSICS <i>/</i> GRAVITATION</p><h1 id="title"></h1><p id="subtitle"></p></div><div id="progress"></div></section>
+    <div id="missions" role="group" aria-label="選擇任務"></div>
+    <div class="layout"><div class="left">
+      <section id="viewer" class="pane"><div class="bar"><h2><svg><use href="#i-target"/></svg>軌道觀測窗</h2><div class="bar-tools"><button id="viewBtn"></button><button id="fullBtn" class="icon-btn" aria-label="放大觀測窗" title="放大觀測窗"><svg><use href="#i-expand"/></svg></button></div></div>
+        <div id="space" role="img" aria-label="地球、衛星及軌道的模擬畫面"><svg id="measure" aria-hidden="true"></svg><div id="skyLabels"></div><span class="view-code">ORBITAL VIEW</span><div id="sceneKey"></div><span id="rendererNote" hidden>平面繪圖模式</span></div>
+        <div class="transport"><button id="playBtn"></button><button id="resetBtn" class="icon-btn" title="軌道回到起點" aria-label="軌道回到起點"><svg><use href="#i-reset"/></svg></button><select id="speed" aria-label="時間倍率"><option value="class">課堂快播</option><option value="1">×1</option><option value="10">×10</option><option value="100">×100</option></select><span class="time"><svg><use href="#i-clock"/></svg><span id="simTime">00:00:00</span></span></div>
+      </section>
+      <section class="pane telemetry"><div class="bar"><h2><svg><use href="#i-wave"/></svg>觀測數據</h2><button id="units"></button></div><div id="readings"></div></section>
+    </div><section class="pane worksheet" id="worksheet" aria-label="任務操作區"></section></div>
+  </main>
+  <dialog id="modal"><div class="dialog-top"><h2 id="modalTitle"></h2><button id="closeModal" aria-label="關閉">×</button></div><div id="modalBody"></div></dialog>
+  <noscript>請啟用 JavaScript 以操作模擬。</noscript>
+</body></html>
