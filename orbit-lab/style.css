@@ -147,3 +147,24 @@
   margin-right: 5px;
 }
 .lap-log small { font-size: 12px; }
+.mass-readings {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mass-readings th, .mass-readings td {
+  padding: 6px 4px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.mass-readings thead th {
+  color: var(--sub);
+  font-size: 12px;
+}
+.mass-readings td { white-space: nowrap; }
+.mass-readings td:last-child {
+  color: var(--blue);
+  font-weight: 700;
+}

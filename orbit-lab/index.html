@@ -4,10 +4,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f8ba65'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='6' transform='rotate(-35 16 16)' fill='none' stroke='%23f8ba65' stroke-width='2'/%3E%3C/svg%3E">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101318"><title>Orbit Lab · 雙衛星軌道實驗室</title>
-  <link rel="stylesheet" href="style.css?v=race-worksheet">
+  <link rel="stylesheet" href="style.css?v=mass-worksheet">
   <script defer src="vendor/three.min.js"></script><script defer src="vendor/earth-texture.js"></script>
-  <script defer src="lessons.js"></script><script defer src="scene.js?v=height-worksheet"></script>
-  <script defer src="height-worksheet.js"></script><script defer src="race-worksheet.js"></script><script defer src="app.js?v=race-worksheet"></script>
+  <script defer src="lessons.js"></script><script defer src="scene.js?v=mass-worksheet"></script>
+  <script defer src="height-worksheet.js"></script><script defer src="race-worksheet.js"></script>
+  <script defer src="mass-worksheet.js"></script><script defer src="app.js?v=mass-worksheet"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -39,6 +40,61 @@
       </section>
       <section class="pane telemetry" id="telemetry"><div class="bar"><h2><svg><use href="#i-wave"/></svg>觀測數據</h2><button id="units"></button></div><div id="readings"></div></section>
     </div><section class="pane worksheet" id="worksheet" aria-label="任務操作區"></section>
+    <section class="pane worksheet" id="massWorksheet" aria-label="重量級對決工作紙" hidden>
+      <div class="height-sheet-top">
+        <h2>跟工作紙完成實驗</h2>
+        <a class="worksheet-download" href="mass-worksheet.pdf" download="Orbit Lab 重量級對決工作紙.pdf">下載 A4 工作紙</a>
+      </div>
+      <section class="height-step" aria-labelledby="massRead">
+        <h3 id="massRead"><span>1</span> 讀題及預測</h3>
+        <p>衛星 A、B 繞同一地球，在同一圓軌道上運行。B 的質量是 A 的 4 倍。</p>
+        <p class="height-question">與 A 相比，B 所受的引力大小、加速度大小和週期，分別會較大、相同還是較小？</p>
+        <details>
+          <summary>提示 1 · 分辨三個物理量</summary>
+          <p>引力 <var>F<sub>g</sub></var> 是地球施加的力。加速度大小 <var>a</var> 反映速度向量改變得多快。週期 <var>T</var> 是完成一圈所需的時間。</p>
+          <p>先圈出題目中兩顆衛星相同的條件，再找出改變的量。</p>
+        </details>
+        <button type="button" class="primary wide" id="beginMassObserve">我已在紙上寫下三項預測</button>
+      </section>
+      <section class="height-step" id="massObserveStep" aria-labelledby="massObserve" hidden>
+        <h3 id="massObserve" tabindex="-1"><span>2</span> 觀察與記錄</h3>
+        <p>切換箭頭，分別比較兩種物理量的大小。播放至 A 完成一圈，查看兩顆衛星各完成了幾圈。</p>
+        <div class="actions" role="group" aria-label="觀察箭頭">
+          <button type="button" data-mass-vector="F" aria-pressed="true">引力箭頭</button>
+          <button type="button" data-mass-vector="a" aria-pressed="false">加速度箭頭</button>
+        </div>
+        <p id="massVectorNote" class="height-feedback" role="status">這組箭頭的長度表示引力大小，方向指向地心。</p>
+        <button type="button" class="primary wide" id="massPlay">播放至 A 完成一圈</button>
+        <a class="height-jump" href="#viewer">到軌道圖查看箭頭</a>
+        <p id="massLapReadout" class="height-feedback" role="status"></p>
+        <table class="mass-readings" id="massReadings" aria-label="A、B 的觀測數據及比值" hidden>
+          <thead><tr><th scope="col">物理量</th><th scope="col">A</th><th scope="col">B</th><th scope="col">B/A</th></tr></thead>
+          <tbody>
+            <tr data-mass-reading="F"><th scope="row">引力大小</th><td></td><td></td><td></td></tr>
+            <tr data-mass-reading="a"><th scope="row">加速度大小</th><td></td><td></td><td></td></tr>
+            <tr data-mass-reading="T"><th scope="row">週期</th><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="height-step" id="massExplainStep" aria-labelledby="massExplain" hidden>
+        <h3 id="massExplain"><span>3</span> 比較與解釋</h3>
+        <p>把三個比值填上工作紙。從相同的軌道半徑出發，解釋為何引力和加速度大小的比較結果會不同，再推到週期。</p>
+        <details>
+          <summary>提示 2 · 由引力求加速度</summary>
+          <p>在 <var>F<sub>g</sub> = GMm/r²</var> 中，兩顆衛星的 <var>M</var> 和 <var>r</var> 相同。當 <var>m</var> 增至 4 倍，<var>F<sub>g</sub></var> 也增至 4 倍。</p>
+          <p>加速度大小是 <var>a = F<sub>g</sub>/m</var>。把引力和質量的倍數分別寫在分子及分母，再求加速度的倍數。</p>
+        </details>
+        <details>
+          <summary>提示 3 · 由加速度推到週期</summary>
+          <p>圓周運動中 <var>v² = ar</var>。兩顆衛星的加速度大小和半徑都相同，先判斷速率 <var>v</var> 的比較結果。</p>
+          <p>再用 <var>T = 2πr/v</var>，想想兩顆衛星完成同樣長的一圈各要多久。</p>
+        </details>
+      </section>
+      <section class="height-step" id="massPracticeStep" aria-labelledby="massPractice" hidden>
+        <h3 id="massPractice"><span>4</span> 獨立練習</h3>
+        <p>到紙上用新的質量比，比較衛星 X 和 Y 的三個物理量。</p>
+      </section>
+    </section>
     <section class="pane worksheet height-sheet" id="heightWorksheet" aria-label="高度陷阱工作紙" hidden>
       <div class="height-sheet-top">
         <h2>跟工作紙完成實驗</h2>

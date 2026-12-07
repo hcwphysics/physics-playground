@@ -173,7 +173,7 @@ class OrbitView {
       const name=cfg.names[i]+(f.counts ? " · "+f.counts[i]+" 圈" : "");
       if(el.textContent!==name) el.textContent=name;
       const tail = f.trails?.[i] || [];
-      const len = f.forces?.[i] || 0;
+      const len = f.arrowLengths?.[i] || 0;
       if(this.renderer) {
         const sat=this.sats[i]; sat.position.set(...p); sat.rotation.set(.22,.2,Math.atan2(point.y,point.x)+.35);
         const arrow=this.arrows[i]; arrow.visible=len>0;
@@ -240,7 +240,7 @@ class OrbitView {
       const p=this.pos(pt.x,pt.y,i),[x,y]=this.screen(p),color=orbitColors[i];
       path((f.trails?.[i]||[]).map(v=>this.pos(v.x,v.y,i)),color,2);
       ctx.fillStyle=color;ctx.fillRect(x-9,y-2,18,4);ctx.fillStyle="#f1f5f5";ctx.fillRect(x-3,y-4,6,8);
-      const len=f.forces?.[i];
+      const len=f.arrowLengths?.[i];
       if(len) {
         const k=1-len/Math.hypot(pt.x,pt.y),q=this.pos(pt.x*k,pt.y*k,i);
         path([p,q],color,2);const [ex,ey]=this.screen(q),ang=Math.atan2(ey-y,ex-x);
