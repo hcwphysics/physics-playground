@@ -133,3 +133,17 @@
     text-underline-offset: 3px;
   }
 }
+.race-telemetry-note {
+  padding: 12px 16px;
+  color: var(--sub);
+  font-size: 14px;
+}
+#raceRecordForm label {
+  display: block;
+  margin-bottom: 5px;
+}
+#raceLapInput {
+  width: 66px;
+  margin-right: 5px;
+}
+.lap-log small { font-size: 12px; }

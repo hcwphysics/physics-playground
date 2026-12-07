@@ -4,10 +4,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f8ba65'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='6' transform='rotate(-35 16 16)' fill='none' stroke='%23f8ba65' stroke-width='2'/%3E%3C/svg%3E">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101318"><title>Orbit Lab · 雙衛星軌道實驗室</title>
-  <link rel="stylesheet" href="style.css?v=height-worksheet">
+  <link rel="stylesheet" href="style.css?v=race-worksheet">
   <script defer src="vendor/three.min.js"></script><script defer src="vendor/earth-texture.js"></script>
   <script defer src="lessons.js"></script><script defer src="scene.js?v=height-worksheet"></script>
-  <script defer src="height-worksheet.js"></script><script defer src="app.js?v=height-worksheet"></script>
+  <script defer src="height-worksheet.js"></script><script defer src="race-worksheet.js"></script><script defer src="app.js?v=race-worksheet"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -28,12 +28,12 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   </defs></svg>
   <header id="top"><div class="head-inner"><a class="brand" href="#top" aria-label="返回頁首"><svg><use href="#i-orbit"/></svg>Orbit <b>Lab</b></a>
-    <nav aria-label="實驗室導覽"><button id="studentNav"></button><button id="teacherNav"></button><button id="heightNav"></button><button id="cardsNav"></button></nav>
+    <nav aria-label="實驗室導覽"><button id="studentNav"></button><button id="teacherNav"></button><button id="worksheetNav" aria-haspopup="dialog"></button><button id="cardsNav"></button></nav>
   </div></header>
   <main><section class="intro"><div><p class="eyebrow"><span></span> HKDSE PHYSICS <i>/</i> GRAVITATION</p><h1 id="title"></h1><p id="subtitle"></p></div><div id="progress"></div></section>
     <div id="missions" role="group" aria-label="選擇任務"></div>
     <div class="layout"><div class="left">
-      <section id="viewer" class="pane"><div class="bar"><h2><svg><use href="#i-target"/></svg>軌道觀測窗</h2><div class="bar-tools"><a class="height-jump" id="heightJump" href="#heightWorksheet" hidden>到工作紙</a><button id="viewBtn"></button><button id="fullBtn" class="icon-btn" aria-label="放大觀測窗" title="放大觀測窗"><svg><use href="#i-expand"/></svg></button></div></div>
+      <section id="viewer" class="pane"><div class="bar"><h2><svg><use href="#i-target"/></svg>軌道觀測窗</h2><div class="bar-tools"><a class="height-jump" id="worksheetJump" href="#heightWorksheet" hidden>到工作紙</a><button id="viewBtn"></button><button id="fullBtn" class="icon-btn" aria-label="放大觀測窗" title="放大觀測窗"><svg><use href="#i-expand"/></svg></button></div></div>
         <div id="space" role="img" aria-label="地球、衛星及軌道的模擬畫面"><svg id="measure" aria-hidden="true"></svg><div id="skyLabels"></div><span class="view-code">ORBITAL VIEW</span><div id="sceneKey"></div><span id="rendererNote" hidden>平面繪圖模式</span></div>
         <div class="transport" id="transport"><button id="playBtn"></button><button id="resetBtn" class="icon-btn" title="軌道回到起點" aria-label="軌道回到起點"><svg><use href="#i-reset"/></svg></button><select id="speed" aria-label="時間倍率"><option value="class">課堂快播</option><option value="1">×1</option><option value="10">×10</option><option value="100">×100</option></select><span class="time"><svg><use href="#i-clock"/></svg><span id="simTime">00:00:00</span></span></div>
       </section>
@@ -108,6 +108,66 @@
       <section class="height-step" id="heightPracticeStep" aria-labelledby="heightPractice" hidden>
         <h3 id="heightPractice"><span>4</span> 獨立練習</h3>
         <p>請完成紙上的新題。用 X、Y 的新高度畫圖，再寫出引力比的算式。</p>
+      </section>
+    </section>
+    <section class="pane worksheet" id="raceWorksheet" aria-label="內外圈賽跑工作紙" hidden>
+      <div class="height-sheet-top">
+        <h2>跟工作紙完成實驗</h2>
+        <a class="worksheet-download" href="race-worksheet.pdf" download="Orbit Lab 內外圈賽跑工作紙.pdf">下載 A4 工作紙</a>
+      </div>
+      <section class="height-step" aria-labelledby="raceRead">
+        <h3 id="raceRead"><span>1</span> 讀題及預測</h3>
+        <p>內圈是 A，外圈是 B。B 的軌道半徑是 A 的 4 倍。在衛星模式，兩顆衛星質量相同，繞同一中心天體。在轉盤模式，A 和 B 固定在同一轉盤上。</p>
+        <p class="height-question">在兩個模式中，B 的週期分別是 A 的多少倍？</p>
+        <details>
+          <summary>提示 1 · 讀懂週期</summary>
+          <p>週期 <var>T</var> 是完成一圈所需的時間。「B 的週期是 A 的多少倍」就是 <var>T<sub>B</sub>/T<sub>A</sub></var>。</p>
+          <p>每次實驗兩者共用一個時鐘。先讓 B 完成一圈，再看同一段時間 A 完成了幾圈。</p>
+        </details>
+        <button class="primary wide" id="beginRaceMeasure" type="button">我已在紙上寫下預測</button>
+      </section>
+      <section class="height-step" id="raceMeasureStep" aria-labelledby="raceMeasure" hidden>
+        <h3 id="raceMeasure" tabindex="-1"><span>2</span> 觀察與記錄</h3>
+        <p>兩個模式各播一次。每次在 B 完成一圈時定格，把 A、B 的圈數記在紙上，再確認 A 的圈數。</p>
+        <div class="actions" role="group" aria-label="實驗模式">
+          <button type="button" data-race-mode="0" aria-pressed="true">衛星</button>
+          <button type="button" data-race-mode="1" aria-pressed="false">轉盤</button>
+        </div>
+        <button type="button" class="primary wide" id="racePlay">播放至 B 完成一圈</button>
+        <a class="height-jump" href="#viewer">到軌道圖觀看</a>
+        <p id="raceLapReadout" class="height-feedback" role="status"></p>
+        <form id="raceRecordForm" hidden>
+          <label for="raceLapInput">B 完成一圈時，A 完成了幾圈？</label>
+          <input id="raceLapInput" name="lapsA" type="number" min="1" step="1" inputmode="numeric" required>
+          <button type="submit">記錄圈數</button>
+        </form>
+        <div class="lap-log" id="raceLapLog" aria-live="polite" aria-label="兩種模式的圈數記錄">
+          <div>衛星 · A:B<strong data-race-log="0">待記錄</strong></div>
+          <div>轉盤 · A:B<strong data-race-log="1">待記錄</strong></div>
+        </div>
+        <p class="height-feedback" id="raceRecordFeedback" role="status">兩組圈數都記錄後，即可比較週期。</p>
+      </section>
+      <section class="height-step" id="raceCompareStep" aria-labelledby="raceCompare" hidden>
+        <h3 id="raceCompare" tabindex="-1"><span>3</span> 比較與列式</h3>
+        <div class="lap-log" aria-label="週期比">
+          <div>衛星 · <var>T<sub>B</sub>/T<sub>A</sub></var><strong data-race-period="0"></strong></div>
+          <div>轉盤 · <var>T<sub>B</sub>/T<sub>A</sub></var><strong data-race-period="1"></strong></div>
+        </div>
+        <p>在紙上寫出圈數怎樣換成週期比，再比較外圈在兩個模式中的速率。</p>
+        <details>
+          <summary>提示 2 · 由圈數求週期</summary>
+          <p>同一段時間內，若 A 轉了 <var>N<sub>A</sub></var> 圈、B 轉了 <var>N<sub>B</sub></var> 圈，便有 <var>N<sub>A</sub>T<sub>A</sub> = N<sub>B</sub>T<sub>B</sub></var>。因此 <var>T<sub>B</sub>/T<sub>A</sub> = N<sub>A</sub>/N<sub>B</sub></var>。</p>
+          <p>例如同樣經過 12 分鐘，A 轉了 3 圈，B 轉了 1 圈。A 每圈用 4 分鐘，B 每圈用 12 分鐘，所以 B 的週期是 A 的 3 倍。</p>
+        </details>
+        <details>
+          <summary>提示 3 · 由半徑求速率和週期</summary>
+          <p>在兩個模式都可用 <var>v = 2πr/T</var>。先比較兩者的半徑和週期，再判斷外圈的速率。</p>
+          <p>遇到新的衛星題時，若兩顆衛星繞同一中心天體，先用 <var>v² = GM/r</var> 求速率比，再用 <var>T = 2πr/v</var> 求週期比。</p>
+        </details>
+      </section>
+      <section class="height-step" id="racePracticeStep" aria-labelledby="racePractice" hidden>
+        <h3 id="racePractice"><span>4</span> 獨立練習</h3>
+        <p>用紙上新題給出的半徑比，先求速率比，再求週期比。</p>
       </section>
     </section>
     </div>
