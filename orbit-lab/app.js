@@ -17,21 +17,30 @@ try {
 } catch {}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(records));}catch{}}
 const firstOpen=records.findIndex(s=>s.phase<4);
-let mode="student", level=firstOpen<0?0:firstOpen, demo=0, disc=false, si=false;
+const hasHeightRoute=()=>new URLSearchParams(location.search).get("worksheet")==="height";
+let mode=hasHeightRoute()?"height":"student", level=firstOpen<0?0:firstOpen, demo=0, disc=false, si=false;
 let elapsed=0, playing=false, targetTime=null, speedRatio=1, flight=null, cut=null, impact=false, out=false;
 let revealed=false, shownExit=[false,false,false], status="", graphSamples=[], sampleR=2, extended=false, reviewing=false;
 let boss=null, sceneCfg=null, bodies=[], previousStamp=0;
 const view=new OrbitView($("space"),$("skyLabels"));
 const isStudent=()=>mode==="student";
+const isHeightWorksheet=()=>mode==="height";
+const heightLesson=lessons[2];
+const heightWorksheet=new HeightWorksheet($("heightWorksheet"),heightLesson.bodies,(index,part)=>{
+  view.measured=index;
+  view.measurePart=part;
+  updateScene();
+});
 const record=()=>records[level];
 const lesson=()=>lessons[level];
 const completeCount=()=>records.filter(s=>s.phase===4).length;
-const canPlay=()=>isStudent()?record().phase>0:mode==="boss"?boss.checked:demo<3;
+const canPlay=()=>isStudent()?record().phase>0:mode==="boss"?boss.checked:mode==="teacher"&&demo<3;
 const point=(r,a)=>({x:r*Math.cos(a),y:r*Math.sin(a)});
 const phaseOffsets=[.28,.28+Math.PI];
 function setScene(){
   let split=false,reference=false, names=["A","B"];
   if(isStudent()){bodies=lesson().bodies;split=level===3;}
+  else if(isHeightWorksheet()){bodies=heightLesson.bodies;}
   else if(mode==="boss"){bodies=boss.bodies;}
   else {bodies=[orbit(demo===2?1+400000/RE:2)];reference=demo===1;names=["衛星"];}
   sceneCfg={radii:bodies.map(b=>b.r),names,split,reference,disc:isStudent()&&level===1&&disc};
@@ -140,6 +149,9 @@ function updateControls(){
   $("resetBtn").disabled=!open;$("speed").disabled=!open||targetTime!==null;
   $("viewBtn").innerHTML=icon("view")+(view.top?"俯視圖":"斜視圖");
   $("viewBtn").title="切換俯視／斜視";
+  $("viewBtn").hidden=isHeightWorksheet();
+  $("transport").hidden=isHeightWorksheet();
+  $("heightJump").hidden=!isHeightWorksheet();
   $("units").hidden=mode==="teacher";
   $("units").textContent=si?"SI 數值 · 切換":"B/A 比例 · 切換";$("units").disabled=!open;
 }
@@ -148,7 +160,7 @@ function ratio(x){return ratios.find(([n])=>Math.abs(n-x)<1e-7)?.[1]||Number(x.t
 const spec=[["r","軌道半徑 r","m"],["v","速率 v","m/s"],["omega","角速度 ω","rad/s"],["T","週期 T","s"],["a","加速度 a","m/s²"],["F","引力 F𝗀","N"]];
 function metric(name,value,masked=false){return '<div class="metric"><small>'+name+'</small><strong class="'+(masked?"masked":"")+'">'+value+'</strong></div>';}
 function updateReadings(){
-  if(!bodies.length)return;
+  if(!bodies.length||isHeightWorksheet())return;
   const open=canPlay();
   if(mode==="teacher"){
     const b=bodies[0];
@@ -171,11 +183,18 @@ function updateReadings(){
   $("readings").innerHTML='<div class="metrics">'+cells+'</div><div class="micro">'+(open?(si?"SI 數值依次顯示 A / B。":"各數值表示 B 是 A 的多少倍。"):"提交預測後顯示觀測數據。")+'</div>';
 }
 function renderChrome(){
-  const student=isStudent(),teacher=mode==="teacher";
+  const student=isStudent(),teacher=mode==="teacher",height=isHeightWorksheet();
   $("studentNav").innerHTML=icon("mission")+"學生任務";$("teacherNav").innerHTML=icon("demo")+"教師演示";$("cardsNav").innerHTML=icon("cards")+"規律卡";
-  $("studentNav").classList.toggle("active",!teacher);$("teacherNav").classList.toggle("active",teacher);
-  $("title").textContent=teacher?"教師演示":mode==="boss"?"綜合挑戰":"雙衛星軌道實驗室";
-  $("subtitle").textContent=teacher?"投影軌道實驗，讓全班先預測，再觀察。":mode==="boss"?"同時改變兩個條件，運用規律卡比較兩顆衛星。":"比較兩顆衛星，從預測、觀察到解釋軌道運動。";
+  $("heightNav").innerHTML=icon("cards")+"工作紙模式";
+  $("studentNav").classList.toggle("active",student||mode==="boss");
+  $("teacherNav").classList.toggle("active",teacher);
+  $("heightNav").classList.toggle("active",height);
+  $("heightNav").setAttribute("aria-pressed",String(height));
+  $("title").textContent=height?heightLesson.name:teacher?"教師演示":mode==="boss"?"綜合挑戰":"雙衛星軌道實驗室";
+  $("subtitle").textContent=height?"從離地高度找軌道半徑，再比較兩顆衛星所受的引力。":teacher?"投影軌道實驗，讓全班先預測，再觀察。":mode==="boss"?"同時改變兩個條件，運用規律卡比較兩顆衛星。":"比較兩顆衛星，從預測、觀察到解釋軌道運動。";
+  $("progress").hidden=height;$("missions").hidden=height;$("telemetry").hidden=height;
+  $("space").setAttribute("aria-label",height?"從上方觀察地球和衛星 A、B 的軌道。用工作紙區的按鈕顯示尺標。":"地球、衛星及軌道的模擬畫面");
+  if(height)return;
   const n=completeCount();
   $("progress").innerHTML='<div class="progress-line">任務進度 <b>'+String(n).padStart(2,"0")+' / 04</b></div><div class="ticks">'+lessons.map((_,i)=>'<i class="'+(records[i].phase===4?"done":"")+'"></i>').join("")+'</div>';
   $("missions").innerHTML=(teacher?demos:lessons).map((l,i)=>{
@@ -309,16 +328,27 @@ function bossAnswer(key){
   return Math.abs(q-1)<1e-8?1:q>1?2:0;
 }
 function renderSheet(){
+  $("worksheet").hidden=isHeightWorksheet();
+  $("heightWorksheet").hidden=!isHeightWorksheet();
+  if(isHeightWorksheet())return;
   const focused=document.activeElement?.dataset?.act,oldFocus=$("worksheet").contains(document.activeElement);
   $("worksheet").innerHTML=(isStudent()?studentSheet():mode==="teacher"?teacherSheet():bossSheet())+(status?'<p role="status" class="notice">'+status+'</p>':"");
   if(oldFocus&&focused)$("worksheet").querySelector('[data-act="'+focused+'"]')?.focus({preventScroll:true});
 }
 function restartView(){
-  lapStopped=false;view.measured=null;view.top=mode==="teacher"&&demo===1;
+  lapStopped=false;view.measured=null;view.measurePart=null;
+  view.top=isHeightWorksheet()||(mode==="teacher"&&demo===1);
   elapsed=0;playing=false;targetTime=null;cut=null;flight=null;out=false;impact=false;
   view.flightExtent=0;
   disc=false;si=false;status="";extended=false;reviewing=false;
   $("speed").value="class";setScene();renderChrome();renderSheet();updateControls();updateReadings();
+  if(isHeightWorksheet())heightWorksheet.restoreView();
+  if(isHeightWorksheet()!==hasHeightRoute()){
+    const url=new URL(location.href);
+    if(isHeightWorksheet())url.searchParams.set("worksheet","height");
+    else url.searchParams.delete("worksheet");
+    try{history.replaceState(null,"",url);}catch{}
+  }
 }
 function modalCards(){
   playing=false;updateControls();$("modalTitle").textContent="我的規律卡";
@@ -406,6 +436,7 @@ document.addEventListener("click",e=>{
 });
 $("studentNav").onclick=()=>{mode="student";restartView();};
 $("teacherNav").onclick=()=>{mode="teacher";restartView();};
+$("heightNav").onclick=()=>{mode="height";restartView();};
 $("cardsNav").onclick=modalCards;$("closeModal").onclick=()=>$("modal").close();
 $("playBtn").onclick=togglePlay;
 $("resetBtn").onclick=()=>{resetSim();renderSheet();};
@@ -418,12 +449,16 @@ $("fullBtn").onclick=async()=>{
   else try{await viewer.requestFullscreen();}catch{viewer.classList.add("zoomed");}
 };
 $("space").addEventListener("click",event=>{
-  if(!isStudent()||level!==2||!(record().phase===1||reviewing))return;
+  const canMeasure=isStudent()&&level===2&&(record().phase===1||reviewing);
+  if(!isHeightWorksheet()&&!canMeasure)return;
   const bounds=$("space").getBoundingClientRect();
   const x=event.clientX-bounds.left,y=event.clientY-bounds.top;
   view.frame.points.forEach((p,i)=>{
     const [sx,sy]=view.screen(view.pos(p.x,p.y,i));
-    if(Math.hypot(x-sx,y-sy)<30||view.anchors[i].contains(event.target))chooseAction("measure-"+i);
+    if(Math.hypot(x-sx,y-sy)<30||view.anchors[i].contains(event.target)){
+      if(isHeightWorksheet())heightWorksheet.measure(i);
+      else chooseAction("measure-"+i);
+    }
   });
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("viewer").classList.remove("zoomed");});

@@ -8,3 +8,128 @@
 @media(max-width:410px){.head-inner nav button{font-size:11px;padding-inline:5px}.head-inner nav svg{display:none}.brand{font-size:20px}.intro{align-items:start}#progress{width:60px}.progress-line{display:grid}.bar{padding-inline:10px}.transport{gap:5px}.transport button,.transport select{font-size:12px}.view-code{left:10px}.mission .mi-name{font-size:12px}}
 @media(max-width:740px){.progress-line{display:flex;flex-direction:column;align-items:flex-end;line-height:1.4;white-space:nowrap}.progress-line b{white-space:nowrap}}
 #space #measure{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;stroke:#c4d1dd;stroke-width:3}#measure text{fill:#fff;stroke:#101820;stroke-width:3;paint-order:stroke;text-anchor:middle;font:700 13px var(--mono)}#measure line.height{stroke:var(--gold)}#measure .height{animation:measure-in .35s .45s both}#measure .total{animation:measure-in .35s .95s both}@keyframes measure-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){#measure .height,#measure .total{animation:none}}.lap-log{display:flex;gap:10px;margin:12px 0}.lap-log div{flex:1;padding:8px 10px;background:#10171e;border-radius:5px;color:var(--sub)}.lap-log strong{display:block;color:var(--blue)}#lapInput{width:60px;padding:5px;margin:4px;color:inherit;background:#10171e;border:1px solid var(--line)}
+.worksheet-download {
+  display: inline-block;
+  color: var(--blue);
+  padding-block: 6px;
+  text-underline-offset: 3px;
+  font-size: 14px;
+}
+.height-sheet-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.height-step {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.height-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 0;
+}
+.height-step h3 span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  color: #21190f;
+  background: var(--gold);
+  font: 700 13px var(--mono);
+}
+.height-step p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.height-step .height-question {
+  margin-top: 7px;
+  font-weight: 700;
+}
+.height-step details p {
+  margin: 7px 0;
+}
+.height-step button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.height-rulers {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: #10171e;
+  border-radius: 6px;
+}
+.height-rulers > div + div {
+  margin-top: 8px;
+}
+.height-ruler-scale {
+  display: grid;
+  grid-template-columns: calc(100% / var(--radius)) 1fr;
+  width: calc(var(--radius) / 3 * 100%);
+  margin: 3px 0;
+  text-align: center;
+  background: #78532f;
+  border-radius: 3px;
+  font: 600 13px/1.5 var(--mono);
+}
+.height-ruler-scale span:first-child {
+  background: #394b62;
+  border-right: 1px solid #d7dfeb;
+  border-radius: 3px 0 0 3px;
+}
+.height-rulers .height-ruler-values {
+  color: var(--blue);
+  font: 600 14px/1.65 var(--mono);
+}
+.height-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  margin: 0 0 8px;
+}
+.height-step form {
+  margin-top: 10px;
+}
+.height-step form input {
+  background: #10171e;
+  border: 1px solid #647383;
+  border-radius: 4px;
+  padding: 4px 7px;
+  min-height: 35px;
+  color: var(--white);
+}
+.height-values input { width: 64px; }
+#heightRatioForm input {
+  display: block;
+  margin: 4px 0 8px;
+  width: min(100%, 240px);
+}
+.height-step .height-feedback { margin: 5px 0; color: var(--sub); }
+.height-step .height-feedback[data-state="retry"] { color: var(--gold); }
+.height-step .height-feedback[data-state="correct"] { color: var(--blue); }
+#measure line.height-focus { stroke: var(--gold); }
+#measure line.radius-focus { stroke: var(--blue); }
+@media (max-width: 600px) {
+  .head-inner {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 58px;
+    padding-block: 5px;
+  }
+  .head-inner nav { flex-wrap: wrap; }
+}
+.height-jump { display: none; }
+@media (max-width: 740px) {
+  .height-jump {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 13px;
+    padding-block: 5px;
+    text-underline-offset: 3px;
+  }
+}

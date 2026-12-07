@@ -204,8 +204,16 @@ class OrbitView {
     const [x,y]=this.screen(this.pos(pt.x,pt.y,i));
     const dx=x-cx,dy=y-cy,sx=cx+dx/r,sy=cy+dy/r;
     const tag=(t,label,offset,cls)=>'<text class="'+cls+'" x="'+(cx+t*dx)+'" y="'+(cy+t*dy+offset)+'">'+label+'</text>';
-    const markup='<line x1="'+cx+'" y1="'+cy+'" x2="'+sx+'" y2="'+sy+'"/><line class="height" x1="'+sx+'" y1="'+sy+'" x2="'+x+'" y2="'+y+'"/>'+
-      tag(.5/r,'Rᴇ',-8,'')+tag((1+1/r)/2,'h = '+(r-1)+'Rᴇ',-8,'height')+tag(.5,'r = '+r+'Rᴇ',19,'total');
+    const line=(startX,startY,endX,endY,cls="")=>'<line class="'+cls+'" x1="'+startX+'" y1="'+startY+'" x2="'+endX+'" y2="'+endY+'"/>';
+    let markup;
+    if(this.measurePart==="height"){
+      markup=line(sx,sy,x,y,"height-focus")+tag(1/r,"地表",19,"")+tag((1+1/r)/2,"高度 h",-8,"");
+    }else if(this.measurePart==="radius"){
+      markup=line(cx,cy,x,y,"radius-focus")+tag(0,"地心",19,"")+tag(.5,"軌道半徑 r",-8,"");
+    }else{
+      markup=line(cx,cy,sx,sy)+line(sx,sy,x,y,"height")+
+        tag(.5/r,"Rᴇ",-8,"")+tag((1+1/r)/2,"h = "+(r-1)+"Rᴇ",-8,"height")+tag(.5,"r = "+r+"Rᴇ",19,"total");
+    }
     if(this.measureMarkup!==markup||!svg.firstChild){svg.innerHTML=markup;this.measureMarkup=markup;}
   }
   drawFlat() {
