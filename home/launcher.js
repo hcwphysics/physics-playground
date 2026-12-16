@@ -108,7 +108,7 @@
     if (!booting && play && !failed) {
       booting=true;
       const script=document.createElement("script");
-      script.src="home/playground.js?v=cradle-depth1";script.onerror=player.fail;
+      script.src="home/playground.js?v=shiba-hop1";script.onerror=player.fail;
       document.head.append(script);
     }
     window.dispatchEvent(new Event("playground-sync"));
