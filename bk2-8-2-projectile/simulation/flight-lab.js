@@ -117,8 +117,12 @@ function updateControls() {
   el('clear').hidden = mode === 'trial';
   el('clear').disabled = !setting.last && !flight && !setting.low && !setting.high;
   el('clear').textContent = mode === 'challenge' ? '重置挑戰' : '清除記錄';
-  el('pause').hidden = !flight;
-  el('pause').textContent = flight?.paused ? '繼續' : '暫停';
+  el('watch').hidden = !flight;
+  el('pause').textContent = flight?.paused ? (flight.stepping ? '播放本次' : '繼續') : '暫停';
+  el('launch').hidden = el('step-start').hidden = Boolean(flight);
+  el('step-start').disabled=Boolean(drag || trialComplete());
+  el('launch').textContent=reduce.matches ? '播放本次' : '發射 ↗';
+  el('step-start').textContent=reduce.matches ? '逐步發射' : '逐步';
   el('clock-wrap').hidden = !flight || !checked('time');
   el('clock').textContent = readout(flight?.elapsed || 0);
   canvas.dataset.pull = flight || trialComplete() ? 'off' : drag ? 'held' : 'ready';
@@ -374,7 +378,7 @@ function draw(now=performance.now()) {
   const visiblePull=pull*(maxVisiblePull/chart.maxPull);
   let pose={ x:-visiblePull*Math.cos(theta)/scale, y:-visiblePull*Math.sin(theta)/scale, pitch:0, pulled:pull>0 };
   const second=flight?.low;
-  const elapsed=second && reduce.matches ? (flight.elapsed>=second.time ? second.time : 0) : flight?.elapsed;
+  const elapsed=flight?.elapsed;
   if (flight) pose=birdPose(flight.shot,elapsed);
   const game=gameState(now);
   if (second) game.secondBird=birdPose(second,elapsed);
@@ -546,21 +550,42 @@ function animate(now) {
   const interval=Math.max(0,now-previous);
   flight.elapsed=Math.min(end,flight.elapsed+interval/1000);
   flight.previous=Math.max(previous,now);
-  if (flight.low) {
-    if (flight.elapsed>=end) {
-      const low=flight.low, high=flight.shot;
-      flight=null; replayLanded=true;
-      announce('兩鳥落在同一點。'+(checked('time') ? '低弧線 '+readout(low.time)+' s，高弧線 '+readout(high.time)+' s。' : '')+
-        (checked('range') ? '兩條路徑的 R 都是 '+readout(high.range)+' m。' : ''),true);
-      render(); return;
-    }
-    if (before<flight.low.time && flight.elapsed>=flight.low.time) announce('低弧線已着地，高弧線仍在空中。');
-  }
-  if (flight.elapsed>=end) { finish(flight.shot); return; }
+  if (flight.elapsed>=end) { land(); return; }
+  if (flight.low && before<flight.low.time && flight.elapsed>=flight.low.time) announce('低弧線已着地，高弧線仍在空中。');
   el('clock').textContent=readout(flight.elapsed);
   draw(now); frame=requestAnimationFrame(animate);
 }
-function launch() {
+function land() {
+  if (!flight) return;
+  stopFrame();
+  if (!flight.low) return finish(flight.shot);
+  const low=flight.low, high=flight.shot;
+  flight=null; replayLanded=true;
+  announce('兩鳥落在同一點。'+(checked('time') ? '低弧線 '+readout(low.time)+' s，高弧線 '+readout(high.time)+' s。' : '')+
+    (checked('range') ? '兩條路徑的 R 都是 '+readout(high.range)+' m。' : ''),true);
+  render();
+}
+function nextMoment() {
+  if (!flight) return;
+  stopFrame();
+  const {shot,low,elapsed}=flight;
+  const end=shot.impact ?? shot.time;
+  const moments=low ? [[low.time/2,'低弧線到達最高點。'],[shot.time/2,'高弧線到達最高點。'],
+    [low.time,'低弧線已着地，高弧線仍在空中。']] : [[shot.time/2,'到達最高點。']];
+  const next=moments.sort((a,b)=>a[0]-b[0]).find(([t])=>t>elapsed+1e-7 && t<end-1e-7);
+  if (!next) return land();
+  Object.assign(flight,{elapsed:next[0],previous:null,paused:true,stepping:true});
+  announce(next[1]); render();
+}
+function startFlight(shot, low=null, step=reduce.matches) {
+  flight={shot,low,elapsed:0,previous:null,paused:step,stepping:step};
+  announce(low ? low.angle+'° 和 '+shot.angle+'° 同時發射。' :
+    step ? '由起點開始，按「下一步」觀察。' : '飛行中');
+  render();
+  if (step) el('dock').scrollTop=0;
+  else frame=requestAnimationFrame(animate);
+}
+function launch(step=reduce.matches) {
   if (flight || drag || trialComplete()) return;
   stopFrame(); cheerStart=null; selected=null; replayLanded=false;
   const setting=activity();
@@ -571,13 +596,11 @@ function launch() {
   }
   shot.id=setting.count+1;
   shot.style=mode==='study' ? setting.count%3 : mode==='challenge' ? (landedInZone(shot) ? Number(shot.angle>45) : 2) : 0;
-  if (reduce.matches) { finish(shot); return; }
-  flight={shot, elapsed:0, previous:null, paused:false};
-  announce('飛行中'); render(); frame=requestAnimationFrame(animate);
+  startFlight(shot,null,step);
 }
 function pause() {
   if (!flight) return;
-  flight.paused=!flight.paused;
+  flight.paused=!flight.paused; flight.stepping=false;
   if (flight.paused) { stopFrame(); announce('已暫停'); draw(); }
   else { flight.previous=null; announce('飛行中'); frame=requestAnimationFrame(animate); }
   updateControls();
@@ -633,7 +656,7 @@ for (const type of ['pointercancel','lostpointercapture']) canvas.addEventListen
 canvas.addEventListener('keydown',event => {
   if (event.key==='Escape' && drag) { releaseDrag(true); render(); }
   if ((event.key===' ' || event.key==='Enter') && !event.repeat) {
-    event.preventDefault(); if (flight) pause(); else launch();
+    event.preventDefault(); if (flight?.stepping) nextMoment(); else if (flight) pause(); else launch();
   }
 });
 for (const key of ['speed','angle']) el(key).addEventListener('input',() => {
@@ -668,7 +691,15 @@ for (const button of modeButtons) button.addEventListener('click', () => {
   showMode(nextMode);
 });
 window.addEventListener('hashchange', () => showMode(modeFromHash()));
-el('launch').addEventListener('click',launch); el('pause').addEventListener('click',pause);
+el('launch').addEventListener('click',()=>launch(false));
+el('step-start').addEventListener('click',()=>launch(true));
+el('pause').addEventListener('click',pause);
+el('next-moment').addEventListener('click',nextMoment);
+el('instant').addEventListener('click',land);
+reduce.addEventListener('change',()=>{
+  if (reduce.matches && flight && !flight.paused) pause();
+  updateControls();
+});
 el('trial-retry').addEventListener('click',()=>{
   if (!trialComplete()) return;
   cancelInteraction(); selected=null;
@@ -680,9 +711,7 @@ el('replay-routes').addEventListener('click',()=>{
   const s=modes.challenge;
   if (mode!=='challenge' || flight || !s.low || !s.high) return;
   cancelInteraction(); selected=null; s.review=true; s.last=s.high;
-  flight={shot:s.high,low:s.low,elapsed:0,previous:null,paused:false};
-  announce(s.low.angle+'° 和 '+s.high.angle+'° 同時發射。'); render();
-  frame=requestAnimationFrame(animate);
+  startFlight(s.high,s.low);
 });
 el('repeat-angle').addEventListener('click',()=>{
   const s=modes.challenge;

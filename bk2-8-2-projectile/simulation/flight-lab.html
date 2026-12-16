@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#174953">
   <title>青羽島飛行實驗場｜拋體運動</title>
-  <link rel="stylesheet" href="flight-lab.css?v=catalog-nav1">
+  <link rel="stylesheet" href="flight-lab.css?v=motion4">
   <link rel="stylesheet" href="../../home/catalog-return.css?v=catalog-nav1">
   <script defer src="flight-scene.js"></script>
-  <script defer src="flight-lab.js?v=flight-clock1"></script>
+  <script defer src="flight-lab.js?v=motion4"></script>
 </head>
 <body>
 <main id="lab" data-mode="trial">
@@ -18,7 +18,7 @@
 
   <header class="top">
     <div class="brand">
-      <a class="catalog-return" href="../../index.html?v=catalog-nav1#simulations" aria-label="返回教材目錄" title="返回教材目錄" hidden>🔙</a>
+      <a class="catalog-return" href="../../index.html?entry=bk2-8-2-projectile#simulations" aria-label="返回教材目錄" title="返回教材目錄" hidden>🔙</a>
       <h1>青羽島<span>飛行實驗場</span></h1>
     </div>
     <nav class="modes" aria-label="飛行活動">
@@ -38,6 +38,11 @@
         <label><input type="checkbox" data-show="time" checked><span><b>t</b><small>總飛行時間</small></span></label>
       </div>
     </fieldset>
+    <div id="watch" class="actions" hidden>
+      <button type="button" id="pause">暫停</button>
+      <button type="button" id="next-moment">下一步</button>
+      <button type="button" id="instant">看結果</button>
+    </div>
     <button type="button" id="trial-retry" hidden>重試</button>
     <details id="manual">
       <summary>發射設定</summary>
@@ -55,7 +60,7 @@
       </div>
       <div class="actions">
         <button type="button" id="launch">發射 ↗</button>
-        <button type="button" id="pause" hidden>暫停</button>
+        <button type="button" id="step-start" title="逐步觀察飛行過程">逐步</button>
         <button type="button" id="clear" hidden>清除記錄</button>
       </div>
     </details>

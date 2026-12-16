@@ -7,14 +7,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>HKDSE 物理 Bk2 圓周運動：平路與傾斜彎道 3D 實驗室</title>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-      }
-    }
-  </script>
   <style>
     :root {
       --bg-app: #090e1a;
@@ -1491,14 +1483,40 @@
       .brand-badge { display: none; }
       #btnFullscreen { display: none; }
     }
+    #lab-load {position:fixed;inset:0;z-index:10000;text-align:center;padding:8vh 16px 20px;background:#0d1424;overflow:auto;color:#e6f2ff}
+    #lab-load h1 {font-size:clamp(22px,4vw,32px);margin:16px 0}
+    #lab-load svg {max-width:100%;display:block;margin:12px auto;border:1px solid #34465e;border-radius:14px}
+    #lab-load a,#lab-load button {display:inline-flex;align-items:center;min-height:44px;margin:18px 4px;padding:0 15px;font:inherit;border:1px solid #52719b;border-radius:9px;background:#213857;color:#fff;text-decoration:none}
+    .app-shell[aria-busy="true"] {visibility:hidden}
+    .labels-layer .vec-label-3d {pointer-events:none}
+    .tag-leader {position:absolute;pointer-events:none;height:1px;opacity:.8;transform-origin:0 0}
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div id="lab-load" role="status" aria-live="polite">
+    <h1>平路與傾斜彎道</h1>
+    <p id="lab-state">正在準備實驗室…</p>
+    <div id="lab-recovery" hidden>
+      <svg viewBox="0 0 390 222" width="390" role="img" aria-label="平路安全過彎的隔離體圖。正向力向上，重力向下，靜摩擦力向左指向圓心。">
+        <path d="M25 125H365" stroke="#596c82" stroke-width="3"/>
+        <rect x="168" y="89" width="66" height="34" rx="7" fill="#465872"/>
+        <circle cx="201" cy="107" r="4" fill="white"/>
+        <path d="M201 107V31m-7 9 7-10 7 10" stroke="#67dcff" fill="none" stroke-width="3"/>
+        <path d="M201 108V186m-7-9 7 10 7-10" stroke="#ffc552" fill="none" stroke-width="3"/>
+        <path d="M201 107H107m9-7-10 7 10 7" stroke="#ff908b" fill="none" stroke-width="3"/>
+        <g font-size="15" fill="currentColor"><text x="213" y="32">正向力 R</text><text x="213" y="190">重力 mg</text><text x="58" y="87">靜摩擦力 f</text><text x="25" y="113">圓心 O</text></g>
+      </svg>
+      <p>平路過彎示意圖 · 車輛沒有打滑時，靜摩擦力提供向心力。</p>
+      <button id="lab-reload" type="button">重新載入</button>
+      <a href="../../index.html?entry=bk2-9-2-centripetal#simulations">返回模擬目錄</a>
+    </div>
+    <noscript>請啟用 JavaScript 以操作模擬。</noscript>
+  </div>
+  <div class="app-shell" inert aria-busy="true">
     <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand">
-        <a href="../../index.html#simulations" class="icon-btn" style="padding:5px 8px;" title="返回 Physics Playground 目錄">← 目錄</a>
+        <a href="../../index.html?entry=bk2-9-2-centripetal#simulations" class="icon-btn" style="padding:5px 8px;" title="返回 Physics Playground 目錄">← 目錄</a>
         <div class="brand-badge">9.2</div>
         <div class="brand-title">平路與傾斜彎道 3D 實驗室<span>HKDSE Circular Motion</span></div>
       </div>
@@ -1806,9 +1824,25 @@
     </div>
   </div>
 
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  <script src="./vendor/road-three-169.js"></script>
+  <script>
+  (() => {
+    "use strict";
+    const shell = document.querySelector(".app-shell");
+    const boot = document.getElementById("lab-load");
+    document.getElementById("lab-reload").onclick=()=>location.reload();
+    function cannotStart(error) {
+      console.error("3D lab unavailable",error);
+      shell.setAttribute("aria-busy","true");
+      shell.setAttribute("inert","");
+      boot.hidden=false;
+      document.getElementById("lab-state").textContent="暫時無法開啟 3D 畫面。可先參考下圖，或重新載入實驗。";
+      document.getElementById("lab-recovery").hidden=false;
+    }
+    try {
+    const THREE = window.RoadThree;
+    if (!THREE?.WebGLRenderer) throw new Error("Missing local renderer");
+    const { OrbitControls } = THREE;
 
     /* =========================================================================
        1. CONSTANTS, VEHICLES, WEATHERS & EXACT HKDSE PHYSICS ENGINE
@@ -2122,7 +2156,7 @@
     const labelsLayer = document.getElementById('labelsLayer');
 
     const renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -2799,25 +2833,68 @@
       item.visible = true;
     }
 
+    const labelZones = [...stageWrap.querySelectorAll(".stage-dock,.hud-telemetry,.stage-cam-bar,.mission-banner,.kbd-hint")];
+    let boundaries=[],layoutDirty=true;
+    const markZones=()=>{layoutDirty=true;};
+    if (typeof ResizeObserver!=="undefined") {
+      const observer=new ResizeObserver(wakeScene);
+      for (const panel of labelZones) observer.observe(panel);
+    }
+    const usedBoxes=[];
+    function prepareLabels() {
+      camera.updateMatrixWorld();
+      usedBoxes.length=0;
+      if (layoutDirty) {
+        const area=stageWrap.getBoundingClientRect();
+        boundaries=labelZones.map(item=>{
+          const r=item.getBoundingClientRect();
+          if (!r.width || !r.height || getComputedStyle(item).visibility==="hidden") return null;
+          return {l:r.left-area.left-6,r:r.right-area.left+6,t:r.top-area.top-5,b:r.bottom-area.top+5};
+        }).filter(Boolean);
+        layoutDirty=false;
+      }
+      usedBoxes.push(...boundaries);
+    }
     function projectToLabel(worldPos, el, show) {
-      if (!show) {
-        el.style.display = 'none';
+      const p=worldPos.clone().project(camera);
+      const w=stageWrap.clientWidth, h=stageWrap.clientHeight;
+      const x=(p.x*.5+.5)*w, y=(.5-p.y*.5)*h;
+      if (!show || Math.abs(p.z)>1 || x<-40 || x>w+40 || y<-44 || y>h+48) {
+        el.style.display="none";
+        if (el.leader) el.leader.hidden=true;
         return;
       }
-      const p = worldPos.clone().project(camera);
-      if (p.z > 1 || p.z < -1) {
-        el.style.display = 'none';
-        return;
+      if (!el.leader) {
+        el.leader=document.createElement("span");
+        el.leader.className="tag-leader";
+        el.leader.style.background=el.style.color;
+        labelsLayer.prepend(el.leader);
       }
-      const x = (p.x * 0.5 + 0.5) * stageWrap.clientWidth;
-      const y = (-p.y * 0.5 + 0.5) * stageWrap.clientHeight;
-      if (x < -40 || x > stageWrap.clientWidth + 40 || y < -40 || y > stageWrap.clientHeight + 40) {
-        el.style.display = 'none';
-        return;
+      el.style.display="block";
+      if (!el.metrics || el.metrics.w!==w) el.metrics={w,dx:el.offsetWidth/2+5,dy:el.offsetHeight/2+4};
+      const {dx,dy}=el.metrics;
+      const fit=(v,a,b)=>Math.max(a,Math.min(v,b));
+      let lx=fit(x,dx,w-dx),ly=fit(y,dy,h-dy);
+      // Place labels next to obstructing panels, shortest leader first.
+      const options=[[lx,ly]];
+      for (const box of usedBoxes) {
+        if (lx+dx<box.l || lx-dx>box.r || ly+dy<box.t || ly-dy>box.b) continue;
+        options.push([lx,box.t-dy-1],[lx,box.b+dy+1],[box.l-dx-1,ly],[box.r+dx+1,ly]);
       }
-      el.style.display = 'block';
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
+      for (let i=1;i<=3;i++) options.push([lx,ly-2*dy*i],[lx,ly+2*dy*i],[lx+2*dx*i,ly],[lx-2*dx*i,ly]);
+      let cost=Infinity;
+      for (const [a,b] of options) {
+        if (a<dx || a>w-dx || b<dy || b>h-dy) continue;
+        const d=(a-x)**2+(b-y)**2;
+        if (d>=cost || usedBoxes.some(z=>a+dx>z.l && a-dx<z.r && b+dy>z.t && b-dy<z.b)) continue;
+        cost=d;lx=a;ly=b;
+        if (cost<1) break;
+      }
+      usedBoxes.push({l:lx-dx,r:lx+dx,t:ly-dy,b:ly+dy});
+      el.style.left=lx+"px"; el.style.top=ly+"px";
+      const length=Math.hypot(x-lx,y-ly);
+      el.leader.hidden=length<12;
+      if (length>=12) Object.assign(el.leader.style,{left:lx+"px",top:ly+"px",width:length+"px",transform:"rotate("+Math.atan2(y-ly,x-lx)+"rad)"});
     }
 
     /* =========================================================================
@@ -3106,6 +3183,7 @@
       }
 
       // Subtle crash camera shake
+      if (motionPreference.matches) state.shakeTimer=0;
       if (state.shakeTimer > 0) {
         state.shakeTimer = Math.max(0, state.shakeTimer - dt);
         const amp = state.shakeTimer * 1.4;
@@ -3113,6 +3191,7 @@
         camera.position.y += (Math.random() - 0.5) * amp;
       }
 
+      prepareLabels();
       // Update projected HTML labels for 3D vectors & center O
       for (const key of Object.keys(arrows3D)) {
         const a = arrows3D[key];
@@ -3165,6 +3244,10 @@
       let bx = x;
       if (align === 'center') bx = x - w / 2;
       else if (align === 'right') bx = x - w;
+      const scale=ctx.getTransform().a || 1;
+      const room=ctx.canvas.width/scale, height=ctx.canvas.height/scale;
+      bx=Math.max(3,Math.min(room-w-3,bx));
+      y=Math.max(h/2+3,Math.min(height-h/2-3,y));
       const by = y - h / 2;
 
       ctx.fillStyle = 'rgba(9, 14, 26, 0.84)';
@@ -3265,10 +3348,10 @@
 
       // "← 圓心 O" horizontal indicator on left
       ctx.save();
-      drawArrow2D(ctx, 74, 24, 16, 24, '#38bdf8', 2.0, false);
+      drawArrow2D(ctx, 69, 31, 12, 31, '#38bdf8', 2.0, false);
       ctx.fillStyle = '#7dd3fc';
       ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
-      ctx.fillText('圓心 O (水平方向)', 80, 28);
+      ctx.textAlign='left'; ctx.fillText('指向圓心 O', 10, 17);
       ctx.restore();
 
       // Draw Vehicle Rear Silhouette tilted by -θ around (cx, cy)
@@ -3372,7 +3455,7 @@
         const rTipX = cgX - sinT * lenR;
         const rTipY = cgY - cosT * lenR;
         drawArrow2D(ctx, cgX, cgY, rTipX, rTipY, '#38bdf8', 2.8);
-        drawTag2D(ctx, `R ${(phys.R / 1000).toFixed(1)}kN`, rTipX - 6, rTipY - 8, '#7dd3fc', 'right');
+        drawTag2D(ctx, `R ${(phys.R / 1000).toFixed(1)}kN`, rTipX + 8, rTipY - 8, '#7dd3fc', 'left');
 
         // Horizontal / Vertical components of R
         if (state.showComponents && phys.angleDeg > 0.4) {
@@ -3884,6 +3967,7 @@
     }
 
     function updateAllUI() {
+      wakeScene();
       const phys = computePhysics(state.params);
 
       // Sliders & numeric labels
@@ -4782,6 +4866,7 @@
     }
 
     function handleResize() {
+      wakeScene();
       // Ensure Portrait FBD tab cleanly reverts to Controls when rotated to Landscape
       if (window.innerWidth > 900 && activeInspectorPane === 'fbd') {
         setInspectorPane('controls');
@@ -4791,6 +4876,8 @@
       if (w > 0 && h > 0) {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        const scale=Math.min(window.devicePixelRatio||1,1.75,Math.sqrt(1600000/(w*h)));
+        if (Math.abs(scale-renderer.getPixelRatio())>.01) renderer.setPixelRatio(scale);
         renderer.setSize(w, h, false);
       }
       const phys = computePhysics(state.params);
@@ -4806,22 +4893,41 @@
       ro.observe(graphCanvas);
     }
 
-    // Main Render Loop
-    let lastTime = performance.now();
-    function animate(now) {
-      requestAnimationFrame(animate);
-      const rawDt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-      const simDt = state.slowMo ? rawDt * 0.3 : rawDt;
-
-      if (state.running && !state.crashed) {
-        stepPhysics(simDt);
-      }
-      updateParticles(rawDt);
-      updateWeatherParticles(rawDt);
-      updateCamera(rawDt);
-      renderer.render(scene, camera);
+    // A settled, parked vehicle needs no continuous draw loop.
+    let lastTime=0, frameId=0;
+    const lastPosition=new THREE.Vector3(), lastTarget=new THREE.Vector3();
+    const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+    function requestDraw() {
+      if (!frameId && !document.hidden && boot.hidden) frameId=requestAnimationFrame(animate);
     }
+    function wakeScene() { markZones();requestDraw(); }
+    function animate(now) {
+      frameId=0;
+      if (document.hidden || !boot.hidden) {lastTime=0;return;}
+      const rawDt=lastTime ? Math.min(.05,(now-lastTime)/1000) : 1/60;
+      lastTime=now;
+      const simDt=state.slowMo ? rawDt*.3 : rawDt;
+      if (state.running && !state.crashed) stepPhysics(simDt);
+      updateParticles(rawDt);
+      if (!motionPreference.matches) updateWeatherParticles(rawDt);
+      lastPosition.copy(camera.position); lastTarget.copy(controls.target);
+      updateCamera(rawDt);
+      renderer.render(scene,camera);
+      const moving=lastPosition.distanceToSquared(camera.position)>1e-9 ||
+          lastTarget.distanceToSquared(controls.target)>1e-9;
+      if ((state.running && !state.crashed) || moving || state.shakeTimer>0 ||
+          particles.length || (precipPoints.visible && !motionPreference.matches)) requestDraw();
+      if (!frameId) lastTime=0;
+    }
+    for (const type of ['input','change','click','keydown','pointerup','transitionend'])
+      document.addEventListener(type,wakeScene,true);
+    controls.addEventListener('change',requestDraw);
+    motionPreference.addEventListener('change',wakeScene);
+    document.addEventListener('visibilitychange',()=>{
+      if (document.hidden) {cancelAnimationFrame(frameId);frameId=0;lastTime=0;soundFX.stopSkid();}
+      else wakeScene();
+    });
+    window.addEventListener('pageshow',wakeScene);
 
     /* =========================================================================
        16. INITIALIZE APPLICATION
@@ -4835,7 +4941,17 @@
     setCameraMode('chase');
     handleResize();
     updateAllUI();
-    requestAnimationFrame(animate);
+    renderer.domElement.addEventListener("webglcontextlost", ev=>{
+      ev.preventDefault(); cannotStart("WebGL context lost");
+    });
+    updateCamera(2);
+    renderer.render(scene,camera);
+    shell.removeAttribute("inert");
+    shell.removeAttribute("aria-busy");
+    boot.hidden=true;
+    requestDraw();
+    } catch (error) { cannotStart(error); }
+  })();
   </script>
 </body>
 </html>

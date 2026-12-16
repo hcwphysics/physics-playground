@@ -184,3 +184,9 @@ details[open] > summary::after { content: "−"; }
 @media (hover: hover) {
   button:hover:not(:disabled), summary:hover, .brand a:hover { filter: brightness(.93); }
 }
+
+#watch[hidden], #launch[hidden], #step-start[hidden] {display:none}
+#watch {flex-wrap:wrap;margin:5px 0 7px}
+#watch button {flex:1;white-space:nowrap;padding:4px 5px}
+#watch #next-moment {background:var(--yellow)}
+#manual .actions {flex-wrap:wrap}

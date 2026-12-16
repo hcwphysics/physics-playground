@@ -118,7 +118,14 @@
 
   const penCanvas=byId("ink-layer");
   const penContext=penCanvas.getContext("2d");
-  const inks=new Map();
+  const inks=window.PhysicsClass?.restoreInk() || new Map();
+  function saveInk() { window.PhysicsClass?.saveInk(inks); }
+  // Normalise against the live slide, including Reveal's letterbox offset.
+  function inkFrame() {
+    const box=reveal.getCurrentSlide()?.getBoundingClientRect();
+    if (box?.width && box.height) return box;
+    return {left:0,top:0,width:window.innerWidth,height:window.innerHeight};
+  }
   let drawing=false, color="#a0392e", stroke=null;
 
   function currentStrokes() {
@@ -128,8 +135,8 @@
   }
 
   function redrawInk() {
-    const w=window.innerWidth, h=window.innerHeight;
-    penContext.clearRect(0,0,w,h);
+    penContext.clearRect(0,0,window.innerWidth,window.innerHeight);
+    const {left,top,width:w,height:h}=inkFrame();
     for (const {paint,points} of currentStrokes()) {
       penContext.strokeStyle=paint;
       penContext.fillStyle=paint;
@@ -139,11 +146,11 @@
       const [first,...rest]=points;
       penContext.beginPath();
       if (rest.length) {
-        penContext.moveTo(first.x*w,first.y*h);
-        for (const p of rest) penContext.lineTo(p.x*w,p.y*h);
+        penContext.moveTo(left+first.x*w,top+first.y*h);
+        for (const p of rest) penContext.lineTo(left+p.x*w,top+p.y*h);
         penContext.stroke();
       } else {
-        penContext.arc(first.x*w,first.y*h,2,0,Math.PI*2);
+        penContext.arc(left+first.x*w,top+first.y*h,2,0,Math.PI*2);
         penContext.fill();
       }
     }
@@ -174,7 +181,9 @@
     syncActivity();
   }
 
-  const toPoint=event=>({x:event.clientX/window.innerWidth,y:event.clientY/window.innerHeight});
+  function toPoint(event,box=inkFrame()) {
+    return {x:(event.clientX-box.left)/box.width,y:(event.clientY-box.top)/box.height};
+  }
   penCanvas.addEventListener("pointerdown",event=>{
     if (!drawing || stroke) return;
     stroke={paint:color,points:[toPoint(event)],pointer:event.pointerId};
@@ -185,16 +194,28 @@
   penCanvas.addEventListener("pointermove",event=>{
     if (!stroke || event.pointerId!==stroke.pointer) return;
     const samples=event.getCoalescedEvents?.() || [event];
-    for (const sample of samples.length?samples:[event]) stroke.points.push(toPoint(sample));
+    const box=inkFrame();
+    for (const sample of samples.length?samples:[event]) stroke.points.push(toPoint(sample,box));
     redrawInk();
   });
   for (const name of ["pointerup","pointercancel","lostpointercapture"]) {
-    penCanvas.addEventListener(name,event=>{ if (stroke?.pointer===event.pointerId) stroke=null; });
+    penCanvas.addEventListener(name,event=>{ if (stroke?.pointer===event.pointerId) { stroke=null; saveInk(); } });
   }
-  window.addEventListener("resize",resizeInk);
+  let inkFrameRequest=0;
+  function refreshInk() {
+    cancelAnimationFrame(inkFrameRequest);
+    inkFrameRequest=requestAnimationFrame(resizeInk);
+  }
+  window.addEventListener("resize",refreshInk);
+  reveal.on("resize",refreshInk);
+  window.addEventListener("pagehide",saveInk);
+  window.addEventListener("physics-clear-ink",()=>{
+    inks.clear(); stroke=null; redrawInk();
+    penCanvas.hidden=!drawing;
+  });
   byId("draw-toggle").addEventListener("click",()=>setDrawing(!drawing));
   byId("clear-ink").addEventListener("click",()=>{
-    currentStrokes().length=0;
+    currentStrokes().length=0; saveInk();
     redrawInk();
   });
   const pens=[...document.querySelectorAll("[data-pen]")];

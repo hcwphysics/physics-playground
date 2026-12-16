@@ -168,3 +168,10 @@
   color: var(--blue);
   font-weight: 700;
 }
+
+.lab-home,.lab-back {display:inline-flex;align-items:center;flex-shrink:0}
+.lab-home {gap:12px}
+.lab-back {justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:0 9px;border-radius:8px;color:#dbeaff;text-decoration:none;border:1px solid #394554;font-size:14px}
+.lab-back:hover,.lab-back:focus-visible {background:#2c394a}
+@media(max-width:860px){.lab-home{gap:6px}.lab-back span{display:none}}
+@media(max-width:740px){.head-inner{height:auto;min-height:58px;flex-wrap:wrap;gap:4px;padding-block:5px}.head-inner nav{flex-wrap:wrap}}
