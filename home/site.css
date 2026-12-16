@@ -187,8 +187,12 @@ body[data-paused] .ground-hint { visibility: hidden; }
   .book-list { width: min(88vw, 470px); }
 }
 
-.dog-foreground { position: fixed; inset: 0 auto auto 0; z-index: 4; pointer-events: none; }
-body:not([data-animated]) .dog-foreground { display: none; }
+/* The dog is decorative. The entire layer is transparent to taps and swipes. */
+#shiba-layer {position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;user-select:none}
+#shiba-layer > * {position:absolute;left:0;top:0;pointer-events:none}
+#shiba-still {transform:translate(-50%,-75.8%);filter:drop-shadow(0 5px 5px #17294c21)}
+html[data-no-dog] #shiba-layer, #shiba-still:not([src]), body:not([data-animated]) .dog-foreground,
+body[data-animated] .dog-foreground:not([hidden]) + #shiba-still {display:none}
 
 /* Directory controls stay in the existing heading row. */
 .sheet[data-directory] .copy {width:clamp(290px,33vw,510px)}
@@ -213,8 +217,6 @@ body:not([data-animated]) .dog-foreground { display: none; }
 .book-list .coming summary .book-count {padding-right:23px;color:#63708d}
 .book-list[data-more] {mask-image:linear-gradient(#000 0%,#000 calc(100% - 11px),#0005)}
 .settings-link {border:0;background:none;display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:44px;min-width:44px;font:600 14px var(--chinese);cursor:pointer;border-radius:6px;padding:0 6px}
-body[data-paused] .dog-foreground,body[data-reading] .dog-foreground,html[data-no-dog] .dog-foreground {display:none}
-body[data-paused] .book-list,body[data-reading] .book-list {background:var(--paper)}
 #preferences {position:fixed;inset:0;margin:auto;max-height:calc(100dvh - 30px);width:min(418px,calc(100vw - 32px));padding:0 23px 17px;color:#163880;background:#fffefb;border:1px solid #aabde6;border-radius:19px;box-shadow:0 22px 78px #122d7b26;font:600 15px/1.45 var(--chinese);overscroll-behavior:contain}
 #preferences::backdrop {background:rgba(29,53,108,.20);backdrop-filter:blur(3px)}
 .pref-heading,.pref-end,#preferences label {display:flex;align-items:center;justify-content:space-between;gap:8px}

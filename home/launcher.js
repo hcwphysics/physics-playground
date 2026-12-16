@@ -3,6 +3,7 @@
   const prefs=window.PlaygroundPrefs;
   const $=s=>document.getElementById(s);
   const prefDialog=$("preferences"), panel=$("preference-form");
+  const shiba=$("shiba-layer"), still=$("shiba-still");
   let booting=false, failed=false;
   const pendulum=$("pendulum"), openPendulum=$("pendulum-tools");
   function showCradle(show,focus=false) {
@@ -35,7 +36,9 @@
     }
   }
   $("open-settings").addEventListener("click",()=>{
-    fill();prefDialog.showModal();window.dispatchEvent(new Event("playground-overlay"));
+    // A modal is in the browser's top layer, above every ordinary z-index.
+    fill();prefDialog.showModal();prefDialog.append(shiba);
+    window.dispatchEvent(new Event("playground-overlay"));
   });
   prefDialog.querySelector(".pref-close").addEventListener("click",()=>prefDialog.close());
   prefDialog.addEventListener("click",e=>{
@@ -44,6 +47,8 @@
     if (e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) prefDialog.close();
   });
   prefDialog.addEventListener("close",()=>{
+    if (prefDialog.open) return;
+    $("stage").after(shiba);
     $("open-settings").focus({preventScroll:true});window.dispatchEvent(new Event("playground-overlay"));
   });
   panel.addEventListener("change",e=>{
@@ -54,15 +59,6 @@
   $("reset-settings").addEventListener("click",()=>{
     deferred=false; prefs.reset();fill();$("save-message").textContent="已重設偏好。";
   });
-  function poster(){
-    const img=document.querySelector(".poster"), src=document.querySelector(".stage source");
-    const name=prefs.get().dog ? "playground":"cradle";
-    if (img.dataset.variant===name) return;
-    img.dataset.variant=name;
-    src.srcset="home/"+name+"-portrait.webp?v=studio1";
-    img.src="home/"+name+".webp?v=studio1";
-    img.alt=prefs.get().dog ? "柴犬與藍色牛頓擺" : "藍色牛頓擺";
-  }
   // The stills are transparent renders of the same model. Match the live
   // camera to the real table anchor, including on short or split screens.
   const preview=document.querySelector(".poster"), table=$("table-anchor");
@@ -71,14 +67,21 @@
     const b=table.getBoundingClientRect();
     const [width,height,x,y,scale]=portrait.matches ?
       [834,1194,417,743.09,69.86645] : [1440,900,962.7,457.75,75.30983];
-    const k=Math.min(b.width/11.70,b.height/6.95)/scale;
+    const unit=Math.min(b.width/11.70,b.height/6.95), k=unit/scale;
     const cy=b.top+b.height/2;
-    const crop=!portrait.matches && (isDirectory() || cy+(795-y)*k>innerHeight-43);
     Object.assign(preview.style,{
       width:width*k+"px",height:height*k+"px",left:b.left+b.width/2-x*k+"px",
-      top:cy-y*k+"px",clipPath:crop?"inset(0 0 0 38%)":"none"
+      top:cy-y*k+"px"
     });
-    preview.alt=prefs.get().dog && !crop ? "柴犬與藍色牛頓擺" : "藍色牛頓擺";
+    if (!prefs.get().dog) return;
+    if (!still.hasAttribute("src")) still.src="home/shiba-still.webp?v=shiba-front3";
+    // Keep the still in front while WebGL is deferred or unavailable.
+    const list=document.querySelector(".catalogue:target .book-list")?.getBoundingClientRect();
+    const left=list && !portrait.matches ? list.right+1.45*unit : innerWidth*.204;
+    Object.assign(still.style,{
+      width:4.4*unit+"px",left:Math.min(left,innerWidth-1.45*unit)+"px",
+      top:Math.min(innerHeight*.829,innerHeight-46-.55*unit)+"px"
+    });
   }
   new ResizeObserver(fitPoster).observe(table);
   document.addEventListener("playground-directory",fitPoster);
@@ -95,7 +98,7 @@
     }
   };
   function update() {
-    fill(); poster();fitPoster();
+    fill();fitPoster();
     const play=player.shouldPlay();
     $("cradle-start").hidden=play;
     $("cradle-buttons").hidden=!play || !$("stage").hasAttribute("data-live");
@@ -105,7 +108,7 @@
     if (!booting && play && !failed) {
       booting=true;
       const script=document.createElement("script");
-      script.src="home/playground.js?v=studio2";script.onerror=player.fail;
+      script.src="home/playground.js?v=shiba-front3";script.onerror=player.fail;
       document.head.append(script);
     }
     window.dispatchEvent(new Event("playground-sync"));
