@@ -81,6 +81,72 @@
     },true);
     window.addEventListener("pagehide",()=>{if (active()===panel) remember(panel);});
   }
+  function enhance(panel) {
+    const list=panel.querySelector(".book-list");
+    const subtitle=panel.querySelector(".subtitle");
+    const info=document.createElement("span"), count=document.createElement("span");
+    const jump=document.createElement("select");
+    info.className="directory-info";
+    jump.setAttribute("aria-label","跳至章節");
+    info.append(count,jump);
+    subtitle.append(info);
+    const books=[...list.querySelectorAll("details")];
+    for (const book of books) {
+      const total=book.querySelectorAll(".entries li").length;
+      const amount=document.createElement("span");
+      amount.className="book-count";
+      amount.textContent=total ? total+(panel.id==="lessons"?" 份":" 個") : "準備中";
+      book.querySelector("summary").append(amount);
+      if (!total) {
+        const summary=book.querySelector("summary");
+        summary.setAttribute("aria-disabled","true");
+        summary.addEventListener("click",e=>e.preventDefault());
+        summary.tabIndex=-1;
+        book.classList.add("coming");
+      }
+    }
+    let rows=[],current=null,frame=0;
+    function measure() {
+      frame=0;
+      const opened=list.querySelector("details[open]");
+      if (!opened || !panel.offsetWidth) {
+        info.hidden=true; current=null;list.removeAttribute("data-more");return;
+      }
+      if (opened!==current) {
+        rows=[...opened.querySelectorAll(".entries a")];
+        const chapters=new Set();
+        jump.replaceChildren(new Option("跳至章節",""));
+        rows.forEach((row,i)=>{
+          const no=row.querySelector(".topic").textContent.split(".")[0];
+          if (chapters.has(no)) return;
+          chapters.add(no);jump.add(new Option("第 "+no+" 章",String(i)));
+        });
+        jump.hidden=chapters.size<2 || rows.length<=4;
+        current=opened;
+      }
+      info.hidden=!rows.length;
+      const r=list.getBoundingClientRect(), top=r.top+current.querySelector("summary").offsetHeight;
+      let first=0,last=0;
+      for (const [i,row] of rows.entries()) {
+        const b=row.getBoundingClientRect();
+        if (b.top+b.height*.5>=top && b.top+b.height*.5<=r.bottom) {if (!first) first=i+1;last=i+1;}
+      }
+      count.textContent=first===last?first+" / "+rows.length:first+"–"+last+" / "+rows.length;
+      list.toggleAttribute("data-more",list.scrollHeight-list.clientHeight-list.scrollTop>4);
+    }
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure);};
+    jump.addEventListener("change",()=>{
+      if (jump.value==="" || !current) return;
+      const row=rows[Number(jump.value)];jump.value="";
+      list.scrollTop+=row.getBoundingClientRect().top-list.getBoundingClientRect().top-current.querySelector("summary").offsetHeight-1;
+      row.focus({preventScroll:true});remember(panel,row);schedule();
+    });
+    list.addEventListener("scroll",schedule,{passive:true});
+    document.addEventListener("playground-directory",schedule);
+    new ResizeObserver(schedule).observe(list);
+    measure();
+  }
+  panels.forEach(enhance);
   for (const link of links) link.addEventListener("click",event=>{
     if (link.hash !== location.hash) return;
     event.preventDefault();
