@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Bk4 3.2 實際安培計、伏特計和電池組</title>
+  <link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../home/catalog-return.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="catalog-return catalog-return--deck" href="../index.html#lessons" aria-label="返回教材目錄" title="返回教材目錄">↩</a>
+  <div class="reveal"><div class="slides">
+<section class="cover" id="h01-v00" data-coordinate="H01/V00" data-reveals="1" aria-label="實際安培計、伏特計和電池組">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.1–3</span>
+</div>
+<div class="heading">
+<h1>
+實際安培計、伏特計和電池組
+</h1>
+</div>
+</header>
+<div class="content two-col cover-page">
+<div class="lesson-copy">
+<p class="cover-question">
+為甚麼兩種電錶的接法不同？
+</p>
+<nav class="cover-topics" aria-label="本章兩大節">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">1　電錶的影響</a>
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">2　電源的內電阻</a>
+</nav>
+<nav class="cross-links" aria-label="相關頁面">
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">實驗 3a</a>
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">實驗 3b</a>
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">實驗 3c</a>
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">例題 5</a>
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">例題 6</a>
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">例題 7</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">例題 8</a>
+<a class="chip" href="#/h07-v01" data-jump="h07-v01">例題 9</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">快測 4</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">快測 5</a>
+<a class="chip" href="#/h05-v04" data-jump="h05-v04">快測 6</a>
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">快測 7</a>
+<a class="chip" href="#/h08-v01" data-jump="h08-v01">簡易練習 2</a>
+<a class="chip" href="#/h04-v02" data-jump="h04-v02">DSE 訓練 2</a>
+<a class="chip" href="#/h09-v00" data-jump="h09-v00">文字作答</a>
+<a class="chip" href="#/h10-v00" data-jump="h10-v00">試一試</a>
+<a class="chip" href="#/h11-v00" data-jump="h11-v00">DSE 訓練 3</a>
+<a class="chip" href="#/h12-v01" data-jump="h12-v01">離堂檢查</a>
+</nav>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>電錶自身有內電阻。它接入哪裏，便可能改變那部分電路的電流或電壓。</p>
+</div>
+</div>
+<figure class="source hero-diagram">
+<img src="media/oxford/image6.png" alt="左圖伏特計可在合適量程內跨電池，右圖安培計直駁有紅叉">
+<figcaption>電錶接法｜Oxford 原圖</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>顯示電錶直駁圖，問哪個會產生很大的電流。點出兩節題組</p>
+<p>學生用電錶的相對內阻解釋，教師由回答判斷是否重溫接線</p>
+<p>H01/V00 · 原 PPT p.1–3</p>
+</aside>
+</section>
+<section>
+<section class="lesson" id="h02-v00" data-coordinate="H02/V00" data-reveals="2" aria-label="1　安培計的內電阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.4–8、10–12</span>
+</div>
+<div class="heading">
+<h2>
+1　安培計的內電阻
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">↓ 實驗 3a</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">快測 4</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>在 1.5 V 電源及 5 Ω 負載的迴路串入安培計。調高安培計內阻，觀察電流如何改變。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>串入安培計後，總電阻為 <span class="math" data-math="R+R_A"></span>。<span class="math" data-math="I=\varepsilon/R"></span>，<span class="math" data-math="I&#x27;=\varepsilon/(R+R_A)"></span>。</p>
+</div>
+<div class="fragment reveal-note bad" data-fragment-index="1">
+<p>理想安培計的 <span class="math" data-math="R_A=0"></span>。實際安培計內阻很低，直駁電池會有過大電流，可能燒壞電錶。</p>
+</div>
+<a class="chip return-to-question" href="#/h01-v00" data-jump="h01-v00" data-model-return data-restore-fragment hidden>↩ 返回原題</a>
+</div>
+<figure class="animation" data-model="a1">
+<canvas width="760" height="406" role="img" aria-label="A1 實際電錶內阻實驗台，理論與量度電流和電壓"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>A1 先定格讓學生預測，再走 0 → 0.1 → 1 Ω。對照導線與 A</p>
+<p>找到 0.300 A 理論基準，按串聯總電阻算 0.294 A／0.250 A</p>
+<p>H02/V00 · 原 PPT p.4–8、10–12</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v01" data-coordinate="H02/V01" data-reveals="2" aria-label="實驗 3a｜串入安培計">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.4–8</span>
+</div>
+<div class="heading">
+<h2>
+實驗 3a｜串入安培計
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip selected" href="#/h02-v01" data-jump="h02-v01" aria-current="location">實驗 3a</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">快測 4</a>
+</nav>
+</header>
+<div class="content two-col worked-page dense">
+<div class="lesson-copy">
+<p>① 接駁右上電路。② 記錄安培計讀數 I′。③ 假設移走安培計並接回導線，計算理論電流 I。</p>
+<a class="chip model-jump" href="#/h02-v00" data-jump="h02-v00" data-source-film="4" data-remember-source data-motion-jump-action="a1-ammeter">開啟 A1 安培計模式</a>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>實驗的負載是 1 Ω。理論值 <span class="math" data-math="I=1.5\,\mathrm{A}"></span>。安培計串聯增加總電阻，因此 <span class="math" data-math="I&#x27;"></span> 較小。</p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<table class="data-table small-table">
+<thead><tr><th scope="col">安培計量程</th><th scope="col">內電阻／Ω</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">0–1 A</th>
+<td>0.1</td>
+</tr>
+<tr>
+<th scope="row">0–1 mA</th>
+<td>100</td>
+</tr>
+<tr>
+<th scope="row">0–100 μA</th>
+<td>1000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>內電阻低是相對於所量電路而言。</p>
+</div>
+</div>
+<div class="lesson-copy">
+<figure class="source lab-mini">
+<img src="media/oxford/image7.png" alt="1.5 V 電池、1 Ω 電阻與安培計串聯">
+<figcaption>接上安培計｜1.5 V、1 Ω</figcaption>
+</figure>
+<figure class="source lab-wide">
+<img src="media/oxford/image9.png" alt="左為 I 等於 1.5 除 R，右為加入安培計後的 I′">
+<figcaption>接錶前與接錶後</figcaption>
+</figure>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>讓學生指 1 Ω 及 A 的位置，逐步對讀實驗 3a，p.8 表待 F2</p>
+<p>分辨理論 I 和加入 A 後的 I′，用「相對」解釋良好安培計</p>
+<p>H02/V01 · 原 PPT p.4–8</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v02" data-coordinate="H02/V02" data-reveals="2" aria-label="快測 4｜安培計讀數">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.9–12</span>
+</div>
+<div class="heading">
+<h2>
+快測 4｜安培計讀數
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">實驗 3a</a>
+<a class="chip selected" href="#/h02-v02" data-jump="h02-v02" aria-current="location">快測 4</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>Q1　良好安培計的電阻非常低。對或錯？</p>
+<p>Q2　分別求理想安培計、內阻為 0.1 Ω 及 1 Ω 的安培計讀數。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>Q1 對。Q2(a) 理想時 <span class="math" data-math="I=1.5/5=0.3\,\mathrm{A}"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(b) <span class="math" data-math="I=1.5/5.1=0.294\,\mathrm{A}"></span>。</p>
+<p>(c) <span class="math" data-math="I=1.5/6=0.25\,\mathrm{A}"></span>。</p>
+</div>
+<a class="chip model-jump" href="#/h02-v00" data-jump="h02-v00" data-remember-source data-motion-jump-action="a1-ammeter">用 A1 核對</a>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image11.png" alt="安培計內阻 RA 與 5 Ω 串聯">
+<figcaption>快測 4｜1.5 V、5 Ω</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>先讓學生以 ✓／✗ 回應 Q1，再計三種 <span class="math" data-math="R_A"></span></p>
+<p>Q1 為正確。Q2 分母為 5、5.1、6 Ω，學生自行對讀三值</p>
+<p>H02/V02 · 原 PPT p.9–12</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h03-v00" data-coordinate="H03/V00" data-reveals="2" aria-label="b　伏特計的內電阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.13–19</span>
+</div>
+<div class="heading">
+<h2>
+b　伏特計的內電阻
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">↓ 例題 5</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">快測 5 Q1–Q2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">快測 5 Q3</a>
+</nav>
+</header>
+<div class="content two-col worked-page dense">
+<div class="lesson-copy">
+<p>實驗 3b　接駁電路，記下跨 P 的 V′。移去伏特計，計算 P 兩端的理論電壓 V。</p>
+<a class="chip model-jump" href="#/h02-v00" data-jump="h02-v00" data-source-film="13" data-remember-source data-motion-jump-action="a1-example5">開啟 A1 伏特計模式</a>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>實際伏特計的 <span class="math" data-math="R_V"></span> 為有限值。並接後，P 組的等效電阻較小，在這電路中分得的電壓也較小。</p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<table class="data-table small-table">
+<thead><tr><th scope="col">伏特計量程／V</th><th scope="col">內電阻／Ω</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">0–0.1</th>
+<td><span class="math" data-math="10^3"></span></td>
+</tr>
+<tr>
+<th scope="row">0–1</th>
+<td><span class="math" data-math="10^4"></span></td>
+</tr>
+<tr>
+<th scope="row">0–10</th>
+<td><span class="math" data-math="10^5"></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p><span class="math" data-math="R_V"></span> 相對愈高，V′ 愈接近 V。理想伏特計內阻為無限大。</p>
+</div>
+</div>
+<div class="lesson-copy meter-figures">
+<figure class="source lab-mini">
+<img src="media/oxford/image14.png" alt="3 V 電源、P 和 Q 串聯，伏特計跨 P">
+<figcaption>實驗 3b｜3 V，P 和 Q 各 100 kΩ</figcaption>
+</figure>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="p15-p17" style="--crop-aspect:1198.00000000 / 474.05200000;--crop-width:100.00000000%;--crop-height:104.62987183%;--crop-left:-0.00000000%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image15.png" alt="左圖有伏特計跨 P，右圖移去伏特計，保留 P、Q、RP、RV 與電壓箭嘴">
+</div>
+<figcaption>接錶前後對照｜原 PPT p.15–17</figcaption>
+</figure>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>先在 p.13 原圖點 P 兩端，再對讀 p.15–17 有表與無表。定格後問哪組的等效電阻較小</p>
+<p>指出 V 並接 P、P 與表會分流。理想時 P 平分 3 V。良好表的 <span class="math" data-math="R_V"></span> 相對高</p>
+<p>H03/V00 · 原 PPT p.13–19</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v01" data-coordinate="H03/V01" data-reveals="2" aria-label="例題 5｜伏特計如何影響分壓？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.20–22</span>
+</div>
+<div class="heading">
+<h2>
+例題 5｜伏特計如何影響分壓？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip selected" href="#/h03-v01" data-jump="h03-v01" aria-current="location">例題 5</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">快測 5 Q1–Q2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">快測 5 Q3</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>伏特計跨 10 Ω 電阻。求 (a) 理想、(b) 內阻 30 Ω、(c) 內阻 1000 Ω 時的讀數。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="1.5(10/15)=1\,\mathrm{V}"></span>。</p>
+<p>(b) 10 Ω 和 30 Ω 並聯得 7.5 Ω。<span class="math" data-math="1.5(7.5/12.5)=0.9\,\mathrm{V}"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(c) 並聯等效為 <span class="math" data-math="1000/101\,\Omega"></span>，伏特計讀數 <span class="math" data-math="300/301\,\mathrm{V}\approx0.997\,\mathrm{V}"></span>。</p>
+</div>
+<a class="chip model-jump" href="#/h02-v00" data-jump="h02-v00" data-remember-source data-motion-jump-action="a1-example5">用 A1 核對例題 5</a>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image17.png" alt="1.5 V 接 10 Ω 和 5 Ω 串聯，伏特計只跨 10 Ω">
+<figcaption>1.5 V｜伏特計跨 10 Ω</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>例題 5 三種讀數先排序，再用 A1 同題值檢查</p>
+<p>正確次序 0.9、0.997、1 V。能說明 30 Ω 並聯後是 7.5 Ω</p>
+<p>H03/V01 · 原 PPT p.20–22</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v02" data-coordinate="H03/V02" data-reveals="2" aria-label="串聯理想伏特計｜快測 5 Q1–Q2">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.23–25</span>
+</div>
+<div class="heading">
+<h2>
+串聯理想伏特計｜快測 5 Q1–Q2
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">例題 5</a>
+<a class="chip selected" href="#/h03-v02" data-jump="h03-v02" aria-current="location">快測 5 Q1–Q2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">快測 5 Q3</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>Q1　良好伏特計的電阻非常低。對或錯？</p>
+<p>Q2　右下的伏特計是理想的。它讀多少？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>Q1 錯。理想伏特計串聯形成斷路。單一迴路電流為零，電壓全落在伏特計兩端。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>Q2 的 3 Ω 支路電流為零，3 Ω 無壓降。下方 2 Ω 支路仍導通，伏特計讀 1.5 V。</p>
+</div>
+<a class="chip model-jump" href="#/h02-v00" data-jump="h02-v00" data-remember-source data-motion-jump-action="a1-series">用 A1 示範串聯理想伏特計</a>
+</div>
+<div class="lesson-copy">
+<figure class="source short-diagram">
+<img src="media/oxford/image20.png" alt="唯一迴路含電池、電阻 r 和伏特計">
+<figcaption>理想伏特計串聯</figcaption>
+</figure>
+<figure class="source lab-mini">
+<img src="media/oxford/image21.png" alt="1.5 V 跨母線，伏特計與 3 Ω 串聯，下路是 2 Ω">
+<figcaption>Q2｜理想伏特計與 3 Ω 在中間支路</figcaption>
+</figure>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>在 p.25 問哪個電阻的壓降為零。轉 A1 的串聯理想表</p>
+<p>識別 3 Ω 支路斷路、2 Ω 支路仍通，V 跨有 1.5 V 電勢差的兩點</p>
+<p>H03/V02 · 原 PPT p.23–25</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v03" data-coordinate="H03/V03" data-reveals="2" aria-label="快測 5 Q3｜9 V 電路的伏特計讀數">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.26–28</span>
+</div>
+<div class="heading">
+<h2>
+快測 5 Q3｜9 V 電路的伏特計讀數
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">例題 5</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">快測 5 Q1–Q2</a>
+<a class="chip selected" href="#/h03-v03" data-jump="h03-v03" aria-current="location">快測 5 Q3</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>伏特計跨 6 Ω 負載。求 (a) 理想、(b) 內阻 1 Ω、(c) 內阻 1 kΩ 時的讀數。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="9(6/9)=6\,\mathrm{V}"></span>。</p>
+<p>(b) 並聯等效是 <span class="math" data-math="6/7\,\Omega"></span>。<span class="math" data-math="\frac{6/7}{3+6/7}\times9=2\,\mathrm{V}"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(c) 並聯等效約 5.96 Ω，讀數為 <span class="math" data-math="5.99\,\mathrm{V}"></span>，接近理想值。</p>
+</div>
+<a class="chip model-jump" href="#/h02-v00" data-jump="h02-v00" data-remember-source data-motion-jump-action="a1-quick5">用 A1 核對快測 5</a>
+</div>
+<figure class="source tall-diagram">
+<img src="media/oxford/image23.png" alt="3 Ω 與由 6 Ω 燈泡和伏特計構成的並聯組串聯">
+<figcaption>9 V｜伏特計跨 6 Ω 燈泡</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>快測 5 Q3 用 9 V 原圖。按三情境揭示，教師可讓學生重算 p.27 的乘數</p>
+<p>確認 6 V、2 V、5.99 V。1 Ω 例辨別表內阻與電源電動勢</p>
+<p>H03/V03 · 原 PPT p.26–28</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h04-v00" data-coordinate="H04/V00" data-reveals="2" aria-label="例題 6(a)｜哪個燈泡導通？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.29–30、33</span>
+</div>
+<div class="heading">
+<h2>
+例題 6(a)｜哪個燈泡導通？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v01" data-jump="h04-v01">↓ 例題 6(b)</a>
+<a class="chip" href="#/h04-v02" data-jump="h04-v02">DSE 訓練 2</a>
+<a class="chip" href="#/h04-v03" data-jump="h04-v03">故障解釋</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>X 和 Y 的電阻各為 2 Ω。安培計和伏特計均為理想。兩個電錶各讀多少？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>理想 A 旁路 X，Y 是唯一負荷。V 跨 Y 讀 3 V。A 讀 <span class="math" data-math="3/2=1.5\,\mathrm{A}"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>想一想 (a)　電池組電流等於 A 的讀數，也是 1.5 A。</p>
+</div>
+</div>
+<div class="lesson-copy">
+<div class="figure-stage" data-from="0" data-through="0">
+<figure class="source main-diagram">
+<img src="media/oxford/image26.png" alt="中央導線連接 X、V 和 A、Y 中間的接點">
+<figcaption>例題 6(a) 原圖</figcaption>
+</figure>
+</div>
+<div class="figure-stage" data-from="1" data-through="2" hidden>
+<div class="question-grid">
+<figure class="source paired-diagram">
+<img src="media/derived/image27.png" alt="EMF 衍生圖保留指出 X 無電流的藍註">
+<figcaption>A 旁路 X</figcaption>
+</figure>
+<figure class="source paired-diagram">
+<img src="media/oxford/image28.png" alt="理想安培計與 Y 串聯，理想伏特計跨 Y">
+<figcaption>只餘 Y 的等效圖</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>用 D 畫筆把兩組跨同端點的 X、A 圈起，學生先預測哪個燈亮</p>
+<p>X 兩端等勢。Y 唯一負荷，A 與電池電流各 1.5 A，V 跨 Y 得 3 V</p>
+<p>H04/V00 · 原 PPT p.29–30、33</p>
+</aside>
+</section>
+<section class="lesson" id="h04-v01" data-coordinate="H04/V01" data-reveals="2" aria-label="例題 6(b)｜安培計在哪一條支路？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.31–32、34</span>
+</div>
+<div class="heading">
+<h2>
+例題 6(b)｜安培計在哪一條支路？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">↑ 主線</a>
+<a class="chip selected" href="#/h04-v01" data-jump="h04-v01" aria-current="location">例題 6(b)</a>
+<a class="chip" href="#/h04-v02" data-jump="h04-v02">DSE 訓練 2</a>
+<a class="chip" href="#/h04-v03" data-jump="h04-v03">故障解釋</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>兩燈泡仍各為 2 Ω。V 位於中間直支路。兩個理想電錶和電池組各有甚麼讀數？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>V 所在支路為開路。移動同一條導線上的接點後，X 和 Y 並聯。V 讀 3 V，A 只讀 Y 的 1.5 A。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>想一想 (b)　<span class="math" data-math="R_{\text{等}}=1\,\Omega"></span>，電池組電流 <span class="math" data-math="3/1=3\,\mathrm{A}"></span>。</p>
+</div>
+</div>
+<div class="lesson-copy">
+<div class="figure-stage" data-from="0" data-through="0">
+<figure class="source main-diagram">
+<img src="media/oxford/image29.png" alt="理想伏特計在中央直支路，安培計在 Y 支路">
+<figcaption>例題 6(b) 原圖</figcaption>
+</figure>
+</div>
+<div class="figure-stage" data-from="1" data-through="2" hidden>
+<div class="question-grid">
+<figure class="source paired-diagram">
+<img src="media/derived/image31.png" alt="EMF 衍生圖含原有藍圈與藍箭嘴">
+<figcaption>沿導線移動連結點</figcaption>
+</figure>
+<figure class="source paired-diagram">
+<img src="media/oxford/image30.png" alt="兩燈泡共同跨 3 V 母線，A 測 Y 電流">
+<figcaption>X、Y 並聯的等效圖</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>逐圖指結點沿導線移動，把理想表支路視為開路</p>
+<p>兩燈各 1.5 A，電池 3 A。能說出 A 只量 Y，V 跨兩端</p>
+<p>H04/V01 · 原 PPT p.31–32、34</p>
+</aside>
+</section>
+<section class="lesson" id="h04-v02" data-coordinate="H04/V02" data-reveals="2" aria-label="DSE 訓練 2｜短路還是燒毀？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.35、39</span>
+</div>
+<div class="heading">
+<h2>
+DSE 訓練 2｜短路還是燒毀？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">↑ 主線</a>
+<a class="chip" href="#/h04-v01" data-jump="h04-v01">例題 6(b)</a>
+<a class="chip selected" href="#/h04-v02" data-jump="h04-v02" aria-current="location">DSE 訓練 2</a>
+<a class="chip" href="#/h04-v03" data-jump="h04-v03">故障解釋</a>
+</nav>
+</header>
+<div class="content two-col worked-page dense">
+<div class="lesson-copy">
+<p>理想伏特計的讀數為 3 V。哪些情況有可能？</p>
+<p>(1) B₁ 短路　(2) B₁ 燒毀　(3) B₂ 短路</p>
+<ol class="choice-list">
+<li>A　只有 (1)</li>
+<li>B　只有 (2)</li>
+<li>C　只有 (1) 和 (3)</li>
+<li>D　只有 (2) 和 (3)</li>
+</ol>
+<div class="fragment reveal-note y" data-fragment-index="0">
+<p>先標記伏特計所跨的兩個連結點。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>答案 D。B₁ 燒毀斷路或 B₂ 短路時，伏特計均可讀 3 V。</p>
+</div>
+<div class="question-grid">
+<a class="chip model-jump" href="#/h07-v00" data-jump="h07-v00" data-source-film="35" data-remember-source data-motion-jump-action="a4-faults">開啟 A4 四燈故障</a>
+<a class="chip" href="#/h04-v03" data-jump="h04-v03">逐態解釋</a>
+</div>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image33.png" alt="3 V 電源，B₁ 串聯下方燈泡網絡，理想伏特計跨 B₁">
+<figcaption>四燈原圖｜伏特計跨 B₁</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>呈現原題選項，請先標 V 的兩端、投票後再揭示 D</p>
+<p>回答必須同時納入 B₁ 斷路及 B₂ 短路。記錄學生用等勢點或燈是否亮判斷</p>
+<p>H04/V02 · 原 PPT p.35、39</p>
+</aside>
+</section>
+<section class="lesson" id="h04-v03" data-coordinate="H04/V03" data-reveals="2" aria-label="DSE 訓練 2｜三種故障的讀數">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.36–38</span>
+</div>
+<div class="heading">
+<h2>
+DSE 訓練 2｜三種故障的讀數
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">↑ 主線</a>
+<a class="chip" href="#/h04-v01" data-jump="h04-v01">例題 6(b)</a>
+<a class="chip" href="#/h04-v02" data-jump="h04-v02">DSE 訓練 2</a>
+<a class="chip selected" href="#/h04-v03" data-jump="h04-v03" aria-current="location">故障解釋</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>V 跨 B₁。每種故障下，找出 V 兩端的電勢。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(1) B₁ 短路：兩端等勢，讀 0 V。</p>
+<p>(2) B₁ 燒毀：全路電流為零。其餘燈泡無壓降，讀 3 V。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(3) B₂ 短路：B₃、B₄ 的支路也被旁路。只有 B₁ 仍有壓降，讀 3 V。</p>
+</div>
+<nav class="cross-links" aria-label="相關頁面">
+<a class="chip" href="#/h04-v02" data-jump="h04-v02">返回選擇題</a>
+</nav>
+</div>
+<div class="lesson-copy">
+<div class="figure-stage" data-from="0" data-through="0">
+<figure class="source main-diagram">
+<img src="media/oxford/image33.png" alt="理想伏特計跨左側燈泡 B₁">
+<figcaption>V 和 B₁ 共用兩個連結點</figcaption>
+</figure>
+</div>
+<div class="figure-stage" data-from="1" data-through="2" hidden>
+<div class="question-grid">
+<figure class="source paired-diagram">
+<img src="media/oxford/image33.png" alt="3 V 與四燈的原電路">
+<figcaption>原圖</figcaption>
+</figure>
+<figure class="source paired-diagram">
+<img src="media/oxford/image34.png" alt="開路只剩理想 V 串聯燈泡網絡">
+<figcaption>B₁ 斷開後</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>逐態選 A4 三種故障，尤其定格 B₁ 斷路的 3 V</p>
+<p>學生逐態讀 0／3／3 V，對比 B₁ 燒毀時無電流但開口有電勢差</p>
+<p>DSE Q75（F）　旁路與燈絲燒毀分開觀察。畫出兩個 V 端點的電勢。</p>
+<p>H04/V03 · 原 PPT p.36–38</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h05-v00" data-coordinate="H05/V00" data-reveals="2" aria-label="伏安法｜外接與內接">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.40–41、50–54</span>
+</div>
+<div class="heading">
+<h2>
+伏安法｜外接與內接
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">↓ 例題 7｜2 Ω</a>
+<a class="chip" href="#/h05-v02" data-jump="h05-v02">例題 7｜2 kΩ</a>
+<a class="chip" href="#/h05-v03" data-jump="h05-v03">接法和誤差</a>
+<a class="chip" href="#/h05-v04" data-jump="h05-v04">快測 6</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>切換電路 1 和電路 2。先用 2 Ω，再用 2 kΩ。伏特計跨哪兩點？安培計量哪一條路？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>外接時 <span class="math" data-math="I_A=I_r+I_V"></span>，伏特計只跨 <span class="math" data-math="r"></span>。內接時 <span class="math" data-math="I_A=I_r"></span>，伏特計跨安培計和 <span class="math" data-math="r"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>外接量度值偏低，適合低阻。內接量度值偏高，適合高阻。兩錶理想時兩法均得真值。</p>
+</div>
+<a class="chip return-to-question" href="#/h01-v00" data-jump="h01-v00" data-model-return data-restore-fragment hidden>↩ 返回原題</a>
+</div>
+<figure class="animation" data-model="a2">
+<canvas width="760" height="406" role="img" aria-label="A2 伏安法外接和內接誤差，固定 6 V，並比較兩種接法"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>A2 定格 A、V 端點。先選 2 Ω，再選 2 kΩ，兩值均在兩接法試</p>
+<p>學生用分流解釋外接低估，用表壓降解釋內接高估</p>
+<p>H05/V00 · 原 PPT p.40–41、50–54</p>
+</aside>
+</section>
+<section class="lesson" id="h05-v01" data-coordinate="H05/V01" data-reveals="2" aria-label="例題 7(a)–(c)(i)｜以外接法量 2 Ω">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.42–46</span>
+</div>
+<div class="heading">
+<h2>
+例題 7(a)–(c)(i)｜以外接法量 2 Ω
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">↑ 主線</a>
+<a class="chip selected" href="#/h05-v01" data-jump="h05-v01" aria-current="location">例題 7｜2 Ω</a>
+<a class="chip" href="#/h05-v02" data-jump="h05-v02">例題 7｜2 kΩ</a>
+<a class="chip" href="#/h05-v03" data-jump="h05-v03">接法和誤差</a>
+<a class="chip" href="#/h05-v04" data-jump="h05-v04">快測 6</a>
+</nav>
+</header>
+<div class="content two-col worked-page dense">
+<div class="lesson-copy">
+<p>電源 6 V，<span class="math" data-math="R_A=5\,\Omega"></span>，<span class="math" data-math="R_V=10\,\mathrm{k}\Omega"></span>。兩錶各量甚麼？當 <span class="math" data-math="r=2\,\Omega"></span>，百分誤差是多少？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) A 量 <span class="math" data-math="I_r+I_V"></span>。(b) V 量 <span class="math" data-math="r"></span> 兩端的電壓。</p>
+<p>(c)(i) 並聯後等效 1.9996 Ω，總電阻 <span class="math" data-math="5+1.9996=6.9996\,\Omega"></span>。A 讀 0.85719 A，V 讀 1.7140 V。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>用未進位的值先化簡 <span class="math" data-math="V/I_A=rR_V/(r+R_V)"></span>。</p>
+<p>誤差 <span class="math" data-math="-\dfrac{2}{10000+2}\times100\%\approx-0.0200\%"></span>。</p>
+</div>
+<a class="chip model-jump" href="#/h05-v00" data-jump="h05-v00" data-remember-source data-motion-jump-action="a2-low">用 A2 核對低阻</a>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image36.png" alt="伏特計並接於 r 兩端，安培計在分流前">
+<figcaption>6 V｜5 Ω 安培計｜10 kΩ 伏特計</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>p.42–46 從兩錶量度位置開始。先問 A 讀數能否乘 r 得 V，再收斂到 V/I</p>
+<p>應用 <span class="math" data-math="I_A=I_r+I_V"></span>。給 1.9996 Ω 和 −0.0200%，保留末步才進位</p>
+<p>H05/V01 · 原 PPT p.42–46</p>
+</aside>
+</section>
+<section class="lesson" id="h05-v02" data-coordinate="H05/V02" data-reveals="2" aria-label="例題 7(c)(ii)｜以外接法量 2 kΩ">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.47–49</span>
+</div>
+<div class="heading">
+<h2>
+例題 7(c)(ii)｜以外接法量 2 kΩ
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">↑ 主線</a>
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">例題 7｜2 Ω</a>
+<a class="chip selected" href="#/h05-v02" data-jump="h05-v02" aria-current="location">例題 7｜2 kΩ</a>
+<a class="chip" href="#/h05-v03" data-jump="h05-v03">接法和誤差</a>
+<a class="chip" href="#/h05-v04" data-jump="h05-v04">快測 6</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>沿用相同電錶。把被測電阻改為 2 kΩ，重算百分誤差。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>2 kΩ 與 10 kΩ 並聯得約 1666.7 Ω，總電阻約 1671.7 Ω。</p>
+<p>A 讀 <span class="math" data-math="3.5892\times10^{-3}\,\mathrm{A}"></span>，V 讀 5.9821 V。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>量度值約 1666.7 Ω。<span class="math" data-math="\dfrac{1666.7-2000}{2000}\times100\%\approx-16.7\%"></span>。</p>
+</div>
+<a class="chip model-jump" href="#/h05-v00" data-jump="h05-v00" data-remember-source data-motion-jump-action="a2-high">用 A2 比較高阻接法</a>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image36.png" alt="6 V 電源及兩錶原接法保留">
+<figcaption>相同電路，r 改為 2 kΩ</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>保留相同電錶，只把 r 改 2 kΩ，先預測誤差大小再揭示</p>
+<p>原題分壓及讀數驗對，辨認外接 −16.7%、內接 +0.250%</p>
+<p>H05/V02 · 原 PPT p.47–49</p>
+</aside>
+</section>
+<section class="lesson" id="h05-v03" data-coordinate="H05/V03" data-reveals="2" aria-label="兩種接法量度的物理量">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.50–54</span>
+</div>
+<div class="heading">
+<h2>
+兩種接法量度的物理量
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">↑ 主線</a>
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">例題 7｜2 Ω</a>
+<a class="chip" href="#/h05-v02" data-jump="h05-v02">例題 7｜2 kΩ</a>
+<a class="chip selected" href="#/h05-v03" data-jump="h05-v03" aria-current="location">接法和誤差</a>
+<a class="chip" href="#/h05-v04" data-jump="h05-v04">快測 6</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>按安培計位於伏特計兩端之內或之外辨認接法。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>外接時 <span class="math" data-math="R_V\gg r"></span>，伏特計支路的電流很小。安培計讀數接近通過 <span class="math" data-math="r"></span> 的電流。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>內接時 <span class="math" data-math="R_A\ll r"></span>，安培計壓降很小。<span class="math" data-math="V/I_A=r+R_A"></span>，絕對誤差為 <span class="math" data-math="R_A"></span>，百分誤差為 <span class="math" data-math="100\%\times R_A/r"></span>。</p>
+</div>
+</div>
+<div class="lesson-copy">
+<div class="figure-stage" data-from="0" data-through="1">
+<figure class="source main-diagram">
+<img src="media/oxford/image35.png" alt="左 V 跨 r，右 V 跨 r 與 A">
+<figcaption>左外接｜右內接</figcaption>
+</figure>
+</div>
+<div class="figure-stage" data-from="2" data-through="2" hidden>
+<figure class="source main-diagram">
+<img src="media/oxford/image44.png" alt="電流 I 經 A 和 r，V 並接在兩者共同的兩端">
+<figcaption>內接詳圖｜V 跨 A 和 r</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>用原圖指內接 V 跨哪兩件，讓學生說低阻與高阻的相對參考</p>
+<p>內接量得 <span class="math" data-math="R_A+r"></span>，絕對誤差 <span class="math" data-math="R_A"></span> 固定、相對誤差隨 r 變小</p>
+<p>H05/V03 · 原 PPT p.50–54</p>
+</aside>
+</section>
+<section class="lesson" id="h05-v04" data-coordinate="H05/V04" data-reveals="2" aria-label="快測 6｜辨認電錶量度範圍">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.55–58</span>
+</div>
+<div class="heading">
+<h2>
+快測 6｜辨認電錶量度範圍
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">↑ 主線</a>
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">例題 7｜2 Ω</a>
+<a class="chip" href="#/h05-v02" data-jump="h05-v02">例題 7｜2 kΩ</a>
+<a class="chip" href="#/h05-v03" data-jump="h05-v03">接法和誤差</a>
+<a class="chip selected" href="#/h05-v04" data-jump="h05-v04" aria-current="location">快測 6</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>(a) R 低於 10 Ω，哪個電路較適合？</p>
+<p>(b) 哪個電路的 V 顯示 R 兩端電壓？</p>
+<p>(c) 哪個電路的 A 顯示通過 R 的電流？</p>
+<p>(d) 哪個電路量得的 R 較真值大？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) 1　(b) 1。電路 1 外接，V 只跨 R。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(c) 2　(d) 2。電路 2 內接，V 同時量得安培計的壓降。</p>
+</div>
+</div>
+<figure class="source wide-diagram">
+<img src="media/derived/image45.png" alt="EMF 衍生的兩個電路原圖，左外接右內接">
+<figcaption>電路 1｜電路 2</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>先從端點找第 (b)(c) 的答案，再判 (a)(d)</p>
+<p>學生寫 1／1／2／2 並指出哪個讀數混入另一電錶的影響</p>
+<p>H05/V04 · 原 PPT p.55–58</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h06-v00" data-coordinate="H06/V00" data-reveals="2" aria-label="2　電源的內電阻與端電壓">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.59–64</span>
+</div>
+<div class="heading">
+<h2>
+2　電源的內電阻與端電壓
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">↓ 實驗 3c</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">例題 8(a)(b)</a>
+<a class="chip" href="#/h06-v03" data-jump="h06-v03">例題 8(c)(d)</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>先看空載。閉合開關後，電池組的端電壓如何隨電流改變？</p>
+<div class="figure-stage" data-from="0" data-through="0">
+<figure class="source model-mini">
+<img src="media/derived/image51.png" alt="虛線框內有電動勢及 r，框外是有內電阻的伏特計">
+<figcaption>電動勢與內電阻串聯</figcaption>
+</figure>
+</div>
+<div class="figure-stage" data-from="1" data-through="2" hidden>
+<figure class="source model-mini">
+<img src="media/oxford/image52.png" alt="燈泡、實際電池組和伏特計各跨相同兩個接點">
+<figcaption>加入燈泡，端電壓下降</figcaption>
+</figure>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>電池組可視為 <span class="math" data-math="\varepsilon"></span> 與 <span class="math" data-math="r"></span> 串聯。放電時 <span class="math" data-math="V=\varepsilon-Ir"></span>。空載時 <span class="math" data-math="I"></span> 近乎零。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>書中例值：乾電池約 0.5 Ω，0–12 V 電源約 2–3 Ω。對同一電池，<span class="math" data-math="I"></span> 愈大，<span class="math" data-math="Ir"></span> 愈大。</p>
+</div>
+<a class="chip return-to-question" href="#/h01-v00" data-jump="h01-v00" data-model-return data-restore-fragment hidden>↩ 返回原題</a>
+</div>
+<figure class="animation" data-model="a3">
+<canvas width="760" height="406" role="img" aria-label="A3 實際電池等效電路和端電壓對電流線圖"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>A3 先空載再閉合，讓學生記錄兩點。必要時單步，看 r 的壓降</p>
+<p>讀出空載時的 3 V，並能用 <span class="math" data-math="V=\varepsilon-Ir"></span> 說明負載的讀數</p>
+<p>DSE Q83（T）　原題談發電機的能量轉換。電源供應的能量可轉為外電路輸出及內阻耗散。</p>
+<p>H06/V00 · 原 PPT p.59–64</p>
+</aside>
+</section>
+<section class="lesson" id="h06-v01" data-coordinate="H06/V01" data-reveals="2" aria-label="實驗 3c｜空載與接燈後的端電壓">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.59–61</span>
+</div>
+<div class="heading">
+<h2>
+實驗 3c｜空載與接燈後的端電壓
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">↑ 主線</a>
+<a class="chip selected" href="#/h06-v01" data-jump="h06-v01" aria-current="location">實驗 3c</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">例題 8(a)(b)</a>
+<a class="chip" href="#/h06-v03" data-jump="h06-v03">例題 8(c)(d)</a>
+</nav>
+</header>
+<div class="content two-col worked-page dense lab-layout">
+<div class="lesson-copy">
+<p>① 只把伏特計接到 6 V 電池組，記下 V₁。② 加接燈泡，記下 V₂。先看量程，再讀標度。</p>
+<a class="chip model-jump" href="#/h06-v00" data-jump="h06-v00" data-source-film="59" data-remember-source data-motion-jump-action="a3-example">開啟 A3 空載與負載示範</a>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>使用 10 V 量程，上層標度約為 6 V，接近電池組的電動勢。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>加燈泡後，上層標度約為 4 V。端電壓是電池組在兩端實際輸出的電壓。</p>
+</div>
+</div>
+<div class="question-grid photo-grid">
+<figure class="source lab-photo">
+<img src="media/oxford/image47.png" alt="6 V 電池組並接伏特計">
+<figcaption>① 只接伏特計</figcaption>
+</figure>
+<figure class="source lab-photo">
+<img src="media/oxford/image48.png" alt="燈泡、伏特計並接於電池組">
+<figcaption>② 加接燈泡</figcaption>
+</figure>
+<figure class="source lab-photo">
+<img src="media/oxford/image49.png" alt="原實驗空載照片，紅線接 10 V 量程">
+<figcaption>① 只接伏特計的照片</figcaption>
+</figure>
+<figure class="source lab-photo">
+<img src="media/oxford/image50.png" alt="原實驗接燈照片，紅線仍接 10 V 量程">
+<figcaption>② 燈泡亮着的照片</figcaption>
+</figure>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>看照片先指出 10 V 端鈕，再讀上面 0–10 標度</p>
+<p>空載約 6 V、亮燈約 4 V，學生用端電壓解釋。照片讀數是近似</p>
+<p>H06/V01 · 原 PPT p.59–61</p>
+</aside>
+</section>
+<section class="lesson" id="h06-v02" data-coordinate="H06/V02" data-reveals="2" aria-label="例題 8(a)(b)｜怎樣由線圖求內電阻？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.65–67</span>
+</div>
+<div class="heading">
+<h2>
+例題 8(a)(b)｜怎樣由線圖求內電阻？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">↑ 主線</a>
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">實驗 3c</a>
+<a class="chip selected" href="#/h06-v02" data-jump="h06-v02" aria-current="location">例題 8(a)(b)</a>
+<a class="chip" href="#/h06-v03" data-jump="h06-v03">例題 8(c)(d)</a>
+</nav>
+</header>
+<div class="content stack compact-stack dense">
+<p>改變外電阻 R，記下理想安培計與伏特計的讀數。寫出 V 與 I 的關係，並求電動勢和內電阻。</p>
+<figure class="source graph-diagram">
+<img src="media/oxford/image54.png" alt="左圖伏特計跨電池，安培計串聯負載，右圖直線由 3 V 截距下降">
+<figcaption>例題 8 原實驗電路與 V–I 線圖</figcaption>
+</figure>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="V=\varepsilon-Ir=(-r)I+\varepsilon"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(b) y 截距為 3 V。過 <span class="math" data-math="(2\,\mathrm{A},2\,\mathrm{V})"></span>，斜率 <span class="math" data-math="(2-3)/2=-0.5\,\mathrm{V/A}"></span>，故 <span class="math" data-math="r=0.5\,\Omega"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>用原線圖指截距 (0 A, 3 V) 並取 (2 A, 2 V)</p>
+<p>算斜率 −0.5 V/A、r＝0.5 Ω。截距對應外部負載支路斷開時的端電壓，理想 V 仍跨電池組</p>
+<p>H06/V02 · 原 PPT p.65–67</p>
+</aside>
+</section>
+<section class="lesson" id="h06-v03" data-coordinate="H06/V03" data-reveals="2" aria-label="例題 8(c)(d)｜安全措施與負載電阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.68–70</span>
+</div>
+<div class="heading">
+<h2>
+例題 8(c)(d)｜安全措施與負載電阻
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">↑ 主線</a>
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">實驗 3c</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">例題 8(a)(b)</a>
+<a class="chip selected" href="#/h06-v03" data-jump="h06-v03" aria-current="location">例題 8(c)(d)</a>
+</nav>
+</header>
+<div class="content two-col worked-page dense">
+<div class="lesson-copy">
+<p>舉出一項安全措施。當 V 為 2 V 及 0 V 時，負載電阻 R 各是多少？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(c) 開始前把可變電阻設為最大值。記錄完一組讀數後應斷開開關，以減少過熱和內阻漂移。</p>
+<p>(d)(i) 由圖讀出 2 V 時 I 為 2 A，<span class="math" data-math="R=V/I=1\,\Omega"></span>。</p>
+</div>
+<div class="fragment reveal-note bad" data-fragment-index="1">
+<p>(d)(ii) 外推到 <span class="math" data-math="V=0"></span> 時 <span class="math" data-math="I=6\,\mathrm{A}"></span>，<span class="math" data-math="R=0\,\Omega"></span>。只在模型示範這個端點。</p>
+</div>
+<a class="chip model-jump" href="#/h06-v00" data-jump="h06-v00" data-remember-source data-motion-jump-action="a3-example">用 A3 看線圖外推</a>
+</div>
+<figure class="source graph-diagram">
+<img src="media/oxford/image54.png" alt="V–I 線圖截距 3 V，通過 2 A 和 2 V">
+<figcaption>由端電壓讀電流，再求負載電阻</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>問如何避免讀數愈量愈漂。之後用圖從 2 V 讀 I，再指虛擬外推點</p>
+<p>說出最大變阻與讀畢斷路。2 V 對 2 A 得 1 Ω，0 V 的 0 Ω 只在模型中演示</p>
+<p>H06/V03 · 原 PPT p.68–70</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h07-v00" data-coordinate="H07/V00" data-reveals="2" aria-label="實際電池與理想電池｜並聯效應">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.71–74</span>
+</div>
+<div class="heading">
+<h2>
+實際電池與理想電池｜並聯效應
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v01" data-jump="h07-v01">↓ 例題 9(a)(b)</a>
+<a class="chip" href="#/h07-v02" data-jump="h07-v02">例題 9(c)(d)</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>例題 9　先閉合兩條支路，再斷開 Y。幹線電流和 X 支路電流各怎樣變？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>實際電池的 <span class="math" data-math="V=\varepsilon-Ir"></span>。斷開 Y，幹線電流減小，端電壓與 X 電流上升。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>理想電池的端電壓固定。斷開 Y 後，原有 X 的電流維持不變。</p>
+</div>
+<a class="chip return-to-question" href="#/h01-v00" data-jump="h01-v00" data-model-return data-restore-fragment hidden>↩ 返回原題</a>
+</div>
+<figure class="animation" data-model="a4">
+<canvas width="760" height="406" role="img" aria-label="A4 有內阻電池的並聯效應和 DSE 四燈故障台"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>A4 開合 Y，再切理想，逐次讀幹線、端電壓、X 電流</p>
+<p>有內阻時開 Y，幹線下降但 X 讀數上升。理想電池的 X 維持 1.5 A</p>
+<p>H07/V00 · 原 PPT p.71–74</p>
+</aside>
+</section>
+<section class="lesson" id="h07-v01" data-coordinate="H07/V01" data-reveals="2" aria-label="例題 9(a)(b)｜求端電壓和內電阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.71–72</span>
+</div>
+<div class="heading">
+<h2>
+例題 9(a)(b)｜求端電壓和內電阻
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v00" data-jump="h07-v00">↑ 主線</a>
+<a class="chip selected" href="#/h07-v01" data-jump="h07-v01" aria-current="location">例題 9(a)(b)</a>
+<a class="chip" href="#/h07-v02" data-jump="h07-v02">例題 9(c)(d)</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>電池組的電動勢是 3 V，內電阻為 r。X、Y 的電阻分別是 2 Ω、3 Ω。通過 X 的電流是 0.9 A。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) X 和 Y 並聯。<span class="math" data-math="V=I_XR_X=0.9(2)=1.8\,\mathrm{V}"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(b) <span class="math" data-math="I_Y=1.8/3=0.6\,\mathrm{A}"></span>，幹線為 1.5 A。</p>
+<p><span class="math" data-math="Ir=3-1.8=1.2\,\mathrm{V}"></span>，<span class="math" data-math="r=1.2/1.5=0.8\,\Omega"></span>。</p>
+</div>
+<a class="chip model-jump" href="#/h07-v00" data-jump="h07-v00" data-remember-source data-motion-jump-action="a4-example">用 A4 核對兩支路</a>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image58.png" alt="3 V 電池組，2 Ω 的 X 和 3 Ω 的 Y 並聯">
+<figcaption>例題 9｜0.9 A 標在 X 支路</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>由 X 的 0.9 A 問兩燈共用什麼，再追溯總電流</p>
+<p>得端電壓 1.8 V、幹線 1.5 A、內壓降 1.2 V，進而求 0.8 Ω</p>
+<p>H07/V01 · 原 PPT p.71–72</p>
+</aside>
+</section>
+<section class="lesson" id="h07-v02" data-coordinate="H07/V02" data-reveals="2" aria-label="例題 9(c)(d)｜Y 燒毀後 X 有何變化？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.73–74</span>
+</div>
+<div class="heading">
+<h2>
+例題 9(c)(d)｜Y 燒毀後 X 有何變化？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v00" data-jump="h07-v00">↑ 主線</a>
+<a class="chip" href="#/h07-v01" data-jump="h07-v01">例題 9(a)(b)</a>
+<a class="chip selected" href="#/h07-v02" data-jump="h07-v02" aria-current="location">例題 9(c)(d)</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>Y 燒毀後，求 X 的電流並指出變化。若改用理想電池組，結果又如何？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(c) 仍有內電阻 0.8 Ω。<span class="math" data-math="I_X=3/(2+0.8)\approx1.07\,\mathrm{A}"></span>。X 電流由 0.9 A 上升。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(d) 理想電池組的端電壓維持 3 V，所以 <span class="math" data-math="I_X=3/2=1.5\,\mathrm{A}"></span>。Y 斷開前後相同。</p>
+</div>
+<a class="chip model-jump" href="#/h07-v00" data-jump="h07-v00" data-remember-source data-motion-jump-action="a4-example">在 A4 開合 Y 支路</a>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image58.png" alt="例題 9 原圖，X 和 Y 各自佔一條支路">
+<figcaption>Y 燒毀時，它的支路斷開</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>對比例題 9(c) 的實際電路與 (d) 的理想電路</p>
+<p>學生保留 r 後得 1.07 A。理想模式下斷開 Y 時幹線電流下降，端電壓保持 3 V、X 保持 1.5 A</p>
+<p>H07/V02 · 原 PPT p.73–74</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h08-v00" data-coordinate="H08/V00" data-reveals="2" aria-label="快測 7｜量燈壓，求電池內電阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.75</span>
+</div>
+<div class="heading">
+<h2>
+快測 7｜量燈壓，求電池內電阻
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v01" data-jump="h08-v01">↓ 練習 Q1–Q2</a>
+<a class="chip" href="#/h08-v02" data-jump="h08-v02">練習 Q3–Q4</a>
+</nav>
+</header>
+<div class="content two-col worked-page dense quick-table-page">
+<div class="lesson-copy">
+<p>完成表格。V 只跨 6 Ω 燈泡。電池組的內電阻 r 在虛線框內。</p>
+<table class="data-table small-table">
+<thead><tr><th scope="col">情境</th><th scope="col">內電阻 r／Ω</th><th scope="col">I／A</th><th scope="col">燈泡 V／V</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">(a)</th>
+<td>0</td>
+<td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">1</span></td>
+<td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">6</span></td>
+</tr>
+<tr>
+<th scope="row">(b)</th>
+<td>1</td>
+<td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">0.9</span></td>
+<td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">5.4</span></td>
+</tr>
+<tr>
+<th scope="row">(c)</th>
+<td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">3</span></td>
+<td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">0.75</span></td>
+<td>4.5</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a)(b) 外電阻固定為 9 Ω，<span class="math" data-math="I=9/(9+r)"></span>。燈泡兩端的電壓為 <span class="math" data-math="6I"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(c) <span class="math" data-math="I=4.5/6=0.75\,\mathrm{A}"></span>。<span class="math" data-math="r=9/0.75-9=3\,\Omega"></span>。</p>
+</div>
+<a class="chip model-jump" href="#/h06-v00" data-jump="h06-v00" data-remember-source data-motion-jump-action="a3-quick7">用 A3 比較端電壓和燈壓</a>
+</div>
+<figure class="source main-diagram">
+<img src="media/derived/image59.png" alt="9 V 電池組內有 r，外部 3 Ω 與 6 Ω 燈泡串聯">
+<figcaption>快測 7｜V 的綠箭嘴只跨燈泡</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>圈原圖電池框內 r 和 V 的兩支箭嘴，再把三行算式交學生</p>
+<p>得六格 1、6、0.9、5.4、3、0.75。能用一句分辨燈泡電壓與電池組兩端</p>
+<p>H08/V00 · 原 PPT p.75</p>
+</aside>
+</section>
+<section class="lesson" id="h08-v01" data-coordinate="H08/V01" data-reveals="2" aria-label="簡易練習 2 Q1–Q2｜由電流求電阻或端電壓">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.76–77</span>
+</div>
+<div class="heading">
+<h2>
+簡易練習 2 Q1–Q2｜由電流求電阻或端電壓
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">↑ 主線</a>
+<a class="chip selected" href="#/h08-v01" data-jump="h08-v01" aria-current="location">練習 Q1–Q2</a>
+<a class="chip" href="#/h08-v02" data-jump="h08-v02">練習 Q3–Q4</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<div class="question-grid">
+<div class="study-panel">
+<h3>Q1　求內電阻</h3>
+<p>電動勢為 9 V。接 8 Ω 電阻器後電流為 1 A，求內電阻。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="9=1(8+r)"></span>，所以 <span class="math" data-math="r=1\,\Omega"></span>。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>Q2　求端電壓</h3>
+<p>電動勢為 3 V，內電阻為 0.5 Ω，接 4 Ω 電阻器。求電阻器兩端電壓。</p>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p><span class="math" data-math="V=3\times\dfrac{4}{4+0.5}\approx2.67\,\mathrm{V}"></span>。</p>
+</div>
+</div>
+</div>
+<a class="chip model-jump" href="#/h06-v00" data-jump="h06-v00" data-remember-source data-motion-jump-action="a3-exercise">用 A3 核對練習 Q2</a>
+</div>
+</article>
+<aside class="notes">
+<p>先做 Q1 簡式，再用 A3 的 4 Ω 檔核對 Q2</p>
+<p>Q1 得 1 Ω，Q2 得 2.67 V。學生能寫內外電阻相加</p>
+<p>H08/V01 · 原 PPT p.76–77</p>
+</aside>
+</section>
+<section class="lesson" id="h08-v02" data-coordinate="H08/V02" data-reveals="2" aria-label="簡易練習 2 Q3–Q4｜改變外電阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.78–79</span>
+</div>
+<div class="heading">
+<h2>
+簡易練習 2 Q3–Q4｜改變外電阻
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">↑ 主線</a>
+<a class="chip" href="#/h08-v01" data-jump="h08-v01">練習 Q1–Q2</a>
+<a class="chip selected" href="#/h08-v02" data-jump="h08-v02" aria-current="location">練習 Q3–Q4</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid">
+<div class="study-panel">
+<h3>Q3　已知端電壓</h3>
+<p>電動勢為 6 V。接 10 Ω 燈泡後，端電壓是 5 V。求內電阻。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="I=5/10=0.5\,\mathrm{A}"></span>。<span class="math" data-math="r=(6-5)/0.5=2\,\Omega"></span>。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>Q4　外電阻減小</h3>
+<p>把可變電阻接到有內電阻的電池組。外電阻減小時，它兩端的電壓怎樣改變？</p>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>外電阻減小，電流上升，內壓降 <span class="math" data-math="Ir"></span> 增加。由 <span class="math" data-math="V=\varepsilon-Ir"></span>，外電阻兩端電壓下降。</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>Q3 先用 5 V 求 10 Ω 電流。Q4 要學生說三步原因</p>
+<p>Q3 得 2 Ω。Q4 外阻降 → I 升 → 內壓降升 → 端電壓降</p>
+<p>H08/V02 · 原 PPT p.78–79</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h09-v00" data-coordinate="H09/V00" data-reveals="2" aria-label="文字作答 Q1｜解釋伏特計讀數偏低">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.80–81</span>
+</div>
+<div class="heading">
+<h2>
+文字作答 Q1｜解釋伏特計讀數偏低
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h09-v01" data-jump="h09-v01">↓ 設計實驗</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>電池組內電阻為 1 Ω，伏特計內電阻為 1 kΩ。解釋量得的 X 電壓為何小於理論值，並說明如何提高準確度。（3 分）</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>伏特計與 X 並聯，等效電阻低於 500 Ω。　1A</p>
+<p>因而分給 X 的電壓降低。　1A</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>使用內電阻較高的伏特計，可得較準確的結果。　1A</p>
+</div>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image63.png" alt="X 與可變電阻 Y 串聯，伏特計只跨 X">
+<figcaption>題圖｜V 跨 500 Ω 的 X</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>給短寫時間，用 p.81 三個 1A 逐句核對</p>
+<p>要見並聯等效較低、X 兩端電壓較低、改用高內阻表</p>
+<p>H09/V00 · 原 PPT p.80–81</p>
+</aside>
+</section>
+<section class="lesson" id="h09-v01" data-coordinate="H09/V01" data-reveals="2" aria-label="文字作答 Q2｜設計端電壓實驗">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.82–83</span>
+</div>
+<div class="heading">
+<h2>
+文字作答 Q2｜設計端電壓實驗
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h09-v00" data-jump="h09-v00">↑ 主線</a>
+<a class="chip selected" href="#/h09-v01" data-jump="h09-v01" aria-current="location">設計實驗</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>用電池組、可變電阻 Y 和伏特計，設計一個實驗說明電路總電阻如何影響端電壓。畫圖並寫出預期結果。（3 分）</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>電池組接 Y，伏特計跨電池組。電路及符號正確。　1A</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>改變 Y 的電阻，記下相應伏特計讀數。　1A</p>
+<p>電路總電阻減小時，端電壓下降。　1A</p>
+</div>
+</div>
+<div class="lesson-copy">
+<div class="figure-stage" data-from="0" data-through="0">
+<figure class="source main-diagram">
+<img src="media/oxford/image63.png" alt="X 和 Y 串聯，伏特計並接 X">
+<figcaption>原有電路｜V 只跨 X</figcaption>
+</figure>
+</div>
+<div class="figure-stage" data-from="1" data-through="2" hidden>
+<figure class="source main-diagram">
+<img src="media/oxford/image64.png" alt="伏特計、電池組與可變電阻 Y 共享端點">
+<figcaption>實驗答圖｜V 跨電池組和 Y</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>學生先畫，F1 顯示原答圖，F2 完成試驗與結論</p>
+<p>三分各自可見。確認 V 跨電池與負載共用的兩點</p>
+<p>H09/V01 · 原 PPT p.82–83</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h10-v00" data-coordinate="H10/V00" data-reveals="2" aria-label="試一試 Q1｜比較讀數與理論值">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.84–85</span>
+</div>
+<div class="heading">
+<h2>
+試一試 Q1｜比較讀數與理論值
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h10-v01" data-jump="h10-v01">↓ 試一試 Q2</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>電池組內電阻是 r，內電阻為 1 kΩ 的伏特計量度 X 的電壓。比較伏特計讀數與移去電錶時的理論值，並解釋。（3 分）</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>伏特計與 X 並聯，等效電阻低於 X 的電阻。　1A</p>
+<p>X 兩端的端電壓下降。　1A</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>伏特計讀數低於理論值。　1A</p>
+</div>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image65.png" alt="電池組、可變電阻 X 與伏特計共用相同端點">
+<figcaption>答題原圖｜伏特計與可變電阻 X 並聯</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>指向 p.84 原圖的伏特計兩端，要求按因果順序寫</p>
+<p>要見並聯等效降、端壓降、表讀低於理論三句</p>
+<p>H10/V00 · 原 PPT p.84–85</p>
+</aside>
+</section>
+<section class="lesson" id="h10-v01" data-coordinate="H10/V01" data-reveals="2" aria-label="試一試 Q2｜增大 X 時讀數如何變？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.86–87</span>
+</div>
+<div class="heading">
+<h2>
+試一試 Q2｜增大 X 時讀數如何變？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h10-v00" data-jump="h10-v00">↑ 主線</a>
+<a class="chip selected" href="#/h10-v01" data-jump="h10-v01" aria-current="location">試一試 Q2</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>沿用原圖及 1 kΩ 的伏特計。當 X 的電阻增加時，伏特計讀數會怎樣改變？試解釋。（3 分）</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>X 的電阻增加，電路總電阻也增加。　1A</p>
+<p>電池組的端電壓上升。　1A</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>X 和伏特計跨相同兩點，伏特計讀數增大。　1A</p>
+</div>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image65.png" alt="伏特計及可變電阻 X 都跨電池組的端點">
+<figcaption>提高 X 的電阻，端點保持不變</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>讓學生保留 1 kΩ 表支路，說明只調 X 的效果</p>
+<p>X 增 → 外阻增 → 端壓增 → 表讀增。按原三個評分點核對</p>
+<p>H10/V01 · 原 PPT p.86–87</p>
+</aside>
+</section>
+</section>
+<section class="lesson" id="h11-v00" data-coordinate="H11/V00" data-reveals="2" aria-label="DSE 訓練 3｜再接一條並聯支路">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　原 PPT p.88–90</span>
+</div>
+<div class="heading">
+<h2>
+DSE 訓練 3｜再接一條並聯支路
+</h2>
+</div>
+</header>
+<div class="content two-col worked-page dense">
+<div class="lesson-copy">
+<p>電池組有內電阻，安培計與伏特計均為理想。閉合開關後，兩個電錶的讀數怎樣變？</p>
+<table class="data-table small-table">
+<thead><tr><th scope="col">選項</th><th scope="col">安培計</th><th scope="col">伏特計</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">A</th>
+<td>上升</td>
+<td>上升</td>
+</tr>
+<tr>
+<th scope="row">B</th>
+<td>上升</td>
+<td>下降</td>
+</tr>
+<tr>
+<th scope="row">C</th>
+<td>下降</td>
+<td>上升</td>
+</tr>
+<tr>
+<th scope="row">D</th>
+<td>下降</td>
+<td>下降</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>接入 <span class="math" data-math="R_2"></span>，外電阻下降、幹線電流上升、內壓降上升、端電壓下降。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>答案 D。V 讀端電壓。A 只讀 <span class="math" data-math="I_1=V/R_1"></span>，因此兩個讀數都下降。</p>
+</div>
+<a class="chip model-jump" href="#/h07-v00" data-jump="h07-v00" data-source-film="88" data-remember-source data-motion-jump-action="a4-dse3">開啟 A4 並聯預設</a>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image66.png" alt="12 V 電池組、理想伏特計跨公共母線，理想安培計與 R1 串聯">
+<figcaption>12 V｜A 在 R₁ 支路，開關在 R₂ 支路</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>學生選 A–D 後畫圈 A 所在支路，用 A4 開關對照</p>
+<p>確認幹線增而第一支路與端電壓同降。原紅圈 D</p>
+<p>H11/V00 · 原 PPT p.88–90</p>
+</aside>
+</section>
+<section>
+<section class="lesson" id="h12-v00" data-coordinate="H12/V00" data-reveals="2" aria-label="全章總結｜由接點到讀數">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　綜合 p.2–90</span>
+</div>
+<div class="heading">
+<h2>
+全章總結｜由接點到讀數
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h12-v01" data-jump="h12-v01">↓ 離堂檢查</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid three-cols recap-grid">
+<div class="study-panel">
+<h3>電錶</h3>
+<p>接錶前後，比較哪一個物理量？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>A 串聯增加總電阻。V 並聯增加一條支路。比較內阻相對於電路電阻的大小。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>伏安法</h3>
+<p>A 量哪條路？V 跨哪兩點？</p>
+<div class="fragment reveal-note y" data-fragment-index="0">
+<p>外接讀總電流，適合量低阻。內接讀兩件的總電壓，適合量高阻。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>電池組</h3>
+<p>幹線和原支路的電流怎樣變？</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>有內電阻時 <span class="math" data-math="V=\varepsilon-Ir"></span>。理想電源的端電壓保持等於電動勢。</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>兩次揭示三欄總結，請學生口述一組「接法、主要影響、讀數」</p>
+<p>聽見相對內阻、兩錶跨端點與對幹線／支路的辨別</p>
+<p>H12/V00 · 原 PPT 綜合 p.2–90</p>
+</aside>
+</section>
+<section class="lesson" id="h12-v01" data-coordinate="H12/V01" data-reveals="2" aria-label="離堂檢查">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.2　綜合 p.2、90</span>
+</div>
+<div class="heading">
+<h2>
+離堂檢查
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h12-v00" data-jump="h12-v00">↑ 主線</a>
+<a class="chip selected" href="#/h12-v01" data-jump="h12-v01" aria-current="location">離堂檢查</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid three-cols recap-grid">
+<div class="study-panel">
+<h3>甲　安培計</h3>
+<p>1.5 V 接 5 Ω，再串入內阻 0.1 Ω 的安培計。讀數是多少？較未接錶時如何變？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="I=1.5/5.1=0.294\,\mathrm{A}"></span>，較原來 0.300 A 低。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>乙　伏安法</h3>
+<p>安培計內阻 5 Ω、伏特計 10 kΩ。量 2 kΩ 應選哪種接法？誤差方向是甚麼？</p>
+<div class="fragment reveal-note y" data-fragment-index="0">
+<p>內接。伏特計把安培計壓降一併量入，結果偏大 +0.250%。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>丙　並聯電路</h3>
+<p>有內電阻的電池組供應 R₁。再接上並聯 R₂ 時，幹線電流、端電壓、R₁ 電流怎樣變？</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>幹線電流增大，<span class="math" data-math="Ir"></span> 增大，端電壓及 R₁ 電流下降。</p>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<div class="recap-footer">
+<nav class="cross-links" aria-label="相關頁面">
+<a class="chip" href="#/h01-v00" data-jump="h01-v00">回到章首</a>
+</nav>
+<p class="end-mark">- 完 -</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>T 倒數供獨立作答，先收證據再顯示答案</p>
+<p>看學生是否能同時給數值、符號與因果鏈，再顯示「- 完 -」</p>
+<p>H12/V01 · 原 PPT 綜合 p.2、90</p>
+</aside>
+</section>
+</section>
+  </div></div>
+  <canvas id="ink-layer" hidden aria-label="螢幕畫筆標註"></canvas>
+  <div class="class-tools" aria-label="投影片及課堂工具">
+    <div id="pen-tools" class="tool-menu" hidden>
+      <button type="button" data-pen="#a0392e" aria-pressed="true">紅筆</button>
+      <button type="button" data-pen="#175e7a" aria-pressed="false">藍筆</button>
+      <button type="button" id="clear-ink">清除</button>
+    </div>
+    <div id="timer-tools" class="tool-menu" hidden>
+      <button type="button" data-minutes="2">2 分鐘</button>
+      <button type="button" data-minutes="3">3 分鐘</button>
+      <button type="button" data-minutes="5">5 分鐘</button>
+      <button type="button" id="stop-timer">停止</button>
+    </div>
+    <output id="timer" aria-label="剩餘時間" hidden></output>
+    <span id="place" aria-label="目前位置"></span>
+    <button type="button" id="draw-toggle" aria-label="畫筆 (D)" title="畫筆 (D)" aria-pressed="false">D</button>
+    <button type="button" id="time-toggle" aria-label="倒數計時 (T)" title="倒數計時 (T)" aria-expanded="false">T</button>
+    <button type="button" id="notes-toggle" aria-label="講者備註 (S)" title="講者備註 (S)">S</button>
+    <button type="button" data-nav="previous" aria-label="上一個步驟">←</button>
+    <button type="button" data-nav="up" aria-label="上一張垂直頁">↑</button>
+    <button type="button" data-nav="down" aria-label="進入垂直延伸">↓</button>
+    <button type="button" data-nav="next" aria-label="下一個步驟">→</button>
+  </div>
+  <dialog id="notes-fallback" aria-labelledby="notes-fallback-title"><h2 id="notes-fallback-title">講者備註</h2><div id="notes-fallback-body"></div><form method="dialog"><button>關閉</button></form></dialog>
+  <script src="vendor/reveal/dist/reveal.js"></script>
+  <script src="vendor/reveal/plugin/notes/notes.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="animations.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Bk4 3.1 分析電路</title>
+  <link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../home/catalog-return.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="catalog-return catalog-return--deck" href="../index.html#lessons" aria-label="返回教材目錄" title="返回教材目錄">↩</a>
+  <div class="reveal"><div class="slides">
+<section class="cover" id="h01-v00" data-coordinate="H01/V00" data-reveals="1" aria-label="分析電路">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.1–3</span>
+</div>
+<div class="heading">
+<h1>
+分析電路
+</h1>
+</div>
+</header>
+<div class="content two-col cover-page">
+<div class="lesson-copy">
+<p class="cover-question">
+接線改變了，電流會走哪一條路？
+</p>
+<nav class="cover-topics" aria-label="三大節">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">短路</a>
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">分壓器</a>
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">電阻器網絡</a>
+</nav>
+<nav class="cross-links" aria-label="相關頁面">
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">快測 1</a>
+<a class="chip" href="#/h02-v03" data-jump="h02-v03">簡易練習 1</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">快測 2</a>
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">DSE 訓練 1</a>
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">快測 3</a>
+<a class="chip" href="#/h08-v01" data-jump="h08-v01">離堂檢查</a>
+</nav>
+<p>漫畫報道冷氣機因短路起火。電路出現了一條怎樣的通路？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>先圈出新導線跨接的兩點，再追蹤它如何改變原來的電路。</p>
+</div>
+</div>
+<figure class="source opening-art">
+<img src="media/derived/image6.png" alt="原稿中觀眾看電視報道冷氣機短路起火">
+<figcaption>短路引入漫畫 · Oxford 原稿</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>6 分鐘</strong>　讀漫畫中的短路火警，回問「一條新導線跨哪兩點才會改變原來的電流路徑？」</p>
+<p>學生圈住同一元件的兩端。若只說「線很短」，在圖上指出長短以外的低電阻與接點，銜接 A1。</p>
+<p>H01/V00 · 原 PPT p.1–3</p>
+</aside>
+</section>
+<section>
+<section class="lesson" id="h02-v00" data-coordinate="H02/V00" data-reveals="2" aria-label="1　短路與電錶讀數">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.4–7</span>
+</div>
+<div class="heading">
+<h2>
+1　短路與電錶讀數
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">↓ 例題 1</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">快測 1</a>
+<a class="chip" href="#/h02-v03" data-jump="h02-v03">練習 1 Q1</a>
+<a class="chip" href="#/h02-v04" data-jump="h02-v04">練習 1 Q2</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<div class="question-grid small-circuits">
+<figure class="source">
+<img src="media/oxford/image7.png" alt="R 與燈泡 R_B 串聯，電流經燈泡">
+<figcaption>原串聯迴路</figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image8.png" alt="新低阻導線與燈泡並聯，原電阻 R 保留">
+<figcaption>燈泡加上旁路</figcaption>
+</figure>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>低阻導線令燈泡兩端近乎同電勢，<span class="math" data-math="V_B"></span> 和 <span class="math" data-math="I_B"></span> 接近零，燈泡熄滅。</p>
+</div>
+<div class="fragment reveal-note bad" data-fragment-index="1">
+<div class="safety">
+<figure class="source">
+<img src="media/oxford/image10.jpeg" alt="紅色三角形及白色感嘆號">
+<figcaption>火警</figcaption>
+</figure>
+<div>
+<p>總電阻由 <span class="math" data-math="R+R_B"></span> 降至約 <span class="math" data-math="R"></span>，固定端電壓下幹線電流上升。</p>
+<p>電源若被短接，實際電池與導線的微小電阻仍可讓大電流造成過熱。</p>
+</div>
+</div>
+</div>
+<a class="chip return-to-question" href="#/h02-v01" data-jump="h02-v01" data-model-return data-restore-fragment hidden>
+↩ 返回原題
+</a>
+</div>
+<figure class="animation" data-model="a1">
+<canvas width="760" height="406" role="img" aria-label="短路、燈泡旁路和不同電錶位置的即時讀數"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>7 分鐘</strong>　保持示教電源和兩個阻值，A1 由斷開轉閉合，先收燈泡狀態和幹線 A 的答案，再看箭嘴。</p>
+<p>幹線讀數上升，燈泡兩端電壓近零而熄滅。解除旁路後，完好的燈泡可復亮。指明 4 Ω 主路仍在，並用火警提示比較整個電源被短接的情況。</p>
+<p>DSE Q75（F）　H02/V00 的 A1。低阻旁路令燈泡兩端電壓接近零，燈泡幾乎無電流而熄滅。另指出幹線電流可增加。</p>
+<p>DSE Q76（F）　H02/V00 安全提示。開關一旦斷開，完整迴路被截斷，正常電流停止。電器仍可能透過活線處於帶電電勢，回扣 Bk4 4.2 的開關位置。</p>
+<p>H02/V00 · 原 PPT p.4–7</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v01" data-coordinate="H02/V01" data-reveals="2" aria-label="例題 1｜開關閉合後的讀數">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.8–9</span>
+</div>
+<div class="heading">
+<h2>
+例題 1｜開關閉合後的讀數
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip selected" href="#/h02-v01" data-jump="h02-v01" aria-current="location">例題 1</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">快測 1</a>
+<a class="chip" href="#/h02-v03" data-jump="h02-v03">練習 1 Q1</a>
+<a class="chip" href="#/h02-v04" data-jump="h02-v04">練習 1 Q2</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<p>開關閉合後，安培計 A 和伏特計 V 的讀數會怎樣改變？</p>
+<div class="question-grid three-cols strip-diagrams">
+<figure class="source">
+<img src="media/oxford/image11.png" alt="開關斷開，伏特計與 X 同跨一對點，Y 在主路">
+<figcaption>閉合前｜V 跨 X</figcaption>
+</figure>
+<div class="fragment" data-fragment-index="0">
+<figure class="source">
+<img src="media/oxford/image12.png" alt="開關閉合，紫箭嘴繞過 X，仍通過 Y 和 A">
+<figcaption>閉合後｜電流經旁路</figcaption>
+</figure>
+</div>
+<div class="fragment" data-fragment-index="1">
+<figure class="source">
+<img src="media/oxford/image13.png" alt="省略已被旁路的 X，伏特計兩端近同電勢">
+<figcaption>等效電路｜保留 Y</figcaption>
+</figure>
+</div>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>開關旁路 X，總電阻減小，幹線 A 的讀數上升。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>伏特計跨近同電勢的兩點，讀數趨近零。伏特計本身仍是高電阻。</p>
+</div>
+</div>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h02-v00" data-jump="h02-v00" data-motion-jump-action="a1-quiz-a">到 A1 對讀被旁路元件</a>
+</nav>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　用 image11 逐一圈出 X 的兩端、V 的兩端與開關兩端。F1 看閉合原圖，F2 看等效圖。</p>
+<p>三者共用兩點。Y 保留在幹線，A 上升。旁路令伏特計兩端近同電勢，伏特計本身維持高電阻。如誤圈 Y，以一條導線逐側追到 X 的端點。</p>
+<p>H02/V01 · 原 PPT p.8–9</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v02" data-coordinate="H02/V02" data-reveals="2" aria-label="快測 1｜伏特計跨哪兩點？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.10–11</span>
+</div>
+<div class="heading">
+<h2>
+快測 1｜伏特計跨哪兩點？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">例題 1</a>
+<a class="chip selected" href="#/h02-v02" data-jump="h02-v02" aria-current="location">快測 1</a>
+<a class="chip" href="#/h02-v03" data-jump="h02-v03">練習 1 Q1</a>
+<a class="chip" href="#/h02-v04" data-jump="h02-v04">練習 1 Q2</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<p>閉合開關後，安培計和伏特計的讀數會怎樣改變？先在兩圖圈出伏特計的接點。</p>
+<div class="question-grid">
+<div class="lesson-copy">
+<figure class="source pair-diagram">
+<img src="media/oxford/image14.png" alt="V 跨右側電阻，開關也跨右側電阻">
+<figcaption>(a)</figcaption>
+</figure>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) 幹線 A 上升。V 跨被旁路的右電阻，理想讀數變為 0。</p>
+</div>
+</div>
+<div class="lesson-copy">
+<figure class="source pair-diagram">
+<img src="media/oxford/image15.png" alt="開關跨右側電阻，V 跨整組電阻">
+<figcaption>(b)</figcaption>
+</figure>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(b) 幹線 A 上升。V 跨整組電阻，理想電源維持原端電壓。</p>
+</div>
+</div>
+</div>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h02-v00" data-jump="h02-v00" data-motion-jump-action="a1-quiz-a">A1 · 對讀 (a)</a>
+<a data-remember-source class="chip" href="#/h02-v00" data-jump="h02-v00" data-motion-jump-action="a1-quiz-b">A1 · 對讀 (b)</a>
+</nav>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　兩圖都要求先用手指指向 V 的兩個接點，才作答。用 A1 的 (a)／(b) 預設回查。</p>
+<p>(a) A 上升、V 變 0。(b) A 上升、V 不變。後者 V 跨整組電阻，理想 A 及導線壓降為零，電源端電壓固定。</p>
+<p>H02/V02 · 原 PPT p.10–11</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v03" data-coordinate="H02/V03" data-reveals="2" aria-label="簡易練習 1 Q1｜兩個安培計">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.12–13</span>
+</div>
+<div class="heading">
+<h2>
+簡易練習 1 Q1｜兩個安培計
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">例題 1</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">快測 1</a>
+<a class="chip selected" href="#/h02-v03" data-jump="h02-v03" aria-current="location">練習 1 Q1</a>
+<a class="chip" href="#/h02-v04" data-jump="h02-v04">練習 1 Q2</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>開關閉合前後，安培計 <span class="math" data-math="A_1"></span>、<span class="math" data-math="A_2"></span> 的讀數是多少？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>斷開時，4 Ω 和 2 Ω 串聯。<span class="math" data-math="A_1=A_2=12/(4+2)=2\,\mathrm A"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>閉合時，2 Ω 及 <span class="math" data-math="A_1"></span> 所在支路被旁路。<span class="math" data-math="A_1=0"></span>，<span class="math" data-math="A_2=12/4=3\,\mathrm A"></span>。</p>
+</div>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h02-v00" data-jump="h02-v00" data-motion-jump-action="a1-exercise">到 A1 對讀 12 V 預設</a>
+</nav>
+</div>
+<figure class="source large-diagram">
+<img src="media/oxford/image16.png" alt="上方是 12 V，4 Ω 在左幹線，開關在 2 Ω 和 A₁ 的下方旁路">
+<figcaption>A₁ 在 2 Ω 支路，A₂ 在幹線</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　請學生把 A₁ 圈在 2 Ω 支路，再把 A₂ 圈在幹線。A1 切換 Q1 核對。</p>
+<p>斷開兩個均為 2 A，閉合為 0 A 和 3 A。若兩表都答 3 A，沿下方旁路畫一個箭嘴，確認它繞過 A₁。</p>
+<p>H02/V03 · 原 PPT p.12–13</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v04" data-coordinate="H02/V04" data-reveals="2" aria-label="簡易練習 1 Q2｜開關由閉合變為斷開">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.14</span>
+</div>
+<div class="heading">
+<h2>
+簡易練習 1 Q2｜開關由閉合變為斷開
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">例題 1</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">快測 1</a>
+<a class="chip" href="#/h02-v03" data-jump="h02-v03">練習 1 Q1</a>
+<a class="chip selected" href="#/h02-v04" data-jump="h02-v04" aria-current="location">練習 1 Q2</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>開關初時閉合。把開關斷開後，A 和 V 的讀數怎樣變？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>4 Ω 回到主路，等效電阻由 6 Ω 增至 10 Ω。A 由 <span class="math" data-math="6/6=1.0\,\mathrm A"></span> 降至 <span class="math" data-math="6/10=0.60\,\mathrm A"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>V 量 6 Ω 燈泡，<span class="math" data-math="V=IR"></span>，由 6.0 V 降至 <span class="math" data-math="0.60(6)=3.6\,\mathrm V"></span>。</p>
+</div>
+</div>
+<figure class="source large-diagram">
+<img src="media/oxford/image18.png" alt="左方 A 在幹線，V 跨左側 6 Ω，閉合開關跨右側 4 Ω">
+<figcaption>6 V 電源｜開關跨 4 Ω，V 跨 6 Ω</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　原圖開關初時閉合。學生先寫斷開後多了哪個元件，再求 A／V。</p>
+<p>4 Ω 回到主路。A 由 1.0 A 降至 0.60 A，V 跨 6 Ω 而由 6.0 V 降至 3.6 V。若 V 被判 0，指出旁路在右側且已斷開。</p>
+<p>H02/V04 · 原 PPT p.14</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h03-v00" data-coordinate="H03/V00" data-reveals="2" aria-label="2　分壓器">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.15–17</span>
+</div>
+<div class="heading">
+<h2>
+2　分壓器
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">↓ 四幅原圖</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">例題 2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">快測 2 Q1–2</a>
+<a class="chip" href="#/h03-v04" data-jump="h03-v04">快測 2 Q3–4</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>電壓由哪兩點量度？先找出輸出端跨接的那段電阻。</p>
+<figure class="source symbol-source">
+<img src="media/oxford/image22.png" alt="矩形電阻線上的箭嘴代表接觸點">
+<figcaption>分壓器的電路符號</figcaption>
+</figure>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>串聯同 <span class="math" data-math="I"></span>，<span class="math" data-math="V_1:V_2=R_1:R_2"></span>。均勻電阻線的電阻與線長成正比。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>空載或用高阻伏特計時，<span class="math" data-math="0\le V_{\text{out}}\le\varepsilon"></span>。接上負荷後，取樣段的等效電阻改變。</p>
+</div>
+<a class="chip return-to-question" href="#/h03-v02" data-jump="h03-v02" data-model-return data-restore-fragment hidden>
+↩ 返回原題
+</a>
+</div>
+<figure class="animation" data-model="a2">
+<canvas width="760" height="406" role="img" aria-label="分壓器的空載、接載及 DSE 訓練接法，輸出端和滑動位置同步顯示"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>7 分鐘</strong>　寫兩件串聯的共同 I。用 A2 移一格，追問電表畫在 PS 還是 SQ。</p>
+<p>學生用 V_1/V_2=R_1/R_2，並把 R 換成均勻線長比。端點時可讀 0 或 ε。若只看滑動方向，請先用筆圈取樣的兩接點。</p>
+<p>H03/V00 · 原 PPT p.15–17</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v01" data-coordinate="H03/V01" data-reveals="2" aria-label="固定電阻與滑動電阻線">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.15–17</span>
+</div>
+<div class="heading">
+<h2>
+固定電阻與滑動電阻線
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip selected" href="#/h03-v01" data-jump="h03-v01" aria-current="location">四幅原圖</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">例題 2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">快測 2 Q1–2</a>
+<a class="chip" href="#/h03-v04" data-jump="h03-v04">快測 2 Q3–4</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<div class="question-grid four-source-grid">
+<figure class="source">
+<img src="media/oxford/image20.png" alt="兩個串聯電阻各有一對電壓量度箭嘴">
+<figcaption><span class="math" data-math="V_1"></span> 跨 <span class="math" data-math="R_1"></span>，<span class="math" data-math="V_2"></span> 跨 <span class="math" data-math="R_2"></span></figcaption>
+</figure>
+<figure class="source">
+<img src="media/derived/image23.png" alt="全線分 l₁、l₂，輸出箝在左端與 C">
+<figcaption>示意圖｜由左端取樣到觸頭 C</figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image21.png" alt="Vout 兩端接在左側 R₁ 的端點">
+<figcaption>固定分壓器｜<span class="math" data-math="V_{\text{out}}"></span> 跨 <span class="math" data-math="R_1"></span></figcaption>
+</figure>
+<figure class="source">
+<img src="media/derived/image24.png" alt="原裝置相用表筆指示輸出跨左端至 C">
+<figcaption>實物｜電源、電阻線、觸頭 C</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>固定電阻取樣 <span class="math" data-math="R_1"></span> 時，<span class="math" data-math="V_{\text{out}}=\dfrac{R_1}{R_1+R_2}\varepsilon"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>原示意與照片都量左端至 C。若量 <span class="math" data-math="l_1"></span>，<span class="math" data-math="V_{\text{out}}=\dfrac{l_1}{l_1+l_2}\varepsilon"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　左邊對讀固定兩阻的分壓圖，右邊比較觸頭 C 示意及照片。用手指追 V_out 的兩條線。</p>
+<p>示意圖和實物都量左端至 C，該段是 l_1。l_1 加長時分壓增加。若把整線當量度段，指出輸出其中一端接 C。</p>
+<p>H03/V01 · 原 PPT p.15–17</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v02" data-coordinate="H03/V02" data-reveals="2" aria-label="例題 2｜從 SQ 取樣">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.18–19</span>
+</div>
+<div class="heading">
+<h2>
+例題 2｜從 SQ 取樣
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">四幅原圖</a>
+<a class="chip selected" href="#/h03-v02" data-jump="h03-v02" aria-current="location">例題 2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">快測 2 Q1–2</a>
+<a class="chip" href="#/h03-v04" data-jump="h03-v04">快測 2 Q3–4</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>均勻電阻線 PQ 長 30 cm、總電阻 120 Ω，接 1.5 V。起初 PS 長 20 cm。</p>
+<p>(a) 求 X 和 Y 之間的電壓。</p>
+<p>(b) 接上燈泡後，S 向 Q 移動，燈泡亮度怎樣變？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>X 接 S，Y 接 Q。<span class="math" data-math="SQ=30-20=10\,\mathrm{cm}"></span>，空載 <span class="math" data-math="V_{XY}=(10/30)(1.5)=0.50\,\mathrm V"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>燈泡與 SQ 並聯，該段等效電阻下降，端電壓低於空載的 0.50 V。S 向 Q 時，SQ 再縮短，燈泡變暗。</p>
+</div>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h03-v00" data-jump="h03-v00" data-motion-jump-action="a2-empty">A2 · 空載例題 2</a>
+<a data-remember-source class="chip" href="#/h03-v00" data-jump="h03-v00" data-motion-jump-action="a2-load">A2 · 同一位置接載</a>
+</nav>
+</div>
+<figure class="source tall-diagram">
+<img src="media/oxford/image25.png" alt="原圖 1.5 V、PQ 30 cm、PS 20 cm，X 接 S、Y 接 Q">
+<figcaption>X–Y 量 SQ，PS 為 20 cm</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　在 p.18 原圖圈 S、Q，請學生求出 10 cm。到 A2 比同一位置空載／接載，才移 S 向 Q。</p>
+<p>(a) 0.50 V。(b) 亮度變暗。示教負載為 40 Ω 時，SQ 的等效由 40 Ω 變 20 Ω，讀 0.30 V。若把接載仍算 0.50 V，先圈燈與 SQ 共用的端點。</p>
+<p>H03/V02 · 原 PPT p.18–19</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v03" data-coordinate="H03/V03" data-reveals="2" aria-label="快測 2 Q1–2｜從哪兩點取樣？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.20–21</span>
+</div>
+<div class="heading">
+<h2>
+快測 2 Q1–2｜從哪兩點取樣？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">四幅原圖</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">例題 2</a>
+<a class="chip selected" href="#/h03-v03" data-jump="h03-v03" aria-current="location">快測 2 Q1–2</a>
+<a class="chip" href="#/h03-v04" data-jump="h03-v04">快測 2 Q3–4</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<div class="question-grid table-question">
+<div class="lesson-copy">
+<p>Q1　完成下表。</p>
+<table class="data-table circuit-table" aria-label="快測 2 Q1">
+<thead><tr><th scope="col"></th><th scope="col"><span class="math" data-math="R_1/\Omega"></span></th><th scope="col"><span class="math" data-math="R_2/\Omega"></span></th><th scope="col"><span class="math" data-math="R_3/\Omega"></span></th><th scope="col"><span class="math" data-math="V_{XY}/\mathrm V"></span></th><th scope="col"><span class="math" data-math="V_{XZ}/\mathrm V"></span></th></tr></thead>
+<tbody><tr><th scope="row">(a)</th><td>3</td><td>2</td><td>1</td><td><span class="unfilled" data-from="0" data-through="0" aria-label="待填">？</span><span class="fragment table-answer" data-fragment-index="0">6</span></td><td><span class="unfilled" data-from="0" data-through="0" aria-label="待填">？</span><span class="fragment table-answer" data-fragment-index="0">10</span></td></tr><tr><th scope="row">(b)</th><td>100</td><td><span class="unfilled" data-from="0" data-through="0" aria-label="待填">？</span><span class="fragment table-answer" data-fragment-index="0">300</span></td><td>200</td><td>2</td><td><span class="unfilled" data-from="0" data-through="0" aria-label="待填">？</span><span class="fragment table-answer" data-fragment-index="0">8</span></td></tr></tbody>
+</table>
+<p>Q2　燈泡接駁哪兩端時最光亮？</p>
+<ol class="choice-list">
+<li>A　X 和 Y</li>
+<li>B　X 和 Z</li>
+<li>C　Y 和 Z</li>
+</ol>
+</div>
+<figure class="source table-diagram">
+<img src="media/oxford/image26.png" alt="X–Y 量 R₁，X–Z 量 R₁ 加 R₂">
+<figcaption>12 V｜X–R₁–Y–R₂–Z–R₃</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>Q1(a) <span class="math" data-math="I=2\,\mathrm A"></span>。(b) <span class="math" data-math="I=2/100=0.020\,\mathrm A"></span>，總電阻 600 Ω。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>Q2 選 B。X–Z 取樣兩個串聯電阻，接同一燈泡後其端電壓仍較高。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　Q1(a) 先求幹線電流，Q1(b) 由 V_XY 反推電流。Q2 讓學生用筆描三段可選取樣區。</p>
+<p>四格 6、10、300、8，Q2 B。辨認 R₁ 跨 X–Y，R₁＋R₂ 跨 X–Z。若答 A，請畫出 X–Z 包含的額外段及其電勢差。</p>
+<p>H03/V03 · 原 PPT p.20–21</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v04" data-coordinate="H03/V04" data-reveals="2" aria-label="快測 2 Q3–4｜輸出跨 PS">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.22–23</span>
+</div>
+<div class="heading">
+<h2>
+快測 2 Q3–4｜輸出跨 PS
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">四幅原圖</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">例題 2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">快測 2 Q1–2</a>
+<a class="chip selected" href="#/h03-v04" data-jump="h03-v04" aria-current="location">快測 2 Q3–4</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<div class="question-grid table-question">
+<div class="lesson-copy">
+<p>均勻電阻線 PQ 接 6 V。Q3　完成下表。</p>
+<table class="data-table circuit-table" aria-label="快測 2 Q3">
+<thead><tr><th scope="col"></th><th scope="col"><span class="math" data-math="PQ/\mathrm{cm}"></span></th><th scope="col"><span class="math" data-math="PS/\mathrm{cm}"></span></th><th scope="col"><span class="math" data-math="V_{\text{out}}/\mathrm V"></span></th></tr></thead>
+<tbody><tr><th scope="row">(a)</th><td>100</td><td>25</td><td><span class="unfilled" data-from="0" data-through="0" aria-label="待填">？</span><span class="fragment table-answer" data-fragment-index="0">1.5</span></td></tr><tr><th scope="row">(b)</th><td><span class="unfilled" data-from="0" data-through="0" aria-label="待填">？</span><span class="fragment table-answer" data-fragment-index="0">20</span></td><td>10</td><td>3</td></tr></tbody>
+</table>
+<p>Q4　若 S 移向 Q，輸出電壓怎樣變？</p>
+<ol class="choice-list">
+<li>A　增加</li>
+<li>B　保持不變</li>
+<li>C　減少</li>
+</ol>
+</div>
+<figure class="source table-diagram">
+<img src="media/oxford/image28.png" alt="6 V 電池組，Vout 跨 PS，S 可向 Q 移動">
+<figcaption>伏特計量 P 到 S</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>Q3(a) <span class="math" data-math="6(25/100)=1.5\,\mathrm V"></span>。(b) <span class="math" data-math="PQ=6(10)/3=20\,\mathrm{cm}"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>Q4 選 A。從 P 到 S 的取樣段增長，輸出電壓上升。</p>
+</div>
+</div>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h03-v00" data-jump="h03-v00" data-motion-jump-action="a2-ps-a">A2 · 對讀 Q3(a)</a>
+<a data-remember-source class="chip" href="#/h03-v00" data-jump="h03-v00" data-motion-jump-action="a2-ps-b">A2 · 對讀 Q3(b)</a>
+</nav>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　先在圖上指出輸出跨 PS。要求把 (b) 未知寫作 PQ，再求比值。</p>
+<p>1.5 V、20 cm。Q4 A，S 向 Q 時 PS 增。若答跟例題 2 一樣下降，並排指認兩圖所量的 PS 和 SQ。</p>
+<p>H03/V04 · 原 PPT p.22–23</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h04-v00" data-coordinate="H04/V00" data-reveals="2" aria-label="DSE 訓練 1｜亮度與分壓器">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.24、26</span>
+</div>
+<div class="heading">
+<h2>
+DSE 訓練 1｜亮度與分壓器
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v01" data-jump="h04-v01">↓ 等效原圖</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>如圖，燈泡和電阻線 PQ 連接到電池組。當滑動觸頭 R 移向 Q，燈泡會怎樣改變？</p>
+<ol class="choice-list">
+<li>A　變得較暗</li>
+<li>B　變得較光亮</li>
+<li>C　當 R 到達 Q 便熄滅</li>
+<li>D　保持不變</li>
+</ol>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h03-v00" data-jump="h03-v00" data-motion-jump-action="a2-dse">到 A2 示範原接法</a>
+</nav>
+</div>
+<div class="lesson-copy">
+<figure class="source medium-diagram">
+<img src="media/oxford/image29.png" alt="燈泡跨電池組，R 經額外導線接到 Q 所在的右幹線">
+<figcaption>DSE 訓練 1 原題圖</figcaption>
+</figure>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>沿導線核對兩個端點。燈泡與電源共用同一對端點，R 和 Q 亦由導線相接。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>選 D。R 向 Q 移動時，理想電源保持燈泡兩端電壓，亮度保持不變。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　先收 DSE 四選一及一句理由。讀出燈泡兩端各接哪條供電幹線，再到 A2。</p>
+<p>D 保持不變。燈泡跨電源。若答向 Q 變暗，請沿燈泡兩端描到電池組，確認兩接點與觸頭位置的關係。</p>
+<p>H04/V00 · 原 PPT p.24、26</p>
+</aside>
+</section>
+<section class="lesson" id="h04-v01" data-coordinate="H04/V01" data-reveals="2" aria-label="RQ 被旁路，燈泡與 PR 並聯">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.25、26</span>
+</div>
+<div class="heading">
+<h2>
+RQ 被旁路，燈泡與 PR 並聯
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">↑ 主線</a>
+<a class="chip selected" href="#/h04-v01" data-jump="h04-v01" aria-current="location">等效原圖</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<div class="question-grid">
+<figure class="source pair-diagram">
+<img src="media/oxford/image30.png" alt="紫色箭嘴經過 PR 和下方導線，RQ 無電流箭嘴">
+<figcaption>原圖｜電流循 PR 和 R 的旁路返回</figcaption>
+</figure>
+<figure class="source pair-diagram">
+<img src="media/oxford/image31.png" alt="由原圖省略 RQ，燈泡和 PR 保留並聯">
+<figcaption>等效圖｜燈泡和 PR 跨同一對電源端</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>R、Q 由理想導線相通，<span class="math" data-math="V_{RQ}\approx0"></span>。燈泡和 PR 的端電壓同為電源端電壓。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>R 向 Q 移動時，PR 變長，該支路電流下降。R 到 P 時，低阻路徑直接跨電源。</p>
+</div>
+</div>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h03-v00" data-jump="h03-v00" data-motion-jump-action="a2-dse">A2 · 比較 R 向 Q 及到 P</a>
+</nav>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　由 image30 對讀 image31，沿 PR、觸頭 R 及回路描電流。用 A2 由 50% 移到 100%。</p>
+<p>RQ 被旁路。PR 增長，該支路電流下降，在理想定端電壓下燈泡仍為 6 V／3 W 示教讀數。只在投影指明 R 到 P 時出現跨電源的短路邊界。</p>
+<p>H04/V01 · 原 PPT p.25、26</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h05-v00" data-coordinate="H05/V00" data-reveals="2" aria-label="3　電阻器網絡">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.27–33</span>
+</div>
+<div class="heading">
+<h2>
+3　電阻器網絡
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">↓ 技巧①</a>
+<a class="chip" href="#/h05-v02" data-jump="h05-v02">技巧②③</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>先循導線辨認相通的連結點，再核對每件電阻接在哪兩點。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>沿同一條理想導線相通的黑點，可合併為同一連結點。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>重畫後逐件核對兩端接點。找到並聯組和串聯段，才求等效電阻。</p>
+</div>
+<a class="chip return-to-question" href="#/h06-v00" data-jump="h06-v00" data-model-return data-restore-fragment hidden>
+↩ 返回原題
+</a>
+</div>
+<figure class="animation" data-model="a3">
+<canvas width="760" height="406" role="img" aria-label="三組複雜電路原圖、同一連結點著色、重畫和逐步化簡"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>7 分鐘</strong>　A3 先用例題 3 步驟 0 和 1，請學生圈每條無電阻直連導線的兩端，再對讀端點表。</p>
+<p>能用同一個 N 標記代表相通的點，並說出電阻兩端的連結點。若按圖形遠近分組，回到黑點及導線逐段核對。</p>
+<p>H05/V00 · 原 PPT p.27–33</p>
+</aside>
+</section>
+<section class="lesson" id="h05-v01" data-coordinate="H05/V01" data-reveals="2" aria-label="技巧分析①　合併連結點">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span class="hidden-flag">Bk4 · 3.1　原 PPT p.28–29（隱藏頁） · 原第 28 頁</span>
+</div>
+<div class="heading">
+<h2>
+技巧分析①　合併連結點
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">↑ 主線</a>
+<a class="chip selected" href="#/h05-v01" data-jump="h05-v01" aria-current="location">技巧①</a>
+<a class="chip" href="#/h05-v02" data-jump="h05-v02">技巧②③</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid three-cols strip-diagrams">
+<figure class="source">
+<img src="media/oxford/image33.png" alt="中央兩個黑點由一條直導線相接">
+<figcaption>① 兩個中央點</figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image34.png" alt="原本的兩個中央點可合為一個實心連結點">
+<figcaption>② 合併</figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image35.png" alt="中央兩點用短導線相連，與一個連結點等效">
+<figcaption>③ 拆畫</figcaption>
+</figure>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>導線可以加長或縮短。中央兩個黑點沿理想導線相通，可合成一個連結點。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>同一連結點也可用短導線分開畫。左、右各是兩個電阻器並聯，兩組再串聯。</p>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>6 分鐘</strong>　獨立保留「原 PPT p.28–29（隱藏頁）」的第 28 頁。依次看垂直接線、中央一點、短導線拉開兩點。</p>
+<p>三幅圖的中央仍是一個連結點。左、右各成一組並聯，兩組串聯。若把中央有導線的兩黑點判作兩點，以同色沿導線描。</p>
+<p>H05/V01 · 原 PPT p.28–29（隱藏頁） · 原第 28 頁</p>
+</aside>
+</section>
+<section class="lesson" id="h05-v02" data-coordinate="H05/V02" data-reveals="2" aria-label="技巧分析②③　重畫及檢查">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span class="hidden-flag">Bk4 · 3.1　原 PPT p.28–29（隱藏頁） · 原第 29 頁</span>
+</div>
+<div class="heading">
+<h2>
+技巧分析②③　重畫及檢查
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">↑ 主線</a>
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">技巧①</a>
+<a class="chip selected" href="#/h05-v02" data-jump="h05-v02" aria-current="location">技巧②③</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<div class="question-grid">
+<figure class="source pair-diagram">
+<img src="media/oxford/image36.png" alt="電阻 B 斜置，藍色箭嘴表示沿導線移動原接點">
+<figcaption>原接法｜斜放 B</figcaption>
+</figure>
+<figure class="source pair-diagram">
+<img src="media/derived/image37.png" alt="三個藍圈依次標連接 A B C、A D、B C D">
+<figcaption>重畫後｜保留三組連結關係</figcaption>
+</figure>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>② 把電阻器改為水平或垂直放置。連結點可沿同一段導線移動。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>③ 核對三個連結點各自相接的元件。左方 A／B／C、右上 A／D、右下 B／C／D。</p>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>6 分鐘</strong>　獨立保留「原 PPT p.28–29（隱藏頁）」的第 29 頁。逐一讀 A、B、C、D 接哪兩點，再證實 B 移橫後的三組。</p>
+<p>左端連 A／B／C，上右連 A／D，下右連 B／C／D。任何三組不符時回到原斜放的 B 兩端對照，然後返回例題 3。</p>
+<p>H05/V02 · 原 PPT p.28–29（隱藏頁） · 原第 29 頁</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h06-v00" data-coordinate="H06/V00" data-reveals="2" aria-label="例題 3｜五個電阻器的等效電阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.30–31</span>
+</div>
+<div class="heading">
+<h2>
+例題 3｜五個電阻器的等效電阻
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">↓ 快測 3</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<p>求 A、B 之間的等效電阻。先找 A 至 C 的子網絡。</p>
+<div class="question-grid three-cols strip-diagrams">
+<figure class="source">
+<img src="media/oxford/image38.png" alt="A–B 8 Ω、B–C 3 Ω、A–C 10 Ω，另一 A–C 支路為 4 Ω 加 6 Ω">
+<figcaption>原電路</figcaption>
+</figure>
+<div class="fragment" data-fragment-index="0">
+<figure class="source">
+<img src="media/oxford/image39.png" alt="藍框內為 10 Ω 與 4 Ω 加 6 Ω 的並聯">
+<figcaption>重畫｜藍框是 A–C 子網絡</figcaption>
+</figure>
+</div>
+<div class="fragment" data-fragment-index="1">
+<figure class="source">
+<img src="media/oxford/image40.png" alt="上支 8 Ω，下支 5 Ω 與 3 Ω 串聯">
+<figcaption>局部等效後</figcaption>
+</figure>
+</div>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="R&#x27;_{\text{eq}}=\dfrac{10\times(4+6)}{10+(4+6)}=5\,\Omega"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p><span class="math" data-math="R_{\text{eq}}=\dfrac{8\times(5+3)}{8+(5+3)}=4\,\Omega"></span>。</p>
+</div>
+</div>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h05-v00" data-jump="h05-v00" data-motion-jump-action="a3-example">到 A3 逐步重畫</a>
+</nav>
+</div>
+</article>
+<aside class="notes">
+<p><strong>8 分鐘</strong>　原例題依序看 image38、39、40。讓學生寫出可先合併的兩件與所在端點。按作答情況用 A3 步驟 2 再重畫。</p>
+<p>A–C 的 4 Ω、6 Ω 串聯，和 10 Ω 並聯得 5 Ω。再與 3 Ω 串聯，與 8 Ω 並聯得 4 Ω。收兩式，確認乘號後原有的括號保留。</p>
+<p>H06/V00 · 原 PPT p.30–31</p>
+</aside>
+</section>
+<section class="lesson" id="h06-v01" data-coordinate="H06/V01" data-reveals="2" aria-label="快測 3｜重畫兩個網絡">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.32–33</span>
+</div>
+<div class="heading">
+<h2>
+快測 3｜重畫兩個網絡
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">↑ 主線</a>
+<a class="chip selected" href="#/h06-v01" data-jump="h06-v01" aria-current="location">快測 3</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<p>每個電阻器均為 3 Ω。求 X、Y 之間的等效電阻。</p>
+<div class="question-grid">
+<div class="lesson-copy">
+<figure class="source pair-diagram">
+<img src="media/oxford/image41.png" alt="中央垂直導線連通上下兩點，兩側各有一對電阻器">
+<figcaption>(a)</figcaption>
+</figure>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>左、右各有一組並聯，兩組串聯。<span class="math" data-math="R_{\text{eq}}=3/2+3/2=3\,\Omega"></span>。</p>
+</div>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h05-v00" data-jump="h05-v00" data-motion-jump-action="a3-quiz-a">A3 · 快測 3(a)</a>
+</nav>
+</div>
+<div class="lesson-copy">
+<figure class="source pair-diagram">
+<img src="media/oxford/image42.png" alt="左側至中央連結點有三條支路，右邊另有一個電阻器">
+<figcaption>(b)</figcaption>
+</figure>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>三個電阻器先並聯，再串右邊一件。<span class="math" data-math="R_{\text{eq}}=3/3+3=4\,\Omega"></span>。</p>
+</div>
+<nav class="cross-links" aria-label="模型捷徑">
+<a data-remember-source class="chip" href="#/h05-v00" data-jump="h05-v00" data-motion-jump-action="a3-quiz-b">A3 · 快測 3(b)</a>
+</nav>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>8 分鐘</strong>　兩題分左右。要求學生寫 X–M、M–Y 有多少個電阻，再顯示 F1／F2，必要時走 A3 捷徑。</p>
+<p>(a) 兩組各 3/2 Ω，和為 3 Ω。(b) 前三件共用同一對點，等效 1 Ω，再串 3 Ω，共 4 Ω。誤按橫直位置判斷時，請回到每一件的端點表。</p>
+<p>H06/V01 · 原 PPT p.32–33</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h07-v00" data-coordinate="H07/V00" data-reveals="2" aria-label="例題 4｜可變電阻與固定子網絡">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.34–35</span>
+</div>
+<div class="heading">
+<h2>
+例題 4｜可變電阻與固定子網絡
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v01" data-jump="h07-v01">↓ 例題 4 原圖</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p><span class="math" data-math="r=24\,\Omega"></span> 時，<span class="math" data-math="R_{XY}=15\,\Omega"></span>。若要 <span class="math" data-math="R_{XY}=8\,\Omega"></span>，應把 <span class="math" data-math="r"></span> 設為多少？</p>
+<figure class="source short-source original-network">
+<img src="media/oxford/image44.png" alt="A 至 D 構成固定支路，另一支路是 r">
+<figcaption>原題｜可變電阻跨 X、Y</figcaption>
+</figure>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="1/R_{\text{eq}}=1/15-1/24=1/40"></span>，固定子網絡是 <span class="math" data-math="40\,\Omega"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p><span class="math" data-math="1/r=1/8-1/40=1/10"></span>，所以 <span class="math" data-math="r=10\,\Omega"></span>。</p>
+</div>
+</div>
+<figure class="animation" data-model="a4">
+<canvas width="760" height="406" role="img" aria-label="固定 A 至 D 子網絡、可變電阻、黑盒等效及 R_XY 對 r 曲線"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>8 分鐘</strong>　A4 先切到黑盒，問哪兩個端點保持一樣。讀已知態，讓學生自己求固定子網絡，再按下目標態。</p>
+<p>24 Ω\parallel R_eq=15 Ω 得 40 Ω。r\parallel40 Ω=8 Ω 得 10 Ω。若寫串聯相加，沿兩條路由 X 走到 Y。</p>
+<p>H07/V00 · 原 PPT p.34–35</p>
+</aside>
+</section>
+<section class="lesson" id="h07-v01" data-coordinate="H07/V01" data-reveals="2" aria-label="固定子網絡如何取代？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT p.35</span>
+</div>
+<div class="heading">
+<h2>
+固定子網絡如何取代？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v00" data-jump="h07-v00">↑ 主線</a>
+<a class="chip selected" href="#/h07-v01" data-jump="h07-v01" aria-current="location">例題 4 原圖</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<div class="question-grid three-cols strip-diagrams">
+<figure class="source">
+<img src="media/oxford/image45.png" alt="D、A 處標出重畫方向，X 和 Y 端保留">
+<figcaption>按箭嘴移動連結點</figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image46.png" alt="C、D 串聯，與 B 並聯後再串 A">
+<figcaption>重畫後的 A–D</figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image47.png" alt="Req 和可變電阻 r 均直接跨 X、Y">
+<figcaption>固定黑盒與 r 並聯</figcaption>
+</figure>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>A–D 整體和可變電阻 r 跨同一對端點。重畫前後，X、Y 的連接關係一致。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>用 <span class="math" data-math="1/15=1/24+1/R_{\text{eq}}"></span> 和 <span class="math" data-math="1/8=1/r+1/40"></span>。毋須計算每個固定電阻器的阻值。</p>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>9 分鐘</strong>　看 image45 藍箭嘴、image46 重排與 image47 黑盒。請學生口述 D＋C、B、A 這三層的端點關係，再重寫兩個倒數方程。</p>
+<p>C、D 先串，其段與 B 並聯後再與 A 串聯，整體才和 r 並聯。用兩個端口總讀數已足夠解題，保留原「提提你」。</p>
+<p>H07/V01 · 原 PPT p.35</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h08-v00" data-coordinate="H08/V00" data-reveals="2" aria-label="分析電路｜先找端點">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT 綜合 p.2–35</span>
+</div>
+<div class="heading">
+<h2>
+分析電路｜先找端點
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v01" data-jump="h08-v01">↓ 離堂檢查</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid three-cols summary-grid">
+<div class="study-panel">
+<h3>短路</h3>
+<p>低阻導線跨哪兩點？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>同一對端點近乎同電勢。分開讀幹線和被旁路的支路。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>分壓器</h3>
+<p>輸出跨哪一段電阻線？</p>
+<div class="fragment reveal-note y" data-fragment-index="0">
+<p>空載按電阻比或長度比。接載時，先求取樣段和負荷的並聯等效。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>網絡</h3>
+<p>哪些連結點沿導線相通？</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>保留元件端點，重畫後求等效電阻。固定子網絡可用黑盒代替。</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>3 分鐘</strong>　依三欄回問「V 跨哪兩點？輸出屬哪段？哪兩點由導線相接？」</p>
+<p>能把三問分別指回短路、分壓及重畫。一句錯在端點便回相應圖頁。</p>
+<p>H08/V00 · 原 PPT 綜合 p.2–35</p>
+</aside>
+</section>
+<section class="lesson" id="h08-v01" data-coordinate="H08/V01" data-reveals="2" aria-label="離堂檢查">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 3.1　原 PPT 綜合 p.1–35</span>
+</div>
+<div class="heading">
+<h2>
+離堂檢查
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">↑ 主線</a>
+<a class="chip selected" href="#/h08-v01" data-jump="h08-v01" aria-current="location">離堂檢查</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid three-cols summary-grid">
+<div class="study-panel">
+<h3>1　短路</h3>
+<p>6 V 接 4 Ω 與 2 Ω 串聯，V 跨 2 Ω。閉合其旁路開關前後，幹線 A 和 V 各讀多少？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>A：1.0→1.5 A。V：2.0→0 V。旁路令 2 Ω 兩端同電勢。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>2　分壓</h3>
+<p>均勻 PQ 長 60 cm，PS 長 15 cm，接 6 V。求 PS 空載讀數。接燈後電壓怎樣變？</p>
+<div class="fragment reveal-note y" data-fragment-index="0">
+<p><span class="math" data-math="6(15/60)=1.5\,\mathrm V"></span>。接燈後取樣段等效電阻下降，讀數較低。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>3　重畫</h3>
+<p>兩個 6 Ω 共用同一對端點，再與 3 Ω 串聯。總電阻是多少？</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>兩件 6 Ω 並聯得 3 Ω，再串 3 Ω，共 6 Ω。</p>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<div class="recap-footer">
+<nav class="cross-links" aria-label="相關頁面">
+<a class="chip" href="#/h01-v00" data-jump="h01-v00">回到章首</a>
+</nav>
+<p class="end-mark">
+- 完 -
+</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　先收三道個人作答，F1 對讀前兩題，F2 對讀網絡。</p>
+<p>依下表核對。答對數值但講不清端點或分組時，要求補圈電錶跨接點、取樣段或共同連結點。</p>
+<p>H08/V01 · 原 PPT 綜合 p.1–35</p>
+</aside>
+</section>
+</section>
+  </div></div>
+  <canvas id="ink-layer" hidden aria-label="螢幕畫筆標註"></canvas>
+  <div class="class-tools" aria-label="投影片及課堂工具">
+    <div id="pen-tools" class="tool-menu" hidden>
+      <button type="button" data-pen="#a0392e" aria-pressed="true">紅筆</button>
+      <button type="button" data-pen="#175e7a" aria-pressed="false">藍筆</button>
+      <button type="button" id="clear-ink">清除</button>
+    </div>
+    <div id="timer-tools" class="tool-menu" hidden>
+      <button type="button" data-minutes="2">2 分鐘</button>
+      <button type="button" data-minutes="3">3 分鐘</button>
+      <button type="button" data-minutes="5">5 分鐘</button>
+      <button type="button" id="stop-timer">停止</button>
+    </div>
+    <output id="timer" aria-label="剩餘時間" hidden></output>
+    <span id="place" aria-label="目前位置"></span>
+    <button type="button" id="draw-toggle" aria-label="畫筆 (D)" title="畫筆 (D)" aria-pressed="false">D</button>
+    <button type="button" id="time-toggle" aria-label="倒數計時 (T)" title="倒數計時 (T)" aria-expanded="false">T</button>
+    <button type="button" id="notes-toggle" aria-label="講者備註 (S)" title="講者備註 (S)">S</button>
+    <button type="button" data-nav="previous" aria-label="上一個步驟">←</button>
+    <button type="button" data-nav="up" aria-label="上一張垂直頁">↑</button>
+    <button type="button" data-nav="down" aria-label="進入垂直延伸">↓</button>
+    <button type="button" data-nav="next" aria-label="下一個步驟">→</button>
+  </div>
+  <script src="vendor/reveal/dist/reveal.js"></script>
+  <script src="vendor/reveal/plugin/notes/notes.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="animations.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>

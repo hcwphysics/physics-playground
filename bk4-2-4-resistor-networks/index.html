@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Bk4 2.4 電阻器網絡</title>
+  <link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../home/catalog-return.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="catalog-return catalog-return--deck" href="../index.html#lessons" aria-label="返回教材目錄" title="返回教材目錄">↩</a>
+  <div class="reveal"><div class="slides">
+<section>
+<section class="cover" id="h01-v00" data-coordinate="H01/V00" data-reveals="2" aria-label="電阻器網絡">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.1–4、7、23</span>
+</div>
+<div class="heading">
+<h1>電阻器網絡</h1>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h01-v01" data-jump="h01-v01">↓ 原圖對讀</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<div class="cover-prompt">
+<p>同一電源，多接一顆電阻，總電流會怎樣變？</p>
+</div>
+<nav class="topics" aria-label="三個課題">
+<a class="chip" href="#/h01-v01" data-jump="h01-v01">等效電阻</a>
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">串聯的電阻器</a>
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">並聯的電阻器</a>
+</nav>
+<nav class="cover-jumps" aria-label="原圖、例題與練習捷徑">
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">例題 9</a>
+<a class="chip" href="#/h04-v02" data-jump="h04-v02">例題 10</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">例題 11</a>
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">快測 8</a>
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">快測 9</a>
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">快測 10</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">練習 6</a>
+<a class="chip" href="#/h05-v02" data-jump="h05-v02">練習 7</a>
+<a class="chip" href="#/h07-v00" data-jump="h07-v00">加阻四問</a>
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">網絡技巧</a>
+</nav>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>單顆阻值相同時，幹線電流 <span class="math" data-math="I_3&gt;I_1&gt;I_2"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>切換等效單阻，每一路的外端 <span class="math" data-math="V"></span> 與總 <span class="math" data-math="I"></span> 相同。</p>
+</div>
+<p class="attribution">
+原稿與圖像來源 · Oxford HKDSE 物理
+</p>
+</div>
+<figure class="animation" data-model="a1">
+<canvas width="760" height="406" role="img" aria-label="三路各接同規格的六伏電源，讀單顆、兩串、兩並的總電流以及等效電阻。"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　開 A1，固定 6.0 V、每顆 6.0 Ω。先讀單、串、並三路總流 1.00、0.500、2.00 A。讓學生以一個端口的 V、I 解釋排序；切換等效後對讀。</p>
+<p>H01/V00 · 原 PPT p.1–4、7、23</p>
+</aside>
+</section>
+<section class="lesson" id="h01-v01" data-coordinate="H01/V01" data-reveals="2" aria-label="1　同一對端點的等效電阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.3–4</span>
+</div>
+<div class="heading">
+<h2>1　同一對端點的等效電阻</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h01-v00" data-jump="h01-v00">↑ 主線</a>
+<a class="chip selected" href="#/h01-v01" data-jump="h01-v01" aria-current="location">原圖對讀</a>
+</nav>
+</header>
+<div class="content stack originals-intro">
+<div class="question-grid three-cols start-circuits">
+<figure class="source">
+<img src="media/oxford/image6.png" alt="一顆電阻，左幹線箭嘴 I₁">
+<figcaption>單顆 · <span class="math" data-math="I_1"></span></figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image7.png" alt="兩個串聯電阻，左幹線箭嘴 I₂">
+<figcaption>兩串 · <span class="math" data-math="I_2"></span></figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image8.png" alt="兩並聯支路，I₃ 在分流點前">
+<figcaption>兩並 · <span class="math" data-math="I_3"></span></figcaption>
+</figure>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>每顆為 <span class="math" data-math="R"></span>，單顆、兩串、兩並分別為 <span class="math" data-math="R,\ 2R,\ R/2"></span>。同電源時 <span class="math" data-math="I_3&gt;I_1&gt;I_2"></span>。</p>
+</div>
+<figure class="source equivalent-original">
+<img src="media/oxford/image9.png" alt="單一電阻串聯兩並聯電阻的網絡，由單一等效電阻取代">
+<figcaption>紅框內的網絡，換成接在同一對端點的單一電阻</figcaption>
+</figure>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>兩端電壓與幹線電流的關係保持相同，<span class="math" data-math="R_{\mathrm{eq}}=V/I"></span>。</p>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>3 分鐘</strong>　請學生在原圖指 I₁,I₂,I₃；檢查 I₃ 在分流前。F2 圈 p.4 紅框兩外端，指出取代前後同一端口的電壓和總電流。</p>
+<p>H01/V01 · 原 PPT p.3–4</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h02-v00" data-coordinate="H02/V00" data-reveals="2" aria-label="2　串聯的電阻器">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.5–8、11</span>
+</div>
+<div class="heading">
+<h2>2　串聯的電阻器</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">↓ 推導原圖</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">例題 9</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>兩顆電阻器在同一條路上，通過它們的電流相同。</p>
+<figure class="source mini-source">
+<img src="media/oxford/image16.png" alt="R₁、R₂ 串聯，分別標 V₁、V₂；V 跨兩件">
+<figcaption>原分壓圖 · 跨整段的是 <span class="math" data-math="V"></span></figcaption>
+</figure>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="V=V_1+V_2"></span>，因此 <span class="math" data-math="R_{\mathrm{eq}}=R_1+R_2"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p><span class="math" data-math="V_1=\dfrac{R_1}{R_1+R_2}V"></span>，<span class="math" data-math="V_2=\dfrac{R_2}{R_1+R_2}V"></span>。</p>
+<p><span class="math" data-math="V_1:V_2=R_1:R_2"></span>。大阻會分得較大電壓。</p>
+</div>
+</div>
+<figure class="animation" data-model="a2">
+<canvas width="760" height="406" role="img" aria-label="調串聯兩阻值和電源，對照共同電流、分壓和比例條。"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>6 分鐘</strong>　A2 由例 9 開始，先看共用 I。學生把 4 V、8 V 加回 12 V，再按「極端大阻」，說怎樣由共同 I 推出較高阻的壓降比例。</p>
+<p>H02/V00 · 原 PPT p.5–8、11</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v01" data-coordinate="H02/V01" data-reveals="2" aria-label="串聯推導｜接成一段較長的電阻線">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.5–7</span>
+</div>
+<div class="heading">
+<h2>串聯推導｜接成一段較長的電阻線</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip selected" href="#/h02-v01" data-jump="h02-v01" aria-current="location">推導原圖</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">例題 9</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid original-two wide-narrow">
+<figure class="source">
+<img src="media/oxford/image10.png" alt="串聯電路和它的單電阻等效圖，標示 V、V₁、V₂ 與 I">
+<figcaption>共用 <span class="math" data-math="I"></span>，兩段電壓加成 <span class="math" data-math="V"></span></figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image12.png" alt="兩截粗幼相同的電阻線接長">
+<figcaption>同物料、同截面與同溫度的接長類比</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>串聯同 <span class="math" data-math="I"></span>，故 <span class="math" data-math="IR_{\mathrm{eq}}=IR_1+IR_2"></span>，等效電阻為 <span class="math" data-math="R_1+R_2"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p><span class="math" data-math="R_{\mathrm{eq}}=R_1+R_2+\cdots+R_n"></span>。</p>
+<p>同截面接長時，<span class="math" data-math="R=\rho l/A"></span> 增大。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　對讀電路與接長類比，說明固定截面積、物料與溫度。請學生提出共同 I 後寫出 R(eq)=R₁+R₂；縮圖仍需見 V₁,V₂。</p>
+<p>H02/V01 · 原 PPT p.5–7</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v02" data-coordinate="H02/V02" data-reveals="2" aria-label="例題 9｜串聯組合">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.9–10</span>
+</div>
+<div class="heading">
+<h2>例題 9｜串聯組合</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">推導原圖</a>
+<a class="chip selected" href="#/h02-v02" data-jump="h02-v02" aria-current="location">例題 9</a>
+</nav>
+</header>
+<div class="content two-col paired">
+<div class="lesson-copy">
+<p>把 2 Ω 及 4 Ω 電阻器串聯並接駁 12 V 電池組。</p>
+<p>(a) 求等效電阻。</p>
+<p>(b) 求兩個電阻器兩端的電勢差。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="R_{\mathrm{eq}}=2+4=6\,\Omega"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>(b) 串聯共用 <span class="math" data-math="I=12/6=2\,\mathrm A"></span>。</p>
+<p><span class="math" data-math="V_1=2(2)=4\,\mathrm V"></span>，<span class="math" data-math="V_2=2(4)=8\,\mathrm V"></span>。</p>
+</div>
+</div>
+<figure class="source problem-image">
+<img src="media/oxford/image13.png" alt="12 V 電池組與 2 Ω 及 4 Ω 電阻器串聯">
+<figcaption>12 V · 2 Ω 和 4 Ω 串聯</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>6 分鐘</strong>　先個別算例 9(a)，看到 6 Ω 才揭，再做 (b)。用 I=12/6=2  A 找 4 V、8 V。同一條路的 2 A 通過兩顆，總電壓分配。</p>
+<p>H02/V02 · 原 PPT p.9–10</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h03-v00" data-coordinate="H03/V00" data-reveals="2" aria-label="快測 8｜串聯的電阻與分壓">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.12–14</span>
+</div>
+<div class="heading">
+<h2>快測 8｜串聯的電阻與分壓</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">↓ Q4 分壓表</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">練習 6 Q1–2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">練習 6 Q3–4</a>
+</nav>
+</header>
+<div class="content two-col quiz-overview">
+<div class="study-panel">
+<h3>Q1　串聯電阻表</h3>
+<table class="data-table small-table">
+<thead><tr><th scope="col"></th><th scope="col"><span class="math" data-math="R_1"></span>／Ω</th><th scope="col"><span class="math" data-math="R_2"></span>／Ω</th><th scope="col"><span class="math" data-math="R_3"></span>／Ω</th><th scope="col"><span class="math" data-math="R_{\mathrm{eq}}"></span>／Ω</th></tr></thead>
+<tbody><tr><th scope="row">(a)</th><td>1000</td><td>2</td><td>3</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">1005</span></td></tr><tr><th scope="row">(b)</th><td>2</td><td>4</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">6</span></td><td>12</td></tr></tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="1000+2+3=1005\,\Omega"></span>。</p>
+<p>(b) <span class="math" data-math="12-2-4=6\,\Omega"></span>。</p>
+</div>
+</div>
+<div class="lesson-copy">
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-02" style="--crop-aspect:409.95775000 / 202.93620000;--crop-width:140.25835589%;--crop-height:161.13438608%;--crop-left:-31.10509559%;--crop-top:-50.63164679%;">
+<img class="crop-original" src="media/oxford/image17.PNG" alt="三顆電阻串聯，完整顯示 1 Ω、2 Ω、3 Ω 與電池">
+</div>
+<figcaption>Q2–3 共用 · 1 Ω、2 Ω、3 Ω</figcaption>
+</figure>
+<div class="question-grid">
+<div class="study-panel mc-card">
+<h3>Q2　等效電阻</h3>
+<ol class="choice-list">
+<li>A　大於 3 Ω</li>
+<li>B　介乎 1 Ω 與 3 Ω</li>
+<li>C　小於 1 Ω</li>
+</ol>
+</div>
+<div class="study-panel mc-card">
+<h3>Q3　哪顆電壓最大？</h3>
+<ol class="choice-list">
+<li>A　1 Ω　　B　2 Ω</li>
+<li>C　3 Ω　　D　無法確定</li>
+</ol>
+</div>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>Q2 選 A，總阻為 6 Ω。Q3 選 C，同電流下 3 Ω 的壓降最大。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　Q1 空格 1005 Ω、6 Ω；請學生先提交 Q2、Q3 選項。揭 A、C 時用總阻 6 Ω 和同 I 的壓降大小各解釋一句。</p>
+<p>H03/V00 · 原 PPT p.12–14</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v01" data-coordinate="H03/V01" data-reveals="2" aria-label="快測 8 Q4｜9 V 分壓表">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.15</span>
+</div>
+<div class="heading">
+<h2>快測 8 Q4｜9 V 分壓表</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip selected" href="#/h03-v01" data-jump="h03-v01" aria-current="location">Q4 分壓表</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">練習 6 Q1–2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">練習 6 Q3–4</a>
+</nav>
+</header>
+<div class="content two-col table-and-circuit">
+<div class="study-panel">
+<h3>完成六個空格</h3>
+<table class="data-table small-table">
+<thead><tr><th scope="col"></th><th scope="col"><span class="math" data-math="R_1"></span>／Ω</th><th scope="col"><span class="math" data-math="R_2"></span>／Ω</th><th scope="col"><span class="math" data-math="V_1"></span>／V</th><th scope="col"><span class="math" data-math="V_2"></span>／V</th></tr></thead>
+<tbody><tr><th scope="row">(a)</th><td>2</td><td>2</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">4.5</span></td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">4.5</span></td></tr><tr><th scope="row">(b)</th><td>10</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">20</span></td><td>3</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">6</span></td></tr><tr><th scope="row">(c)</th><td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">16</span></td><td>20</td><td>4</td><td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">5</span></td></tr></tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) 同阻，9 V 平分。</p>
+<p>(b) <span class="math" data-math="I=3/10=0.3\,\mathrm A"></span>，<span class="math" data-math="R_2=6/0.3=20\,\Omega"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>(c) <span class="math" data-math="V_2=9-4=5\,\mathrm V"></span>，<span class="math" data-math="I=5/20=0.25\,\mathrm A"></span>，<span class="math" data-math="R_1=4/0.25=16\,\Omega"></span>。</p>
+</div>
+</div>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-03" style="--crop-aspect:354.99150000 / 239.97632000;--crop-width:126.76359857%;--crop-height:107.09389993%;--crop-left:-26.76359857%;--crop-top:-3.54694997%;">
+<img class="crop-original" src="media/oxford/image18.PNG" alt="9 V 電池串接 R₁、R₂ 分別標 V₁、V₂">
+</div>
+<figcaption>9 V · 分別讀電阻兩端的電壓</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　快測 8 Q4 先按原圖圈 V₁,V₂ 各跨的位置。F1 核對 (a) 4.5、4.5，(b) 20、6；F2 核對 (c) 16、5。學生需先用 V₁+V₂=9  V。</p>
+<p>H03/V01 · 原 PPT p.15</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v02" data-coordinate="H03/V02" data-reveals="2" aria-label="簡易練習 6｜總阻與分壓比">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.16–17</span>
+</div>
+<div class="heading">
+<h2>簡易練習 6｜總阻與分壓比</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">Q4 分壓表</a>
+<a class="chip selected" href="#/h03-v02" data-jump="h03-v02" aria-current="location">練習 6 Q1–2</a>
+<a class="chip" href="#/h03-v03" data-jump="h03-v03">練習 6 Q3–4</a>
+</nav>
+</header>
+<div class="content two-col paired">
+<div class="study-panel">
+<h3>Q1　串聯多少顆？</h3>
+<p><span class="math" data-math="n"></span> 個 8 Ω 電阻器串聯，總阻 96 Ω。求 <span class="math" data-math="n"></span>。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="96=8n"></span>，所以 <span class="math" data-math="n=12"></span>。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>Q2　15 Ω 的分壓</h3>
+<p>6 Ω 與 15 Ω 串聯。6 Ω 的電壓為 3 V，求 15 Ω 的電壓。</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p><span class="math" data-math="3:V_2=6:15"></span>，所以 <span class="math" data-math="V_2=7.5\,\mathrm V"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　練習 6 Q1 由 8n=96 得 12；Q2 比 6:15 得 7.5 V。若只寫加法，請指出所求是個別電壓。</p>
+<p>H03/V02 · 原 PPT p.16–17</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v03" data-coordinate="H03/V03" data-reveals="2" aria-label="簡易練習 6｜求個別電壓和電動勢">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.18–19</span>
+</div>
+<div class="heading">
+<h2>簡易練習 6｜求個別電壓和電動勢</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">Q4 分壓表</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">練習 6 Q1–2</a>
+<a class="chip selected" href="#/h03-v03" data-jump="h03-v03" aria-current="location">練習 6 Q3–4</a>
+</nav>
+</header>
+<div class="content two-col paired">
+<div class="study-panel">
+<h3>Q3　30 Ω 的分壓</h3>
+<p>20 Ω 和 30 Ω 串聯接到 6 V 電池組。求 30 Ω 兩端的電壓。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="V_2=6\times\dfrac{30}{20+30}=3.6\,\mathrm V"></span>。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>Q4　由分壓回求電動勢</h3>
+<p>5 Ω 和 10 Ω 串聯，10 Ω 的電壓為 2 V。忽略內阻，求電池組電動勢。</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p><span class="math" data-math="2=\dfrac{10}{5+10}\varepsilon"></span>，所以 <span class="math" data-math="\varepsilon=3\,\mathrm V"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　Q3 應找 30 Ω 電阻兩端，得 3.6 V。Q4 由 10 Ω 的 2 V 回求電池組理想電動勢 3 V。抽查誰能區分整體與個別電壓。</p>
+<p>H03/V03 · 原 PPT p.18–19</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h04-v00" data-coordinate="H04/V00" data-reveals="2" aria-label="3　並聯的電阻器">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.20–24、28</span>
+</div>
+<div class="heading">
+<h2>3　並聯的電阻器</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v01" data-jump="h04-v01">↓ 推導原圖</a>
+<a class="chip" href="#/h04-v02" data-jump="h04-v02">例題 10</a>
+<a class="chip" href="#/h04-v03" data-jump="h04-v03">總比較表</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>支路共用兩端點，電壓都是 <span class="math" data-math="V"></span>。</p>
+<figure class="source mini-source">
+<img src="media/oxford/image32.png" alt="主線 I 分成上 I₁ 和下 I₂，各穿過一顆電阻">
+<figcaption>原圖 · 在節點分流，再合流</figcaption>
+</figure>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="I=I_1+I_2"></span>。先求 <span class="math" data-math="\dfrac1{R_{\mathrm{eq}}}=\dfrac1{R_1}+\dfrac1{R_2}"></span>，再取倒數。</p>
+<p><span class="math" data-math="R_1"></span>、<span class="math" data-math="R_2"></span> 是並聯電阻器的電阻 (Ω)。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p><span class="math" data-math="I_1:I_2=R_2:R_1"></span>。試 7 Ω 與 600 Ω，再改同值支路個數。</p>
+</div>
+</div>
+<figure class="animation" data-model="a3">
+<canvas width="760" height="406" role="img" aria-label="調並聯支路，依次讀倒數和、等效電阻與總流，另可比較同值支路個數。"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　A3 例 10 讓學生在兩端點上畫同電壓符號。逐行讀倒數、Ω，再說 30 Ω 支流 0.2 A 與 20 Ω 支流 0.3 A；較小電阻分得較大電流。</p>
+<p>H04/V00 · 原 PPT p.20–24、28</p>
+</aside>
+</section>
+<section class="lesson" id="h04-v01" data-coordinate="H04/V01" data-reveals="2" aria-label="並聯推導｜兩端共接的電阻線">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.20–24</span>
+</div>
+<div class="heading">
+<h2>並聯推導｜兩端共接的電阻線</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">↑ 主線</a>
+<a class="chip selected" href="#/h04-v01" data-jump="h04-v01" aria-current="location">推導原圖</a>
+<a class="chip" href="#/h04-v02" data-jump="h04-v02">例題 10</a>
+<a class="chip" href="#/h04-v03" data-jump="h04-v03">總比較表</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid original-two wide-narrow">
+<figure class="source">
+<img src="media/oxford/image21.png" alt="I 分成 I₁、I₂，右圖以單一等效電阻取代">
+<figcaption>原圖 · 取代前後維持端電壓與總電流</figcaption>
+</figure>
+<figure class="source">
+<img src="media/oxford/image25.png" alt="兩條相同長度的電阻線並排">
+<figcaption>同溫、同料、同長，並排時有效截面增大</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="\dfrac{V}{R_{\mathrm{eq}}}=\dfrac{V}{R_1}+\dfrac{V}{R_2}"></span>。</p>
+<p>取倒數，兩並得 <span class="math" data-math="R_{\mathrm{eq}}=\dfrac{R_1R_2}{R_1+R_2}"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p><span class="math" data-math="\dfrac1{R_{\mathrm{eq}}}=\dfrac1{R_1}+\cdots+\dfrac1{R_n}"></span>。<span class="math" data-math="n"></span> 顆相同時為 <span class="math" data-math="R/n"></span>。</p>
+<p>若一顆阻值遠小於其餘，等效電阻接近該阻值。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　從 I=I₁+I₂ 導入倒數和，要求先寫 1/R(eq) 的 Ω^-1 再取倒數。並排類比同長同料、端點相同，改截面增加有效通路。</p>
+<p>H04/V01 · 原 PPT p.20–24</p>
+</aside>
+</section>
+<section class="lesson" id="h04-v02" data-coordinate="H04/V02" data-reveals="2" aria-label="例題 10｜並聯組合">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.25–27</span>
+</div>
+<div class="heading">
+<h2>例題 10｜並聯組合</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">↑ 主線</a>
+<a class="chip" href="#/h04-v01" data-jump="h04-v01">推導原圖</a>
+<a class="chip selected" href="#/h04-v02" data-jump="h04-v02" aria-current="location">例題 10</a>
+<a class="chip" href="#/h04-v03" data-jump="h04-v03">總比較表</a>
+</nav>
+</header>
+<div class="content two-col paired worked-crop">
+<div class="lesson-copy">
+<p>兩個電阻並聯接到 6 V 電池組。電池輸出的電流為 0.5 A。</p>
+<p>(a) 求總阻。　(b) 求 <span class="math" data-math="r"></span>。</p>
+<p>(c) 求兩支路電流。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="R_{\mathrm{eq}}=6/0.5=12\,\Omega"></span>。</p>
+<p>(b) <span class="math" data-math="\dfrac1r=\dfrac1{12}-\dfrac1{30}=\dfrac1{20}"></span>，<span class="math" data-math="r=20\,\Omega"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>(c) <span class="math" data-math="6/30=0.2\,\mathrm A"></span>，<span class="math" data-math="6/20=0.3\,\mathrm A"></span>。</p>
+<p>亦可用 <span class="math" data-math="0.5-0.2=0.3\,\mathrm A"></span>。</p>
+</div>
+</div>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-04" style="--crop-aspect:683.49852000 / 553.00238000;--crop-width:104.02363417%;--crop-height:101.62704906%;--crop-left:-4.02363417%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image28.png" alt="理想 6 V 電池，總 0.5 A，上支 30 Ω，下支 r">
+</div>
+<figcaption>6 V、0.5 A，30 Ω 與 <span class="math" data-math="r"></span> 並聯</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　例 10(a)(b) 先取外端量得 12 Ω，再從倒數差解 20 Ω。(c) 用共同 6 V 算兩支，比對 0.5 A。接受 0.5-0.2 的原稿另法。</p>
+<p>H04/V02 · 原 PPT p.25–27</p>
+</aside>
+</section>
+<section class="lesson" id="h04-v03" data-coordinate="H04/V03" data-reveals="2" aria-label="串聯與並聯｜先辨接法，再比較數值">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.29</span>
+</div>
+<div class="heading">
+<h2>串聯與並聯｜先辨接法，再比較數值</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">↑ 主線</a>
+<a class="chip" href="#/h04-v01" data-jump="h04-v01">推導原圖</a>
+<a class="chip" href="#/h04-v02" data-jump="h04-v02">例題 10</a>
+<a class="chip selected" href="#/h04-v03" data-jump="h04-v03" aria-current="location">總比較表</a>
+</nav>
+</header>
+<div class="content stack">
+<table class="data-table comparison-table">
+<thead><tr><th scope="col">比較</th><th scope="col"><figure class="source comparison-source">
+<img src="media/oxford/image34.png" alt="兩顆電阻串聯">
+<figcaption>串聯電路</figcaption>
+</figure></th><th scope="col"><figure class="source comparison-source">
+<img src="media/oxford/image35.png" alt="兩顆電阻共接兩個節點">
+<figcaption>並聯電路</figcaption>
+</figure></th></tr></thead>
+<tbody><tr><th scope="row">電勢差</th><td><div class="fragment" data-fragment-index="0">
+<p>個別電壓相加成總電壓。<span class="math" data-math="R"></span> 較大，<span class="math" data-math="V"></span> 較大。</p>
+</div></td><td><div class="fragment" data-fragment-index="1">
+<p>各支路的 <span class="math" data-math="V"></span> 相同。</p>
+</div></td></tr><tr><th scope="row">電流</th><td><div class="fragment" data-fragment-index="0">
+<p>通過各電阻的 <span class="math" data-math="I"></span> 相同。</p>
+</div></td><td><div class="fragment" data-fragment-index="1">
+<p>各支流相加成總電流。<span class="math" data-math="R"></span> 較小，<span class="math" data-math="I"></span> 較大。</p>
+</div></td></tr><tr><th scope="row">等效電阻</th><td><div class="fragment" data-fragment-index="0">
+<p><span class="math" data-math="R_{\mathrm{eq}}=\sum R_i"></span>。兩顆或以上時大於任一個別電阻。</p>
+</div></td><td><div class="fragment" data-fragment-index="1">
+<p><span class="math" data-math="1/R_{\mathrm{eq}}=\sum (1/R_i)"></span>。兩支或以上時小於任一支路電阻。</p>
+</div></td></tr></tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>先找共用的節點與沒有分岔的路，再決定用同電流或同電壓。</p>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>3 分鐘</strong>　先指原圖兩種連接，才揭比較表。學生寫「串聯同 I、並聯同 V」，再給出分壓同向、分流反向的比值。</p>
+<p>H04/V03 · 原 PPT p.29</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h05-v00" data-coordinate="H05/V00" data-reveals="2" aria-label="快測 9｜並聯的電阻與分流">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.30–32</span>
+</div>
+<div class="heading">
+<h2>快測 9｜並聯的電阻與分流</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">↓ Q4 分流表</a>
+<a class="chip" href="#/h05-v02" data-jump="h05-v02">練習 7</a>
+</nav>
+</header>
+<div class="content two-col quiz-overview">
+<div class="study-panel">
+<h3>Q1　三顆並聯</h3>
+<table class="data-table small-table">
+<thead><tr><th scope="col"></th><th scope="col"><span class="math" data-math="R_1"></span>／Ω</th><th scope="col"><span class="math" data-math="R_2"></span>／Ω</th><th scope="col"><span class="math" data-math="R_3"></span>／Ω</th><th scope="col"><span class="math" data-math="R_{\mathrm{eq}}"></span>／Ω</th></tr></thead>
+<tbody><tr><th scope="row">(a)</th><td>3</td><td>3</td><td>3</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">1</span></td></tr><tr><th scope="row">(b)</th><td>1000</td><td>1</td><td>2000</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">0.999</span></td></tr></tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="3/3=1\,\Omega"></span>。</p>
+<p>(b) <span class="math" data-math="R_{\mathrm{eq}}=\dfrac{1}{1.0015}\,\Omega\approx0.998502\,\Omega"></span>。</p>
+<p>三位有效數字為 0.999 Ω。由 p.24 的近似法可估算為 1 Ω。</p>
+</div>
+</div>
+<div class="lesson-copy">
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-05" style="--crop-aspect:289.97496000 / 199.98198000;--crop-width:194.49955265%;--crop-height:131.01180416%;--crop-left:-59.31847357%;--crop-top:-30.50609860%;">
+<img class="crop-original" src="media/oxford/image36.PNG" alt="7 Ω 上支，600 Ω 下支，兩支接在同一對節點">
+</div>
+<figcaption>Q2–3 共用 · 7 Ω 和 600 Ω</figcaption>
+</figure>
+<div class="question-grid">
+<div class="study-panel mc-card">
+<h3>Q2　等效電阻</h3>
+<ol class="choice-list">
+<li>A　小於 7 Ω</li>
+<li>B　介乎 7 Ω 與 600 Ω</li>
+<li>C　大於 600 Ω</li>
+</ol>
+</div>
+<div class="study-panel mc-card">
+<h3>Q3　哪支電流較大？</h3>
+<ol class="choice-list">
+<li>A　7 Ω</li>
+<li>B　600 Ω</li>
+</ol>
+</div>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>Q2 選 A，等效電阻小於 7 Ω。Q3 選 A，同電壓時 7 Ω 支路電流較大。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　Q1 先做兩列再揭，(b) 保留 1/1.0015≈0.998502 Ω 及 0.999 Ω。以 p.24 約 1 Ω 自校。Q2/Q3 都是 A，各要說出範圍及同壓理由。</p>
+<p>H05/V00 · 原 PPT p.30–32</p>
+</aside>
+</section>
+<section class="lesson" id="h05-v01" data-coordinate="H05/V01" data-reveals="2" aria-label="快測 9 Q4｜兩支路的電流表">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.33</span>
+</div>
+<div class="heading">
+<h2>快測 9 Q4｜兩支路的電流表</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">↑ 主線</a>
+<a class="chip selected" href="#/h05-v01" data-jump="h05-v01" aria-current="location">Q4 分流表</a>
+<a class="chip" href="#/h05-v02" data-jump="h05-v02">練習 7</a>
+</nav>
+</header>
+<div class="content two-col table-and-circuit">
+<div class="study-panel">
+<h3>完成四個空格</h3>
+<table class="data-table small-table">
+<thead><tr><th scope="col"></th><th scope="col"><span class="math" data-math="R_1"></span>／Ω</th><th scope="col"><span class="math" data-math="R_2"></span>／Ω</th><th scope="col"><span class="math" data-math="I"></span>／A</th><th scope="col"><span class="math" data-math="I_1"></span>／A</th><th scope="col"><span class="math" data-math="I_2"></span>／A</th></tr></thead>
+<tbody><tr><th scope="row">(a)</th><td>2</td><td>2</td><td>3</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">1.5</span></td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">1.5</span></td></tr><tr><th scope="row">(b)</th><td>30</td><td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">15</span></td><td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">0.6</span></td><td>0.2</td><td>0.4</td></tr></tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) 同阻，同壓，<span class="math" data-math="I_1=I_2=1.5\,\mathrm A"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>(b) 共同 <span class="math" data-math="V=30(0.2)=6\,\mathrm V"></span>。</p>
+<p><span class="math" data-math="R_2=6/0.4=15\,\Omega"></span>，<span class="math" data-math="I=0.2+0.4=0.6\,\mathrm A"></span>。</p>
+</div>
+</div>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-06" style="--crop-aspect:249.98038000 / 210.68340000;--crop-width:111.20872766%;--crop-height:135.27406526%;--crop-left:-7.60445280%;--crop-top:-10.68529841%;">
+<img class="crop-original" src="media/oxford/image37.PNG" alt="兩並支路，完整顯示 I、I₁、I₂、R₁、R₂ 及方向">
+</div>
+<figcaption>幹線電流 I 等於支路電流之和</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　快測 9 Q4 從左分流點沿兩支追到右合流點。(a) 同阻平分 3 A。(b) 用 V=30(0.2)=6  V 反算 15 Ω，兩支合成 0.6 A。</p>
+<p>H05/V01 · 原 PPT p.33</p>
+</aside>
+</section>
+<section class="lesson" id="h05-v02" data-coordinate="H05/V02" data-reveals="2" aria-label="簡易練習 7｜等效電阻與支路電流">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.34–36</span>
+</div>
+<div class="heading">
+<h2>簡易練習 7｜等效電阻與支路電流</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">↑ 主線</a>
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">Q4 分流表</a>
+<a class="chip selected" href="#/h05-v02" data-jump="h05-v02" aria-current="location">練習 7</a>
+</nav>
+</header>
+<div class="content two-col paired">
+<div class="study-panel">
+<h3>Q1、Q2　並聯直接計算</h3>
+<p>Q1　十個 5 Ω 電阻器並聯，求總阻。</p>
+<p>Q2　3 Ω、5 Ω 並聯。若 3 Ω 支路為 0.6 A，求 5 Ω 支路的電流。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>Q1　<span class="math" data-math="5/10=0.5\,\Omega"></span>。</p>
+<p>Q2　兩支同壓，<span class="math" data-math="I_2=0.6(3/5)=0.36\,\mathrm A"></span>。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>Q3　求電池組輸出電流</h3>
+<p>10 Ω、15 Ω 並聯。通過 10 Ω 的電流為 0.3 A，求幹線電流。</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p><span class="math" data-math="I_2=0.3(10/15)=0.2\,\mathrm A"></span>。</p>
+<p><span class="math" data-math="I=0.3+0.2=0.5\,\mathrm A"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　練習 7 Q1 十顆 5 Ω 並聯得 0.5 Ω，用 A3 的 1–5 顆規律延伸。Q2 由 3 Ω 支路 0.6 A 得 5 Ω 支路 0.36 A；Q3 10 Ω 支路 0.3 A，另一支 0.2 A，幹線 0.5 A。</p>
+<p>H05/V02 · 原 PPT p.34–36</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h06-v00" data-coordinate="H06/V00" data-reveals="2" aria-label="電阻器網絡｜逐步化簡">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.37–41、46–47</span>
+</div>
+<div class="heading">
+<h2>電阻器網絡｜逐步化簡</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">↓ 技巧（隱藏頁）</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">例題 11(a)</a>
+<a class="chip" href="#/h06-v03" data-jump="h06-v03">例題 11(b)</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>先指網絡的外端點，再找一段可先化簡的串聯或並聯。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>步驟 1　選局部串聯或並聯，保持外端點，換成一顆等效電阻。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>步驟 2　求總阻和幹線電流，回到原圖求每顆電阻的電壓與電流。</p>
+</div>
+<nav class="cross-links" aria-label="回到原題">
+<a id="a4-return" class="chip" data-restore-fragment hidden>返回原題</a>
+</nav>
+</div>
+<figure class="animation" data-model="a4">
+<canvas width="760" height="406" role="img" aria-label="逐步化簡例題十一與快測十，或比較四種加一顆電阻的接法。"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　A4 逐步指原兩個公共節點；請學生找到 4 Ω 和 8 Ω 之間沒有分支的那個節點。步 1 局部等效，步 2 整體並回原圖。</p>
+<p>H06/V00 · 原 PPT p.37–41、46–47</p>
+</aside>
+</section>
+<section class="lesson" id="h06-v01" data-coordinate="H06/V01" data-reveals="2" aria-label="技巧分析｜電阻器網絡">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span class="hidden-flag">Bk4 · 2.4　原 PPT p.41（隱藏頁）</span>
+</div>
+<div class="heading">
+<h2>技巧分析｜電阻器網絡</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">↑ 主線</a>
+<a class="chip selected" href="#/h06-v01" data-jump="h06-v01" aria-current="location">技巧（隱藏頁）</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">例題 11(a)</a>
+<a class="chip" href="#/h06-v03" data-jump="h06-v03">例題 11(b)</a>
+</nav>
+</header>
+<div class="content stack">
+<p>找出 A、B 或電源所看的兩個外端點。</p>
+<div class="question-grid three-cols technique-grid">
+<div class="study-panel">
+<h3>①　找一段可化簡的接法</h3>
+<p>選只串聯或只並聯的一段，先計算這一段的等效電阻。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>串聯看中間有沒有分岔。並聯看是否共用兩個節點。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>②　以單一電阻取代</h3>
+<p>保留原來的兩個接點。用已求出的局部等效電阻取代。</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>換圖後再追一次原有接點，確認其餘支路的接法。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>③　重複至所求的端點</h3>
+<p>重覆化簡，求得整個網絡的等效電阻。</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>要找個別讀數時，回到原網絡確認共同電流或共同電壓。</p>
+</div>
+</div>
+</div>
+<nav class="cross-links" aria-label="在 A4 對讀">
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="example">回 A4 示範例題 11</a>
+</nav>
+</div>
+</article>
+<aside class="notes">
+<p><strong>4 分鐘</strong>　原 PPT p.41（隱藏頁）。學生作三步口述：找純串或純並的小段、兩端不動換單阻、重覆至所求端。錯圈有第三支路的接點時，請先標出流經那個節點的路。</p>
+<p>H06/V01 · 原 PPT p.41（隱藏頁）</p>
+</aside>
+</section>
+<section class="lesson" id="h06-v02" data-coordinate="H06/V02" data-reveals="2" aria-label="例題 11(a)｜從局部到整體">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.37–38</span>
+</div>
+<div class="heading">
+<h2>例題 11(a)｜從局部到整體</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">↑ 主線</a>
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">技巧（隱藏頁）</a>
+<a class="chip selected" href="#/h06-v02" data-jump="h06-v02" aria-current="location">例題 11(a)</a>
+<a class="chip" href="#/h06-v03" data-jump="h06-v03">例題 11(b)</a>
+</nav>
+</header>
+<div class="content stack">
+<p>三顆電阻器連接到 6 V 電池組。求整個電路的等效電阻。</p>
+<div class="question-grid three-cols simplify-original">
+<figure class="source">
+<img src="media/oxford/image41.png" alt="6 V 電池，上支 12 Ω，下支為 4 Ω 加 8 Ω">
+<figcaption>原網絡</figcaption>
+</figure>
+<div class="fragment" data-fragment-index="0">
+<figure class="source">
+<img src="media/oxford/image40.png" alt="虛線框圈着下支的 4 Ω 及 8 Ω">
+<figcaption>先圈 4 Ω、8 Ω 的串聯段</figcaption>
+</figure>
+</div>
+<div class="fragment" data-fragment-index="1">
+<figure class="source">
+<img src="media/oxford/image43.png" alt="兩顆 12 Ω 電阻器共用兩端點">
+<figcaption>局部取代後，兩支各 12 Ω</figcaption>
+</figure>
+</div>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="R_{\mathrm{eq}}&#x27; = 4+8=12\,\Omega"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>兩顆 12 Ω 並聯，<span class="math" data-math="R_{\mathrm{eq}}=12/2=6\,\Omega"></span>。</p>
+</div>
+</div>
+<nav class="cross-links" aria-label="在 A4 對讀">
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="example">在 A4 逐步化簡</a>
+</nav>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　例 11(a) 先看全路，再揭藍框中的 4＋8 Ω；兩個 12 Ω 並聯，總 6 Ω。讓學生指出圖 40 的藍框和圖 43 的新支各在甚麼位置。</p>
+<p>H06/V02 · 原 PPT p.37–38</p>
+</aside>
+</section>
+<section class="lesson" id="h06-v03" data-coordinate="H06/V03" data-reveals="2" aria-label="例題 11(b)｜回算每顆電阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.39–40</span>
+</div>
+<div class="heading">
+<h2>例題 11(b)｜回算每顆電阻</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">↑ 主線</a>
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">技巧（隱藏頁）</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">例題 11(a)</a>
+<a class="chip selected" href="#/h06-v03" data-jump="h06-v03" aria-current="location">例題 11(b)</a>
+</nav>
+</header>
+<div class="content two-col paired">
+<div class="lesson-copy">
+<p>求每個電阻兩端的電勢差，以及通過它的電流。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>兩支路各為 6 V、0.5 A。幹線 <span class="math" data-math="I=6/6=1\,\mathrm A"></span>。下支兩顆流過同一個 0.5 A。</p>
+</div>
+<table class="data-table small-table">
+<thead><tr><th scope="col">電阻</th><th scope="col">流過的電流</th><th scope="col">兩端電壓</th></tr></thead>
+<tbody><tr><th scope="row">4 Ω</th><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">0.5 A</span></td><td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">2 V</span></td></tr><tr><th scope="row">8 Ω</th><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">0.5 A</span></td><td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">4 V</span></td></tr><tr><th scope="row">12 Ω</th><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">0.5 A</span></td><td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">6 V</span></td></tr></tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>4 Ω 壓降也可用分壓 <span class="math" data-math="6(4/12)=2\,\mathrm V"></span>。</p>
+</div>
+<nav class="cross-links" aria-label="相關頁面">
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">技巧分析 · 原 PPT p.41</a>
+</nav>
+</div>
+<figure class="source problem-image">
+<img src="media/oxford/image41.png" alt="6 V 電池與 12 Ω 上支，4 Ω、8 Ω 串接下支">
+<figcaption>回到原圖，對照同一支路所經過的電阻</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　例 11(b) 幹線 1 A，兩支各 0.5 A、6 V。請學生在原圖把 6 V 標在整個下支再分出 2 V、4 V；上支 12 Ω 兩端 6 V。可用原稿分壓另法驗 2 V。</p>
+<p>H06/V03 · 原 PPT p.39–40</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h07-v00" data-coordinate="H07/V00" data-reveals="2" aria-label="文字作答訓練｜兩串起始">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.42–43</span>
+</div>
+<div class="heading">
+<h2>文字作答訓練｜兩串起始</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v01" data-jump="h07-v01">↓ 兩並起始</a>
+</nav>
+</header>
+<div class="content stack added-page">
+<p>兩顆相同的 <span class="math" data-math="r"></span> 串聯。按二種圖各加一顆 <span class="math" data-math="r"></span>，幹線電流如何改變？　忽略電池內阻，<span class="math" data-math="V=\varepsilon"></span> 固定。</p>
+<div class="question-grid three-cols added-figures">
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-08" style="--crop-aspect:363.39136000 / 205.35795000;--crop-width:363.79511059%;--crop-height:135.86033558%;--crop-left:-0.00363795%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image48.png" alt="兩顆同阻串聯，顯示 r、I、電池 ε">
+</div>
+<figcaption>原電路 · 兩顆串聯</figcaption>
+</figure>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-07" style="--crop-aspect:367.34414000 / 205.35795000;--crop-width:359.88051967%;--crop-height:135.86033558%;--crop-left:-130.58624537%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image48.png" alt="原兩串，電池右側幹線串入第三阻">
+</div>
+<figcaption>p.42 · 接法一</figcaption>
+</figure>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-09" style="--crop-aspect:365.79740000 / 279.00000000;--crop-width:361.40224069%;--crop-height:100.00000000%;--crop-left:-261.40224069%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image48.png" alt="第三阻並聯於原串聯組合的右電阻">
+</div>
+<figcaption>p.43 · 接法二</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="study-panel added-answer">
+<h3>p.42　接法一</h3>
+<div class="fragment reveal-note good marked-answer" data-fragment-index="0">
+<p><span class="mark-credit">1A</span>等效電阻增大，由 <span class="math" data-math="2r"></span> 到 <span class="math" data-math="3r"></span>。</p>
+<p><span class="mark-credit">1A</span>固定電壓下，<span class="math" data-math="I=\varepsilon/R_{\mathrm{eq}}"></span>，電流減至原來的 <span class="math" data-math="2/3"></span>。</p>
+</div>
+<nav class="cross-links" aria-label="在 A4 對讀">
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="add-42">在 A4 比較</a>
+</nav>
+</div>
+<div class="study-panel added-answer">
+<h3>p.43　接法二</h3>
+<div class="fragment reveal-note good marked-answer" data-fragment-index="1">
+<p><span class="mark-credit">1A</span>等效電阻減小，由 <span class="math" data-math="2r"></span> 到 <span class="math" data-math="1.5r"></span>。</p>
+<p><span class="mark-credit">1A</span>固定電壓下，<span class="math" data-math="I=\varepsilon/R_{\mathrm{eq}}"></span>，電流增至原來的 <span class="math" data-math="4/3"></span>。</p>
+<p class="reminder">提提你　<span class="math" data-math="R_{\mathrm{eq}}=r+r/2=1.5r"></span>。</p>
+</div>
+<nav class="cross-links" aria-label="在 A4 對讀">
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="add-43">在 A4 比較</a>
+</nav>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>6 分鐘</strong>　p.42–43 同一個兩串起始，先各寫「總阻方向」和「幹線電流方向」。p.42 2r→3r、電流 2/3；p.43 2r→1.5r、電流 4/3。第二句須寫電壓固定。</p>
+<p>H07/V00 · 原 PPT p.42–43</p>
+</aside>
+</section>
+<section class="lesson" id="h07-v01" data-coordinate="H07/V01" data-reveals="2" aria-label="試一試｜兩並起始">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.44–45</span>
+</div>
+<div class="heading">
+<h2>試一試｜兩並起始</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v00" data-jump="h07-v00">↑ 主線</a>
+<a class="chip selected" href="#/h07-v01" data-jump="h07-v01" aria-current="location">兩並起始</a>
+</nav>
+</header>
+<div class="content stack added-page">
+<p>兩顆相同的 <span class="math" data-math="r"></span> 並聯。按二種圖各加一顆 <span class="math" data-math="r"></span>，幹線電流如何改變？　忽略電池內阻，<span class="math" data-math="V=\varepsilon"></span> 固定。</p>
+<div class="question-grid three-cols added-figures">
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-10" style="--crop-aspect:393.43659000 / 389.00000000;--crop-width:387.10176906%;--crop-height:100.00000000%;--crop-left:-0.00000000%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image52.png" alt="兩並，同一對節點，電池幹線標 I 和 ε">
+</div>
+<figcaption>原電路 · 兩顆並聯</figcaption>
+</figure>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-11" style="--crop-aspect:393.43659000 / 389.00000000;--crop-width:387.10176906%;--crop-height:100.00000000%;--crop-left:-141.93860566%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image52.png" alt="電池接三個並聯支路，三顆 r">
+</div>
+<figcaption>p.44 · 接法一</figcaption>
+</figure>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="source-12" style="--crop-aspect:393.43659000 / 308.72596000;--crop-width:387.10176906%;--crop-height:126.00171362%;--crop-left:-287.09789804%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image52.png" alt="在原兩並組合上方的幹線串入一顆 r">
+</div>
+<figcaption>p.45 · 接法二</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="study-panel added-answer">
+<h3>p.44　接法一</h3>
+<div class="fragment reveal-note good marked-answer" data-fragment-index="0">
+<p><span class="mark-credit">1A</span>等效電阻減小，由 <span class="math" data-math="r/2"></span> 到 <span class="math" data-math="r/3"></span>。</p>
+<p><span class="mark-credit">1A</span>固定電壓下，<span class="math" data-math="I=\varepsilon/R_{\mathrm{eq}}"></span>，電流增至原來的 <span class="math" data-math="3/2"></span>。</p>
+</div>
+<nav class="cross-links" aria-label="在 A4 對讀">
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="add-44">在 A4 比較</a>
+</nav>
+</div>
+<div class="study-panel added-answer">
+<h3>p.45　接法二</h3>
+<div class="fragment reveal-note good marked-answer" data-fragment-index="1">
+<p><span class="mark-credit">1A</span>等效電阻增大，由 <span class="math" data-math="r/2"></span> 到 <span class="math" data-math="1.5r"></span>。</p>
+<p><span class="mark-credit">1A</span>固定電壓下，<span class="math" data-math="I=\varepsilon/R_{\mathrm{eq}}"></span>，電流減至原來的 <span class="math" data-math="1/3"></span>。</p>
+</div>
+<nav class="cross-links" aria-label="在 A4 對讀">
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="add-45">在 A4 比較</a>
+</nav>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>6 分鐘</strong>　p.44–45 同一個兩並起始。學生先圈新阻所接的兩端，才判定新增一支或幹線串入。依次為 r/3、1.5r，電流倍率 3/2、1/3。</p>
+<p>H07/V01 · 原 PPT p.44–45</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h08-v00" data-coordinate="H08/V00" data-reveals="2" aria-label="快測 10 Q1｜由 A 到 B">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.46</span>
+</div>
+<div class="heading">
+<h2>快測 10 Q1｜由 A 到 B</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v01" data-jump="h08-v01">↓ 快測 10 Q2</a>
+</nav>
+</header>
+<div class="content two-col paired">
+<div class="lesson-copy">
+<p>觀察 A、B 之間的電路。哪兩顆先化簡？</p>
+<figure class="source wide-problem">
+<img src="media/oxford/image54.png" alt="R₁、R₂ 並聯後，與右邊 R₃ 串聯，保留 A、B 標籤">
+<figcaption>原題圖 · A、B 為網絡兩端</figcaption>
+</figure>
+<nav class="cross-links" aria-label="在 A4 對讀">
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="q1-a">在 A4 對讀 (a)</a>
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="q1-b">在 A4 對讀 (b)</a>
+</nav>
+</div>
+<div class="study-panel">
+<h3>完成兩個空格</h3>
+<table class="data-table small-table">
+<thead><tr><th scope="col"></th><th scope="col"><span class="math" data-math="R_1"></span>／Ω</th><th scope="col"><span class="math" data-math="R_2"></span>／Ω</th><th scope="col"><span class="math" data-math="R_3"></span>／Ω</th><th scope="col"><span class="math" data-math="R_{\mathrm{eq}}"></span>／Ω</th></tr></thead>
+<tbody><tr><th scope="row">(a)</th><td>5</td><td>15</td><td>6</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">9.75</span></td></tr><tr><th scope="row">(b)</th><td>1</td><td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">3</span></td><td>5</td><td>5.75</td></tr></tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="R_{12}=5(15)/(5+15)=3.75\,\Omega"></span>。</p>
+<p><span class="math" data-math="R_{\mathrm{eq}}=3.75+6=9.75\,\Omega"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>(b) <span class="math" data-math="R_{12}=5.75-5=0.75\,\Omega"></span>。</p>
+<p><span class="math" data-math="\dfrac1{R_2}=\dfrac1{0.75}-\dfrac11=\dfrac13"></span>，故 <span class="math" data-math="R_2=3\,\Omega"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　快測 10 Q1 先合 R₁,R₂，再加 R₃。F1 9.75 Ω，F2 由 5.75−5＝0.75 Ω 倒推 R₂=3 Ω。若選 A4 回算，說明 6 V 是示教值。</p>
+<p>H08/V00 · 原 PPT p.46</p>
+</aside>
+</section>
+<section class="lesson" id="h08-v01" data-coordinate="H08/V01" data-reveals="2" aria-label="快測 10 Q2｜找可先化簡的支路">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT p.47</span>
+</div>
+<div class="heading">
+<h2>快測 10 Q2｜找可先化簡的支路</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">↑ 主線</a>
+<a class="chip selected" href="#/h08-v01" data-jump="h08-v01" aria-current="location">快測 10 Q2</a>
+</nav>
+</header>
+<div class="content two-col paired">
+<div class="lesson-copy">
+<p>觀察 A、B 之間的電路。哪兩顆先化簡？</p>
+<figure class="source wide-problem">
+<img src="media/oxford/image55.png" alt="R₁ 為上支，R₂、R₃ 在下支串接，保留 A、B 標籤">
+<figcaption>原題圖 · 上下支路共接 A、B</figcaption>
+</figure>
+<nav class="cross-links" aria-label="在 A4 對讀">
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="q2-a">在 A4 對讀 (a)</a>
+<a data-remember-source class="chip" href="#/h06-v00" data-jump="h06-v00" data-motion-jump-action="q2-b">在 A4 對讀 (b)</a>
+</nav>
+</div>
+<div class="study-panel">
+<h3>完成兩個空格</h3>
+<table class="data-table small-table">
+<thead><tr><th scope="col"></th><th scope="col"><span class="math" data-math="R_1"></span>／Ω</th><th scope="col"><span class="math" data-math="R_2"></span>／Ω</th><th scope="col"><span class="math" data-math="R_3"></span>／Ω</th><th scope="col"><span class="math" data-math="R_{\mathrm{eq}}"></span>／Ω</th></tr></thead>
+<tbody><tr><th scope="row">(a)</th><td>10</td><td>10</td><td>20</td><td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">7.5</span></td></tr><tr><th scope="row">(b)</th><td>8</td><td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">3</span></td><td>5</td><td>4</td></tr></tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="R_{23}=10+20=30\,\Omega"></span>。</p>
+<p><span class="math" data-math="R_{\mathrm{eq}}=10(30)/(10+30)=7.5\,\Omega"></span>。</p>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>(b) <span class="math" data-math="\dfrac1{R_{23}}=\dfrac14-\dfrac18=\dfrac18"></span>。</p>
+<p><span class="math" data-math="R_2=8-5=3\,\Omega"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>5 分鐘</strong>　快測 10 Q2 先合下支 R₂+R₃。F1 7.5 Ω，F2 求局部 8 Ω 後減 5 Ω，得 R₂=3 Ω。學生要說明和 Q1 的共同節點差異。</p>
+<p>H08/V01 · 原 PPT p.47</p>
+</aside>
+</section>
+</section>
+<section class="lesson" id="h09-v00" data-coordinate="H09/V00" data-reveals="2" aria-label="離堂檢查｜同電流、同電壓、加阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 2.4　原 PPT 綜合 p.2–47</span>
+</div>
+<div class="heading">
+<h2>離堂檢查｜同電流、同電壓、加阻</h2>
+</div>
+</header>
+<div class="content stack">
+<div class="question-grid three-cols exit-grid">
+<div class="study-panel">
+<h3>1　串聯</h3>
+<p>3 Ω、6 Ω 串接 9 V，求總阻、共用電流及 6 Ω 兩端的電壓。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>串聯同 <span class="math" data-math="I"></span>。總阻 9 Ω，電流 1 A，6 Ω 得 6 V。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>2　並聯</h3>
+<p>6 Ω、3 Ω 並接 6 V，求各支電流及等效電阻。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>並聯同 <span class="math" data-math="V"></span>。兩支 1 A、2 A，總 3 A，<span class="math" data-math="R_{\mathrm{eq}}=6/3=2\,\Omega"></span>。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>3　幹線加阻</h3>
+<p>兩顆 <span class="math" data-math="r"></span> 並聯，在幹線加串一顆 <span class="math" data-math="r"></span>。電壓固定，求新總阻和電流相對原來的倍數。</p>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p><span class="math" data-math="R_{\mathrm{eq}}"></span> 由 <span class="math" data-math="r/2"></span> 變成 <span class="math" data-math="3r/2"></span>。同 <span class="math" data-math="V"></span> 時幹線電流為原來的 <span class="math" data-math="1/3"></span>。</p>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<div class="recap-footer">
+<nav class="cross-links" aria-label="相關頁面">
+<a class="chip" href="#/h01-v00" data-jump="h01-v00">返回章首</a>
+</nav>
+<p class="end-mark">- 完 -</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p><strong>6 分鐘</strong>　首態做三題約 4 分鐘，先收個人答案。F1 對讀串聯、並聯，F2 對讀加阻條件及倍率。按錯題留下一次提取的方向。</p>
+<p>H09/V00 · 原 PPT 綜合 p.2–47</p>
+</aside>
+</section>
+  </div></div>
+  <canvas id="ink-layer" hidden aria-label="螢幕畫筆標註"></canvas>
+  <div class="class-tools" aria-label="投影片及課堂工具">
+    <div id="pen-tools" class="tool-menu" hidden>
+      <button type="button" data-pen="#a0392e" aria-pressed="true">紅筆</button>
+      <button type="button" data-pen="#175e7a" aria-pressed="false">藍筆</button>
+      <button type="button" id="clear-ink">清除</button>
+    </div>
+    <div id="timer-tools" class="tool-menu" hidden>
+      <button type="button" data-minutes="2">2 分鐘</button>
+      <button type="button" data-minutes="3">3 分鐘</button>
+      <button type="button" data-minutes="5">5 分鐘</button>
+      <button type="button" id="stop-timer">停止</button>
+    </div>
+    <output id="timer" aria-label="剩餘時間" hidden></output>
+    <span id="place" aria-label="目前位置"></span>
+    <button type="button" id="draw-toggle" aria-label="畫筆 (D)" title="畫筆 (D)" aria-pressed="false">D</button>
+    <button type="button" id="time-toggle" aria-label="倒數計時 (T)" title="倒數計時 (T)" aria-expanded="false">T</button>
+    <button type="button" id="notes-toggle" aria-label="講者備註 (S)" title="講者備註 (S)">S</button>
+    <button type="button" data-nav="previous" aria-label="上一個步驟">←</button>
+    <button type="button" data-nav="up" aria-label="上一張垂直頁">↑</button>
+    <button type="button" data-nav="down" aria-label="進入垂直延伸">↓</button>
+    <button type="button" data-nav="next" aria-label="下一個步驟">→</button>
+  </div>
+  <script src="vendor/reveal/dist/reveal.js"></script>
+  <script src="vendor/reveal/plugin/notes/notes.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="animations.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Bk4 4.3 交流電</title>
+  <link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../home/catalog-return.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="catalog-return catalog-return--deck" href="../index.html#lessons" aria-label="返回教材目錄" title="返回教材目錄">↩</a>
+  <div class="reveal"><div class="slides">
+<section class="cover" id="h01-v00" data-coordinate="H01/V00" data-reveals="1" aria-label="交流電">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.1–3</span>
+</div>
+<div class="heading">
+<h1>
+交流電
+</h1>
+</div>
+</header>
+<div class="content two-col cover-page">
+<div class="lesson-copy">
+<div class="ext-emblem">
+<img src="media/oxford/image6.JPG" alt="原稿 Ext 延伸標記">
+</div>
+<p class="cover-question">
+香港市電是 220 V。<span class="math" data-math="V_p=220\,\mathrm{V}"></span> 嗎？
+</p>
+<nav class="cover-topics" aria-label="本章三節">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">1　直流電和交流電</a>
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">2　方均根值</a>
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">3　正弦交流電</a>
+</nav>
+<nav class="cross-links" aria-label="相關頁面">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">例題 7</a>
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">快測 10</a>
+<a class="chip" href="#/h07-v00" data-jump="h07-v00">簡易練習 5</a>
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">實驗 4a</a>
+<a class="chip" href="#/h08-v01" data-jump="h08-v01">示波器技巧</a>
+<a class="chip" href="#/h09-v00" data-jump="h09-v00">DSE 訓練 3</a>
+<a class="chip" href="#/h09-v02" data-jump="h09-v02">離堂檢查</a>
+</nav>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>把峯值和電器實際使用的電壓值分開。在第三節回到 220 V。</p>
+</div>
+</div>
+<figure class="source cover-art">
+<img src="media/oxford/image2.png" alt="手握插頭，旁邊可見牆上插座和開關">
+<figcaption>香港市電｜Oxford 原稿封面</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>「插座旁寫 220 V，這個數是波形上的哪一種電壓？」初步收答案，暫留到 H04</p>
+<p>能指出 220 V 可能指有效值。可先接受猜測，稍後用波形確認</p>
+<p>H01/V00 · 原 PPT p.1–3</p>
+</aside>
+</section>
+<section>
+<section class="lesson" id="h02-v00" data-coordinate="H02/V00" data-reveals="2" aria-label="1　直流電和交流電">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.4–5</span>
+</div>
+<div class="heading">
+<h2>
+1　直流電和交流電
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">↓ 四種波形</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">A1 波形台</a>
+</nav>
+</header>
+<div class="content two-col worked-page dense">
+<div class="lesson-copy">
+<p>觀察電池的正極與電流箭嘴。電池反接後，哪一點改變？</p>
+<a class="chip model-jump" href="#/h02-v02" data-jump="h02-v02" data-remember-source data-motion-jump-action="a1-dc" data-source-film="4">開啟 A1 電池反接</a>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>每種接法的電流各沿一個方向。反接電池，兩個箭嘴反轉，燈泡仍亮。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>交流電週期性反向。活線電勢低於中線的半週，約定電流可由中線經純電阻電器流向活線。過零瞬間電流為零，燈泡因熱慣性看來持續亮着。</p>
+</div>
+</div>
+<div class="lesson-copy">
+<figure class="source wide-diagram">
+<img src="media/oxford/image8.png" alt="正極左右交換，兩張圖的電流箭嘴反向，燈泡均亮">
+<figcaption>同一電池反接前後</figcaption>
+</figure>
+<figure class="source short-diagram">
+<img src="media/oxford/image9.png" alt="直流端標正負，交流端標波形">
+<figcaption>直流與交流電源的符號</figcaption>
+</figure>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>「看電池反接前後，先找正極，再跟箭嘴。」F1 對讀，F2 接 Q77，必要時從 A1 回原題</p>
+<p>指出兩張單獨都是直流。市電負半週的活線低於中線，約定電流由中線經電器流向活線</p>
+<p>DSE Q77（T）　以中線電勢為參考，負半週的活線電勢較低，約定電流可從中線流經電器到活線。</p>
+<p>H02/V00 · 原 PPT p.4–5</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v01" data-coordinate="H02/V01" data-reveals="2" aria-label="直流電也可以起伏">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.6</span>
+</div>
+<div class="heading">
+<h2>
+直流電也可以起伏
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip selected" href="#/h02-v01" data-jump="h02-v01" aria-current="location">四種波形</a>
+<a class="chip" href="#/h02-v02" data-jump="h02-v02">A1 波形台</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<p>沿每條曲線看零線兩側。找出電流真正改變方向的位置。</p>
+<figure class="source waveform-wide">
+<img src="media/oxford/image10.png" alt="左為恆定和同號脈動直流，右為換號方波和正弦交流">
+<figcaption>原稿的兩種直流電及兩種交流電</figcaption>
+</figure>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>恆定直流和脈動直流可以有不同大小，方向都維持。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>Q85 錯。大小隨時間改變的電流可能是脈動直流。交流電週期性反向。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>「只看零線兩側和箭嘴，有沒有先後正負？」先讓學生對讀左下脈動直流，再讀右欄</p>
+<p>變大小也可保持同方向。方波、正弦均可週期反向，Q85 為錯</p>
+<p>DSE Q85（F）　大小改變仍可保持同向。快速對讀脈動直流及正弦交流。</p>
+<p>H02/V01 · 原 PPT p.6</p>
+</aside>
+</section>
+<section class="lesson" id="h02-v02" data-coordinate="H02/V02" data-reveals="2" aria-label="A1　方向、週期與峯至峯值">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.7、20</span>
+</div>
+<div class="heading">
+<h2>
+A1　方向、週期與峯至峯值
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h02-v00" data-jump="h02-v00">↑ 主線</a>
+<a class="chip" href="#/h02-v01" data-jump="h02-v01">四種波形</a>
+<a class="chip selected" href="#/h02-v02" data-jump="h02-v02" aria-current="location">A1 波形台</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>先看零線與方向，再讀完整週期的時間。</p>
+<figure class="source model-figure">
+<img src="media/oxford/image11.png" alt="原 V–t 圖標出完整週期、正負峯值和峯至峯雙箭嘴">
+<figcaption>正弦波的 T、正負峯和峯至峯</figcaption>
+</figure>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>相鄰同相位點的時間差是週期 <span class="math" data-math="T"></span>，<span class="math" data-math="f=1/T"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>峯至峯值為最大值減最小值。對稱波形用 <span class="math" data-math="V_{\mathrm{pp}}=2V_p"></span>。</p>
+</div>
+<a class="chip return-to-question" href="#/h01-v00" data-jump="h01-v00" data-return-link data-restore-fragment hidden>↩ 返回原頁</a>
+</div>
+<figure class="animation" data-model="a1">
+<canvas width="760" height="406" role="img" aria-label="A1 五種波形的電壓、電流、方向與燈泡亮度"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>A1 用 50 Hz 正弦，先圈兩個同向過零點及正負峯。改 60 Hz，只讓學生讀圖軸變化</p>
+<p>得 20 ms、約 16.7 ms。12 V 正、負對稱時峯至峯 24 V，脈動例為 9 V</p>
+<p>H02/V02 · 原 PPT p.7、20</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h03-v00" data-coordinate="H03/V00" data-reveals="2" aria-label="2　由瞬時功率到等效直流">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.8–10</span>
+</div>
+<div class="heading">
+<h2>
+2　由瞬時功率到等效直流
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">↓ 定義和三式</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">A2 功率台</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid circuit-pair">
+<figure class="source original-crop">
+<div class="crop-window" data-crop="p09-p11-ac" style="--crop-aspect:1545.69780000 / 789.25248000;--crop-width:98.98441985%;--crop-height:99.96801024%;--crop-left:0.10096411%;--crop-top:-0.17194498%;">
+<img class="crop-original" src="media/oxford/image14.png" alt="交流電源接燈泡 R，右方保留 Iac 箭嘴及不斷改變的標籤">
+</div>
+<figcaption>交流電｜瞬時電流不斷改變</figcaption>
+</figure>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="p10-p11-dc" style="--crop-aspect:1511.69946000 / 839.00000000;--crop-width:101.01214166%;--crop-height:100.00000000%;--crop-left:-0.50607083%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image17.png" alt="電池接燈泡 R，右方保留 Idc 和電流方均根列式">
+</div>
+<figcaption>等效直流｜同一電阻、同一平均功率</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>固定 <span class="math" data-math="R"></span>，<span class="math" data-math="P(t)=I(t)^2R"></span>，<span class="math" data-math="\overline P=\overline{I^2}R"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>同一電阻、同一平均功率時，<span class="math" data-math="I_{\mathrm{dc}}^2R=\overline{I^2}R"></span>，所以 <span class="math" data-math="I_{\mathrm{dc}}=\sqrt{\overline{I^2}}"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>「交流反向時，V 和 I 一起改號。把電流平方後，功率怎樣？」F2 把固定 R 的兩個電路並排</p>
+<p>瞬時功率仍非負且可變。相同 R 與相同平均功率時，穩定 DC 的電流得取平均平方的平方根</p>
+<p>H03/V00 · 原 PPT p.8–10</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v01" data-coordinate="H03/V01" data-reveals="2" aria-label="方均根值與平均功率">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.11–12</span>
+</div>
+<div class="heading">
+<h2>
+方均根值與平均功率
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip selected" href="#/h03-v01" data-jump="h03-v01" aria-current="location">定義和三式</a>
+<a class="chip" href="#/h03-v02" data-jump="h03-v02">A2 功率台</a>
+</nav>
+</header>
+<div class="content stack compact-stack">
+<p>用同一個電阻及相同平均功率，找出交流電的等效穩定直流值。</p>
+<div class="question-grid circuit-pair">
+<figure class="source original-crop">
+<div class="crop-window" data-crop="p09-p11-ac" style="--crop-aspect:1545.69780000 / 789.25248000;--crop-width:98.98441985%;--crop-height:99.96801024%;--crop-left:0.10096411%;--crop-top:-0.17194498%;">
+<img class="crop-original" src="media/oxford/image14.png" alt="交流電源接燈泡 R，右方保留 Iac 箭嘴及不斷改變的標籤">
+</div>
+<figcaption>交流電｜瞬時電流不斷改變</figcaption>
+</figure>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="p10-p11-dc" style="--crop-aspect:1511.69946000 / 839.00000000;--crop-width:101.01214166%;--crop-height:100.00000000%;--crop-left:-0.50607083%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image17.png" alt="電池接燈泡 R，右方保留 Idc 和電流方均根列式">
+</div>
+<figcaption>等效直流｜同一電阻、同一平均功率</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="I_{\mathrm{rms}}=\sqrt{\overline{I^2}}"></span>，<span class="math" data-math="V_{\mathrm{rms}}=\sqrt{\overline{V^2}}"></span>。Q86 對，有效值就是方均根值。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>固定純電阻的平均功率為 <span class="math" data-math="\overline P=I_{\mathrm{rms}}^2R=V_{\mathrm{rms}}^2/R=V_{\mathrm{rms}}I_{\mathrm{rms}}"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>把 square／mean／root 的實際順序寫在同一行，請學生用 Q86 改述。F2 用同一個純電阻</p>
+<p>能說出「同一電阻產生等量平均功率的直流值」，並選對三條平均功率式</p>
+<p>DSE Q86（T）　用相同電阻和相同平均功率定義有效值。</p>
+<p>H03/V01 · 原 PPT p.11–12</p>
+</aside>
+</section>
+<section class="lesson" id="h03-v02" data-coordinate="H03/V02" data-reveals="2" aria-label="A2　瞬時功率與等面積">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.8–16、19</span>
+</div>
+<div class="heading">
+<h2>
+A2　瞬時功率與等面積
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h03-v00" data-jump="h03-v00">↑ 主線</a>
+<a class="chip" href="#/h03-v01" data-jump="h03-v01">定義和三式</a>
+<a class="chip selected" href="#/h03-v02" data-jump="h03-v02" aria-current="location">A2 功率台</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>比較上方電壓圖及下方功率圖。先選正弦，再切到對稱方波。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="P(t)=V(t)^2/R"></span>，每一刻都不小於零。正弦功率線在平均線上下的兩區等面積。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>方波的 <span class="math" data-math="V_{\mathrm{rms}}=V_p"></span>。同形同幅正弦在 50 或 60 Hz 時的方均根值與平均功率相同。</p>
+</div>
+<a class="chip return-to-question" href="#/h01-v00" data-jump="h01-v00" data-return-link data-restore-fragment hidden>↩ 返回原頁</a>
+</div>
+<figure class="animation" data-model="a2">
+<canvas width="760" height="406" role="img" aria-label="A2 正弦或方波的電壓和瞬時功率，以及平均線的等面積"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>A2 先看正弦的平均線兩側，再切對稱方波，最後按 220 V 60 Hz</p>
+<p>讀出正弦平均是峯值功率一半、方波 P 全程相同。懂得同壓改頻率只改週期</p>
+<p>H03/V02 · 原 PPT p.8–16、19</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h04-v00" data-coordinate="H04/V00" data-reveals="2" aria-label="3　正弦交流電的峯值與有效值">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.13–14</span>
+</div>
+<div class="heading">
+<h2>
+3　正弦交流電的峯值與有效值
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v01" data-jump="h04-v01">↓ 香港市電</a>
+</nav>
+</header>
+<div class="content stack">
+<figure class="source waveform-wide">
+<img src="media/oxford/image20.png" alt="兩圖各有正負峯值、週期與正有效值參考線">
+<figcaption>純電阻的正弦 V–t 及 I–t 圖</figcaption>
+</figure>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>正弦波 <span class="math" data-math="V_{\mathrm{rms}}=V_p/\sqrt2"></span>，<span class="math" data-math="I_{\mathrm{rms}}=I_p/\sqrt2"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>關係只適用於正弦波。對稱方波各半週的電壓絕對值相同，<span class="math" data-math="V_{\mathrm{rms}}=V_p"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>原圖對讀正弦電壓與電流。用正、負峯等高說明 <span class="math" data-math="V_{\mathrm{pp}}=2V_p"></span>，再出示 <span class="math" data-math="\sqrt 2"></span> 關係</p>
+<p>遇到對稱方波時改用平方平均定義，說出方波的峯值與有效值相等</p>
+<p>H04/V00 · 原 PPT p.13–14</p>
+</aside>
+</section>
+<section class="lesson" id="h04-v01" data-coordinate="H04/V01" data-reveals="2" aria-label="香港市電的 220 V、311 V 與 50 Hz">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.15–16</span>
+</div>
+<div class="heading">
+<h2>
+香港市電的 220 V、311 V 與 50 Hz
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h04-v00" data-jump="h04-v00">↑ 主線</a>
+<a class="chip selected" href="#/h04-v01" data-jump="h04-v01" aria-current="location">香港市電</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>從圖找出正峯值、方均根電壓參考線與一個完整週期。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>220 V 是方均根值。<span class="math" data-math="V_p=\sqrt2(220)\simeq311\,\mathrm V"></span>。<span class="math" data-math="T=0.02\,\mathrm s"></span>，所以 <span class="math" data-math="f=50\,\mathrm{Hz}"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>波形和峯值相同，改頻率只拉伸時間軸。交流電器的額定電壓、電流採方均根值，額定功率採平均值。</p>
+</div>
+<a class="chip model-jump" href="#/h03-v02" data-jump="h03-v02" data-remember-source data-motion-jump-action="a2-same60">用 A2 對比同壓 60 Hz</a>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image23.png" alt="圖上可辨 220 V 參考線、311 V 和負 311 V，以及 0.02 s">
+<figcaption>香港市電原波形</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>「把 220 V 虛線和 311 V 正峯分開讀。」請學生找完成一個週期的時間</p>
+<p>說出 220 V 方均根、峯值 311 V、50 Hz。能把器材的額定交流電壓、電流、功率對應至有效值或平均值</p>
+<p>H04/V01 · 原 PPT p.15–16</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h05-v00" data-coordinate="H05/V00" data-reveals="2" aria-label="例題 7｜焗爐的交流電計算">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.17–18</span>
+</div>
+<div class="heading">
+<h2>
+例題 7｜焗爐的交流電計算
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v01" data-jump="h05-v01">↓ 改接 120 V</a>
+</nav>
+</header>
+<div class="content stack">
+<p>焗爐額定值為 220 V、1500 W，接 220 V、50 Hz 市電。把焗爐視為固定電阻。</p>
+<div class="question-grid">
+<div class="study-panel">
+<h3>(a) 求焗爐的電阻</h3>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="R=V_{\mathrm{rms}}^2/\overline P=220^2/1500=32.2666\ldots\,\Omega\simeq32.3\,\Omega"></span>。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>(b) 求流過焗爐的峯值電流</h3>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p><span class="math" data-math="I_{\mathrm{rms}}=1500/220\simeq6.82\,\mathrm A"></span>。</p>
+<p><span class="math" data-math="I_p=\sqrt2(1500/220)\simeq9.64\,\mathrm A"></span>。</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>例題 7 已改正題名。先問 1500 W 對應哪一個電壓，再做 (a)(b)</p>
+<p>用額定 220 V 求 32.3 Ω，再找 6.82 A 方均根與 9.64 A 峯值</p>
+<p>H05/V00 · 原 PPT p.17–18</p>
+</aside>
+</section>
+<section class="lesson" id="h05-v01" data-coordinate="H05/V01" data-reveals="2" aria-label="例題 7(c)｜焗爐的交流電計算">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.19</span>
+</div>
+<div class="heading">
+<h2>
+例題 7(c)｜焗爐的交流電計算
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h05-v00" data-jump="h05-v00">↑ 主線</a>
+<a class="chip selected" href="#/h05-v01" data-jump="h05-v01" aria-current="location">改接 120 V</a>
+</nav>
+</header>
+<div class="content stack">
+<p>改接 120 V、60 Hz。保持相同電阻 <span class="math" data-math="R=484/15\,\Omega"></span>。求最大瞬時功率。</p>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p><span class="math" data-math="V_p=\sqrt2(120)\simeq169.7\,\mathrm V"></span>。120 V 運作時，<span class="math" data-math="\overline P=120^2/R\simeq446\,\mathrm W"></span>，<span class="math" data-math="P_p\simeq893\,\mathrm W"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p><span class="math" data-math="P_p=\dfrac{V_p^2}{R}=\dfrac{(\sqrt2V_{\mathrm{rms}})^2}{R}=2\overline P"></span>。</p>
+<p><span class="math" data-math="P_p\ne\sqrt2\,\overline P"></span>。220 V 的額定 1500 W 用來求電阻。</p>
+</div>
+</div>
+<a class="chip model-jump" href="#/h03-v02" data-jump="h03-v02" data-remember-source data-motion-jump-action="a2-oven120">用 A2 比較瞬時與平均功率</a>
+</div>
+</article>
+<aside class="notes">
+<p>先算 120 V 時的平均功率。F2 把括號內 <span class="math" data-math="\sqrt2"></span> 平方，A2 比對 50／60 Hz</p>
+<p>120 V 實際平均約 446 W，峯值 893 W，能指出功率係數是 2</p>
+<p>H05/V01 · 原 PPT p.19</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h06-v00" data-coordinate="H06/V00" data-reveals="2" aria-label="快測 10 Q1｜哪兩條波形會反向？">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.20</span>
+</div>
+<div class="heading">
+<h2>
+快測 10 Q1｜哪兩條波形會反向？
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">↓ Q2 是非</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">Q3 換算</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>判斷 W、X、Y、Z 各屬交流電還是直流電。零電流的一刻有否反向？</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>W 到零後仍回到正值；Z 在零和負值之間切換。兩者均屬直流。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>X 週期性跨越零線；Y 的正弧和負平段亦交替。只有 X、Y 是交流電。</p>
+</div>
+<a class="chip model-jump" href="#/h02-v02" data-jump="h02-v02" data-remember-source data-motion-jump-action="a1-square">用 A1 看另一種交流波形</a>
+</div>
+<figure class="source wide-diagram">
+<img src="media/oxford/image28.png" alt="紅色 W 不為負，綠色 X 和深藍 Y 跨零，橙色 Z 不為正">
+<figcaption>快測 10 Q1 原圖</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>顯示 image28.png，先請學生用筆指出零線。W 觸零、Z 停在零的片段要逐一問</p>
+<p>W 始終非負、Z 始終非正，X、Y 均由正到負再反向</p>
+<p>H06/V00 · 原 PPT p.20</p>
+</aside>
+</section>
+<section class="lesson" id="h06-v01" data-coordinate="H06/V01" data-reveals="2" aria-label="快測 10 Q2｜四道是非">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.21–22</span>
+</div>
+<div class="heading">
+<h2>
+快測 10 Q2｜四道是非
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">↑ 主線</a>
+<a class="chip selected" href="#/h06-v01" data-jump="h06-v01" aria-current="location">Q2 是非</a>
+<a class="chip" href="#/h06-v02" data-jump="h06-v02">Q3 換算</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid">
+<div class="study-panel">
+<h3>(a) 平均功率與 (b) 直流電</h3>
+<p>(a) 燈泡接交流電時，平均消耗功率會隨時間改變。</p>
+<p>(b) 直流電源的電動勢必然恆定不變。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>兩項皆錯。(a) 在穩定週期下會改變的是瞬時功率。(b) 同向的脈動直流可改變大小。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>(c) 峯值與 (d) 頻率</h3>
+<p>(c) 交流電的峯值電壓必然等於 <span class="math" data-math="\sqrt2V_{\mathrm{rms}}"></span>。</p>
+<p>(d) 峯值不變時，頻率增加會使方均根值增加。</p>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>兩項皆錯。(c) 對稱方波 <span class="math" data-math="V_p=V_{\mathrm{rms}}"></span>。(d) 同形同幅正弦由 50 Hz 變 60 Hz，方均根值維持。</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>四題先逐一舉手判斷，再每題收一句反例。F1 示 (a)(b)，F2 示 (c)(d)</p>
+<p>四題均錯。四個理由分別是完整週期平均、同向脈動直流、對稱方波及同幅改頻率</p>
+<p>H06/V01 · 原 PPT p.21–22</p>
+</aside>
+</section>
+<section class="lesson" id="h06-v02" data-coordinate="H06/V02" data-reveals="2" aria-label="快測 10 Q3｜兩個方均根換算">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.23</span>
+</div>
+<div class="heading">
+<h2>
+快測 10 Q3｜兩個方均根換算
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h06-v00" data-jump="h06-v00">↑ 主線</a>
+<a class="chip" href="#/h06-v01" data-jump="h06-v01">Q2 是非</a>
+<a class="chip selected" href="#/h06-v02" data-jump="h06-v02" aria-current="location">Q3 換算</a>
+</nav>
+</header>
+<div class="content stack">
+<p>兩列均為正弦交流電。用正弦波倍率完成表格。</p>
+<table class="data-table">
+<thead><tr><th scope="col">情境</th><th scope="col">方均根電流／A</th><th scope="col">峯值電流／A</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">1</th>
+<td>5</td>
+<td><span class="unfilled" data-from="0" data-through="0">？</span><span class="fragment table-answer" data-fragment-index="0">7.07</span></td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td><span class="unfilled" data-from="0" data-through="1">？</span><span class="fragment table-answer" data-fragment-index="1">1.41</span></td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>由有效值到峯值，<span class="math" data-math="5\sqrt2\simeq7.07\,\mathrm A"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>由峯值到有效值，<span class="math" data-math="2/\sqrt2\simeq1.41\,\mathrm A"></span>。</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>「先圈住已知的一欄，決定乘還是除 <span class="math" data-math="\sqrt2"></span>。」用兩行換算</p>
+<p>從 5 A 有效值到 7.07 A 峯值，2 A 峯值到 1.41 A 有效值</p>
+<p>H06/V02 · 原 PPT p.23</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h07-v00" data-coordinate="H07/V00" data-reveals="2" aria-label="簡易練習 5｜由市電圖讀取電壓">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.24–27</span>
+</div>
+<div class="heading">
+<h2>
+簡易練習 5｜由市電圖讀取電壓
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v01" data-jump="h07-v01">↓ Q2 電流功率</a>
+<a class="chip" href="#/h07-v02" data-jump="h07-v02">Q3 綜合</a>
+<a class="chip" href="#/h07-v03" data-jump="h07-v03">Q4–Q5</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>Q1　交流電和直流電的主要分別是甚麼？</p>
+<p>Q2　800 Ω 燈泡接市電。由圖求 (a) 頻率、(b) 方均根電壓、(c) 峯至峯電壓。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>Q1 交流電週期性改變方向；直流維持同一方向。Q2(a) 由兩個同向過零點讀 <span class="math" data-math="T=0.02\,\mathrm s"></span>，<span class="math" data-math="f=50\,\mathrm{Hz}"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(b) <span class="math" data-math="V_{\mathrm{rms}}=311/\sqrt2\simeq220\,\mathrm V"></span>。(c) <span class="math" data-math="V_{\mathrm{pp}}=2(311)=622\,\mathrm V"></span>。</p>
+</div>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image33.png" alt="圖上正負峯值各為 311 V，標出 0.01 至 0.04 秒">
+<figcaption>800 Ω 燈泡接市電</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>Q1 短答後用 D 畫線標 p.25 原圖的兩個同向過零點，指出正負極值</p>
+<p>把 0.02 s 與半週 0.01 s 分開，算 50 Hz、220 V 及 622 V</p>
+<p>H07/V00 · 原 PPT p.24–27</p>
+</aside>
+</section>
+<section class="lesson" id="h07-v01" data-coordinate="H07/V01" data-reveals="2" aria-label="練習 5 Q2(d)–(g)｜電流與功率">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.28–31</span>
+</div>
+<div class="heading">
+<h2>
+練習 5 Q2(d)–(g)｜電流與功率
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v00" data-jump="h07-v00">↑ 主線</a>
+<a class="chip selected" href="#/h07-v01" data-jump="h07-v01" aria-current="location">Q2 電流功率</a>
+<a class="chip" href="#/h07-v02" data-jump="h07-v02">Q3 綜合</a>
+<a class="chip" href="#/h07-v03" data-jump="h07-v03">Q4–Q5</a>
+</nav>
+</header>
+<div class="content two-col worked-page">
+<div class="lesson-copy">
+<p>沿用 800 Ω 燈泡和原圖，求 (d) 峯值電流、(e) 峯至峯電流、(f) 平均功率及 (g) 峯值功率。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(d) <span class="math" data-math="311/800=0.38875\,\mathrm A\simeq0.389\,\mathrm A"></span>。</p>
+<p>(e) <span class="math" data-math="622/800=0.7775\,\mathrm A\simeq0.778\,\mathrm A"></span>。末步才進位。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(f) <span class="math" data-math="\overline P=220^2/800=60.5\,\mathrm W"></span>。</p>
+<p>(g) <span class="math" data-math="P_p=311^2/800\simeq121\,\mathrm W"></span>。</p>
+</div>
+</div>
+<figure class="source main-diagram">
+<img src="media/oxford/image33.png" alt="保留 311 V、負 311 V、各時間刻度及軸標">
+<figcaption>沿用同一 V–t 圖</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>(d)(e) 以峯值電壓及峯至峯電壓各除 R，(f)(g) 分別用方均根及峯值代功率式</p>
+<p>得 0.389 A、0.778 A、60.5 W、121 W。應能說出最後兩個量哪個是平均</p>
+<p>H07/V01 · 原 PPT p.28–31</p>
+</aside>
+</section>
+<section class="lesson" id="h07-v02" data-coordinate="H07/V02" data-reveals="2" aria-label="練習 5 Q3｜用同一組電功率關係">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.32–38</span>
+</div>
+<div class="heading">
+<h2>
+練習 5 Q3｜用同一組電功率關係
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v00" data-jump="h07-v00">↑ 主線</a>
+<a class="chip" href="#/h07-v01" data-jump="h07-v01">Q2 電流功率</a>
+<a class="chip selected" href="#/h07-v02" data-jump="h07-v02" aria-current="location">Q3 綜合</a>
+<a class="chip" href="#/h07-v03" data-jump="h07-v03">Q4–Q5</a>
+</nav>
+</header>
+<div class="content stack compact-stack dense">
+<p>各小題均用正弦交流電源及固定電阻的電燈。先把已知量分為峯值或方均根值。</p>
+<div class="question-grid">
+<div class="lesson-copy">
+<table class="data-table small-table">
+<thead><tr><th scope="col">小題</th><th scope="col">已知</th><th scope="col">待求</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">(a)</th>
+<td><span class="math" data-math="I_p=15\,\mathrm A"></span></td>
+<td><span class="math" data-math="I_{\mathrm{rms}}"></span></td>
+</tr>
+<tr>
+<th scope="row">(b)</th>
+<td><span class="math" data-math="V_{\mathrm{rms}}=110\,\mathrm V"></span></td>
+<td><span class="math" data-math="V_p"></span></td>
+</tr>
+<tr>
+<th scope="row">(c)</th>
+<td>220 V 方均根、100 W 平均</td>
+<td><span class="math" data-math="I_{\mathrm{rms}},R"></span></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="15/\sqrt2\simeq10.6\,\mathrm A"></span>。(b) <span class="math" data-math="110\sqrt2\simeq156\,\mathrm V"></span>。</p>
+<p>(c) <span class="math" data-math="100/220\simeq0.455\,\mathrm A"></span>，<span class="math" data-math="220^2/100=484\,\Omega"></span>。</p>
+</div>
+</div>
+<div class="lesson-copy">
+<table class="data-table small-table">
+<thead><tr><th scope="col">小題</th><th scope="col">已知</th><th scope="col">待求</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">(d)</th>
+<td><span class="math" data-math="V_p=340\,\mathrm V"></span>、<span class="math" data-math="I_{\mathrm{rms}}=5\,\mathrm A"></span></td>
+<td><span class="math" data-math="R,\overline P"></span></td>
+</tr>
+<tr>
+<th scope="row">(e)</th>
+<td><span class="math" data-math="\overline P=80\,\mathrm W"></span>、<span class="math" data-math="R=5\,\Omega"></span></td>
+<td><span class="math" data-math="V_p,I_p,V_{\mathrm{rms}},I_{\mathrm{rms}}"></span></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>(d) <span class="math" data-math="R\simeq48.1\,\Omega"></span>，<span class="math" data-math="5(340)/\sqrt2\simeq1.20\,\mathrm{kW}"></span>。</p>
+<p>(e) 有效值 20 V、4 A，峯值 28.3 V、5.66 A。</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>左欄先做 (a)–(c)，右欄先把 (d) 的 340 V 換為有效值，(e) 由 80 W、5 Ω 找有效值</p>
+<p>在 (d) 保留精確值至末步得 1.20 kW，(e) 得 20 V、4 A、28.3 V、5.66 A</p>
+<p>H07/V02 · 原 PPT p.32–38</p>
+</aside>
+</section>
+<section class="lesson" id="h07-v03" data-coordinate="H07/V03" data-reveals="2" aria-label="練習 5 Q4–Q5｜額定與峯值功率">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.39–42</span>
+</div>
+<div class="heading">
+<h2>
+練習 5 Q4–Q5｜額定與峯值功率
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h07-v00" data-jump="h07-v00">↑ 主線</a>
+<a class="chip" href="#/h07-v01" data-jump="h07-v01">Q2 電流功率</a>
+<a class="chip" href="#/h07-v02" data-jump="h07-v02">Q3 綜合</a>
+<a class="chip selected" href="#/h07-v03" data-jump="h07-v03" aria-current="location">Q4–Q5</a>
+</nav>
+</header>
+<div class="content stack">
+<div class="question-grid">
+<div class="study-panel">
+<h3>Q4　220 V、100 W 電燈</h3>
+<p>電燈接 220 V、50 Hz 市電。求 (a) 方均根電流、(b) 峯值電流、(c) 10 分鐘的電能。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>(a) <span class="math" data-math="100/220\simeq0.455\,\mathrm A"></span>。</p>
+<p>(b) <span class="math" data-math="\sqrt2(100/220)\simeq0.643\,\mathrm A"></span>。</p>
+<p>(c) <span class="math" data-math="100(600)=60000\,\mathrm J"></span>。</p>
+</div>
+</div>
+<div class="study-panel">
+<h3>Q5　國家 A 的電熨斗</h3>
+<p>電阻 12.1 Ω，最大瞬時功率 2000 W。求市電的方均根電壓。</p>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p><span class="math" data-math="P_p=2V_{\mathrm{rms}}^2/R"></span>。<span class="math" data-math="V_{\mathrm{rms}}=\sqrt{2000(12.1)/2}=110\,\mathrm V"></span>。</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>Q4 從額定功率到兩種電流、再用 600 s。Q5 先讓學生標出 2000 W 的類型</p>
+<p>(b) 寫 <span class="math" data-math="\sqrt2(100/220)"></span> 後才進位。Q5 由峯值功率算出 110 V</p>
+<p>H07/V03 · 原 PPT p.39–42</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h08-v00" data-coordinate="H08/V00" data-reveals="2" aria-label="實驗 4a｜方均根值與峯值">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.43–45</span>
+</div>
+<div class="heading">
+<h2>
+實驗 4a｜方均根值與峯值
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v01" data-jump="h08-v01">↓ 原稿隱藏頁</a>
+<a class="chip" href="#/h08-v02" data-jump="h08-v02">A3 示波器</a>
+</nav>
+</header>
+<div class="content two-col worked-page dense">
+<div class="lesson-copy">
+<p>驗證正弦交流電方均根值與峯值的關係。</p>
+<p>① 把光線箱經焦耳計接到 12 V 正弦交流電源。</p>
+<p>② 用 CRO 量光線箱兩端的峯至峯電壓。</p>
+<div class="reveal-note bad heat-warning">
+<img src="media/oxford/image34.jpeg" alt="紅三角高溫警示">
+<p>切勿觸碰高溫光線箱燈泡。</p>
+</div>
+<a class="chip model-jump" href="#/h08-v02" data-jump="h08-v02" data-remember-source data-motion-jump-action="a3-lab" data-source-film="44">開啟 A3 實驗 4a</a>
+<div class="skill-entry">
+<img src="media/oxford/image52.png" alt="原技巧分析點按標記">
+<a class="chip skill-jump" href="#/h08-v01" data-jump="h08-v01" data-remember-source data-source-skill="45">技巧分析｜示波器的 Y 增益與時基</a>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>③ 量度 5 分鐘消耗的電能。④ 關閉供電後立即用萬用錶量度光線箱的電阻。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>比較 <span class="math" data-math="V_{\mathrm{pp}}/(2\sqrt2)"></span> 及 <span class="math" data-math="\sqrt{(E/300)R}"></span>。燈絲冷卻令量得的冷阻較低，延遲會使後者偏低。</p>
+</div>
+</div>
+<figure class="source experiment-photo">
+<img src="media/oxford/image46.png" alt="原實驗四器材與標籤完整，示波器跨光線箱">
+<figcaption>電源、焦耳計、光線箱及 CRO</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>先指實拍四器材及高溫警示。照原步驟說出接線、CRO、焦耳計與斷電量阻，點入技巧頁</p>
+<p>能分辨 CRO 讀電壓和焦耳計讀電能。能說出立即量阻是為了接近工作熱阻</p>
+<p>H08/V00 · 原 PPT p.43–45</p>
+</aside>
+</section>
+<section class="lesson" id="h08-v01" data-coordinate="H08/V01" data-reveals="2" aria-label="技巧分析｜示波器的 Y 增益與時基">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span class="hidden-flag">Bk4 · 4.3　原 PPT p.46–48（隱藏頁）</span>
+</div>
+<div class="heading">
+<h2>
+技巧分析｜示波器的 Y 增益與時基
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">↑ 主線</a>
+<a class="chip selected" href="#/h08-v01" data-jump="h08-v01" aria-current="location">原稿隱藏頁</a>
+<a class="chip" href="#/h08-v02" data-jump="h08-v02">A3 示波器</a>
+</nav>
+</header>
+<div class="content stack compact-stack dense">
+<p>畫面中每一格代表的量，取決於對應的旋鈕設定。</p>
+<div class="question-grid">
+<figure class="source control-photo">
+<img src="media/oxford/image53.png" alt="示波器橙框與導線指向 VOLTS/DIV 旋鈕">
+<figcaption>VOLTS/DIV｜Y 增益</figcaption>
+</figure>
+<figure class="source control-photo">
+<img src="media/oxford/image54.png" alt="示波器橙框與導線指向 SWEEP TIME/DIV 旋鈕">
+<figcaption>SWEEP TIME/DIV｜時基</figcaption>
+</figure>
+</div>
+<div class="question-grid">
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>縱向讀正負峯相距 <span class="math" data-math="N_y"></span> 格，乘 Y 增益（V/div）得 <span class="math" data-math="V_{\mathrm{pp}}"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>橫向讀同相位點相距 <span class="math" data-math="N_x"></span> 格，乘時基得 T。T 以 ms 表示時，<span class="math" data-math="f=1000/T_{\mathrm{ms}}"></span>。</p>
+</div>
+</div>
+<nav class="cross-links" aria-label="技巧分析捷徑">
+<a class="chip return-to-question" href="#/h01-v00" data-jump="h01-v00" data-return-link data-restore-fragment hidden>↩ 返回原頁</a>
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">實驗 4a</a>
+<a class="chip model-jump" href="#/h08-v02" data-jump="h08-v02" data-remember-source data-motion-jump-action="a3-lab">用 A3 量格</a>
+</nav>
+</div>
+</article>
+<aside class="notes">
+<p>當頁頁眉保留「原 PPT p.46–48（隱藏頁）」。先指 VOLTS/DIV，再指 SWEEP TIME/DIV</p>
+<p>縱向乘 V/div，橫向乘 ms/div，再用 <span class="math" data-math="1000/T_{\mathrm{ms}}"></span> 求 Hz。可從此跳 A3 或返回實驗頁</p>
+<p>H08/V01 · 原 PPT p.46–48（隱藏頁）</p>
+</aside>
+</section>
+<section class="lesson" id="h08-v02" data-coordinate="H08/V02" data-reveals="2" aria-label="A3　示波器與實驗 4a">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.44–48</span>
+</div>
+<div class="heading">
+<h2>
+A3　示波器與實驗 4a
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h08-v00" data-jump="h08-v00">↑ 主線</a>
+<a class="chip" href="#/h08-v01" data-jump="h08-v01">原稿隱藏頁</a>
+<a class="chip selected" href="#/h08-v02" data-jump="h08-v02" aria-current="location">A3 示波器</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>先讀螢光幕兩軸。實驗量阻前須先斷電，切勿觸碰高溫燈泡。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>縱格乘 V/div 得 <span class="math" data-math="V_{\mathrm{pp}}"></span>。橫格乘 ms/div 得 T，再換算 f。超出螢光幕時，調大對應量程。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>同樣的五分鐘電能，延遲量阻令 R 變低，<span class="math" data-math="\sqrt{\overline P R}"></span> 推算的方均根電壓隨之偏低。</p>
+</div>
+<a class="chip return-to-question" href="#/h01-v00" data-jump="h01-v00" data-return-link data-restore-fragment hidden>↩ 返回原頁</a>
+</div>
+<figure class="animation" data-model="a3">
+<canvas width="760" height="406" role="img" aria-label="A3 十橫格八縱格的示波器，以及電能和熱阻法讀數"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>A3 取 12 V、50 Hz，先定格量格，再切冷阻。只變 Y 增益或時基時，另一量的讀值保持</p>
+<p>初態約 6.79 縱格及 4 橫格，得約 12 V 和 50 Hz。能說明同 E 下用冷阻使電壓低估</p>
+<p>H08/V02 · 原 PPT p.44–48</p>
+</aside>
+</section>
+</section>
+<section>
+<section class="lesson" id="h09-v00" data-coordinate="H09/V00" data-reveals="2" aria-label="DSE 訓練 3(a)｜直流 P 與交流 2P">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.49–50</span>
+</div>
+<div class="heading">
+<h2>
+DSE 訓練 3(a)｜直流 P 與交流 2P
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h09-v01" data-jump="h09-v01">↓ DSE 3(b)(c)</a>
+<a class="chip" href="#/h09-v02" data-jump="h09-v02">A4 與離堂題</a>
+</nav>
+</header>
+<div class="content two-col worked-page filament-page">
+<div class="lesson-copy">
+<p>同一鎢絲燈泡的電阻恆定。直流電壓為 <span class="math" data-math="V_1"></span> 時功率為 <span class="math" data-math="P"></span>，正弦交流方均根值為 <span class="math" data-math="V_2"></span> 時平均功率為 <span class="math" data-math="2P"></span>。求 <span class="math" data-math="V_2"></span> 與 <span class="math" data-math="V_1"></span> 的關係。</p>
+<a class="chip model-jump" href="#/h09-v02" data-jump="h09-v02" data-remember-source data-motion-jump-action="a4-a" data-source-film="49">開啟 A4 直流與交流對照</a>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>直流 <span class="math" data-math="P=V_1^2/R"></span>。交流 <span class="math" data-math="2P=V_2^2/R"></span>。</p>
+</div>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>消去同一個 <span class="math" data-math="R"></span>，<span class="math" data-math="V_2^2=2V_1^2"></span>，所以 <span class="math" data-math="V_2=\sqrt2 V_1"></span>。</p>
+</div>
+</div>
+<figure class="source original-crop">
+<div class="crop-window" data-crop="p49-filament" style="--crop-aspect:756.48781000 / 583.00000000;--crop-width:106.94157782%;--crop-height:100.00000000%;--crop-left:-6.94157782%;--crop-top:-0.00000000%;">
+<img class="crop-original" src="media/oxford/image55.png" alt="保留原裁幅內的發亮燈絲、燈座和連線">
+</div>
+<figcaption>發亮的鎢絲燈泡</figcaption>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>DSE (a) 先讓學生圈「同一 R」和「2P」，再列兩式。可用 A4 的等功對照後跳回原題揭示</p>
+<p>比較功率得到平方比 2，<span class="math" data-math="V_2=\sqrt2 V_1"></span>。原燈泡圖保留位置及連接</p>
+<p>H09/V00 · 原 PPT p.49–50</p>
+</aside>
+</section>
+<section class="lesson" id="h09-v01" data-coordinate="H09/V01" data-reveals="2" aria-label="DSE 訓練 3(b)(c)｜變頻與變阻">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.51–54</span>
+</div>
+<div class="heading">
+<h2>
+DSE 訓練 3(b)(c)｜變頻與變阻
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h09-v00" data-jump="h09-v00">↑ 主線</a>
+<a class="chip selected" href="#/h09-v01" data-jump="h09-v01" aria-current="location">DSE 3(b)(c)</a>
+<a class="chip" href="#/h09-v02" data-jump="h09-v02">A4 與離堂題</a>
+</nav>
+</header>
+<div class="content stack compact-stack dense">
+<div class="question-grid">
+<div class="study-panel">
+<h3>(b) 峯值加倍及頻率減半</h3>
+<p>求新的方均根電壓 <span class="math" data-math="V_3"></span>，以 <span class="math" data-math="V_2"></span> 表示。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>正弦波 <span class="math" data-math="V_{\mathrm{rms}}=V_p/\sqrt2"></span>，所以 <span class="math" data-math="V_3=2V_2"></span>。頻率減半使週期變為兩倍。</p>
+</div>
+<a class="chip model-jump" href="#/h09-v02" data-jump="h09-v02" data-remember-source data-motion-jump-action="a4-b">在 A4 比較變頻與峯值</a>
+</div>
+<div class="study-panel">
+<h3>(c) 改用較高電阻的燈泡</h3>
+<p>電源的輸出電壓不變。換燈後消耗的平均功率如何變化？</p>
+<div class="fragment reveal-note y" data-fragment-index="1">
+<p>由 <span class="math" data-math="\overline P=V_{\mathrm{rms}}^2/R"></span>，在輸出電壓固定時，R 增大，平均功率減少。</p>
+</div>
+<a class="chip model-jump" href="#/h09-v02" data-jump="h09-v02" data-remember-source data-motion-jump-action="a4-c">在 A4 改用較高電阻</a>
+</div>
+</div>
+<div class="fragment reveal-note good" data-fragment-index="1">
+<p>覆檢　Q77 對：負半週可由中線流向活線。Q85 錯：大小變化也可屬直流。Q86 對：有效值是方均根值。</p>
+</div>
+</div>
+</article>
+<aside class="notes">
+<p>(b) 先讀振幅倍率、再看時間軸。(c) 讓學生把「減少」補成完整兩步</p>
+<p><span class="math" data-math="V_3=2V_2"></span> 且週期加倍。固定有效值時，<span class="math" data-math="R"></span> 增大使平均功率減少。Q77／85／86 為 T／F／T</p>
+<p>H09/V01 · 原 PPT p.51–54</p>
+</aside>
+</section>
+<section class="lesson" id="h09-v02" data-coordinate="H09/V02" data-reveals="2" aria-label="A4　直流與交流燈泡對照">
+<article class="sheet">
+<header class="slide-header">
+<div class="meta">
+<span>Bk4 · 4.3　原 PPT p.49–54</span>
+</div>
+<div class="heading">
+<h2>
+A4　直流與交流燈泡對照
+</h2>
+</div>
+<nav class="capsules" aria-label="本欄快速跳轉">
+<a class="chip" href="#/h09-v00" data-jump="h09-v00">↑ 主線</a>
+<a class="chip" href="#/h09-v01" data-jump="h09-v01">DSE 3(b)(c)</a>
+<a class="chip selected" href="#/h09-v02" data-jump="h09-v02" aria-current="location">A4 與離堂題</a>
+</nav>
+</header>
+<div class="content two-col demonstration">
+<div class="lesson-copy">
+<p>先比較等功及 2P，再看 (b) 改峯值與 (c) 改電阻。</p>
+<div class="fragment reveal-note good" data-fragment-index="0">
+<p>固定電阻時，功率隨方均根電壓的平方改變。固定方均根電壓時，電阻愈大，功率愈小。</p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<div class="study-panel exit-card">
+<h3>離堂檢查</h3>
+<p>甲　大小週期起伏，方向維持。哪類電流？</p>
+<p>乙　峯至峯 6 格、週期 4 格，兩軸為 5 V/div、5 ms/div。求有效值與頻率。</p>
+<p>丙　正弦同幅，先由 50 改到 60 Hz，再把 R 加倍。兩次平均功率如何變？</p>
+<p class="end-mark">- 完 -</p>
+</div>
+</div>
+<a class="chip return-to-question" href="#/h01-v00" data-jump="h01-v00" data-return-link data-restore-fragment hidden>↩ 返回原頁</a>
+</div>
+<figure class="animation" data-model="a4">
+<canvas width="760" height="406" role="img" aria-label="A4 直流與正弦交流的燈泡、功率比及三個 DSE 情境"></canvas>
+<div class="motion-controls" aria-label="動畫操作"></div>
+</figure>
+</div>
+</article>
+<aside class="notes">
+<p>A4 依序到 (a)(b)(c)，停在一頁讓學生先解釋數字。F2 啟動 T 寫離堂題</p>
+<p>指出 (b) 交流功率為 (a) 的四倍，(c) 的分母增而功率減。收離堂題後顯示原「- 完 -」</p>
+<p>離堂答案　甲為脈動直流。乙 10.6 V、50 Hz。丙先保持，換成兩倍電阻時減半。</p>
+<p>H09/V02 · 原 PPT p.49–54</p>
+</aside>
+</section>
+</section>
+  </div></div>
+  <canvas id="ink-layer" hidden aria-label="螢幕畫筆標註"></canvas>
+  <div class="class-tools" aria-label="投影片及課堂工具">
+    <div id="pen-tools" class="tool-menu" hidden>
+      <button type="button" data-pen="#a0392e" aria-pressed="true">紅筆</button>
+      <button type="button" data-pen="#175e7a" aria-pressed="false">藍筆</button>
+      <button type="button" id="clear-ink">清除</button>
+    </div>
+    <div id="timer-tools" class="tool-menu" hidden>
+      <button type="button" data-minutes="2">2 分鐘</button>
+      <button type="button" data-minutes="3">3 分鐘</button>
+      <button type="button" data-minutes="5">5 分鐘</button>
+      <button type="button" id="stop-timer">停止</button>
+    </div>
+    <output id="timer" aria-label="剩餘時間" hidden></output>
+    <span id="place" aria-label="目前位置"></span>
+    <button type="button" id="draw-toggle" aria-label="畫筆 (D)" title="畫筆 (D)" aria-pressed="false">D</button>
+    <button type="button" id="time-toggle" aria-label="倒數計時 (T)" title="倒數計時 (T)" aria-expanded="false">T</button>
+    <button type="button" id="notes-toggle" aria-label="講者備註 (S)" title="講者備註 (S)">S</button>
+    <button type="button" data-nav="previous" aria-label="上一個步驟">←</button>
+    <button type="button" data-nav="up" aria-label="上一張垂直頁">↑</button>
+    <button type="button" data-nav="down" aria-label="進入垂直延伸">↓</button>
+    <button type="button" data-nav="next" aria-label="下一個步驟">→</button>
+  </div>
+  <dialog id="notes-fallback" aria-labelledby="notes-fallback-title"><h2 id="notes-fallback-title">講者備註</h2><div id="notes-fallback-body"></div><form method="dialog"><button>關閉</button></form></dialog>
+  <script src="vendor/reveal/dist/reveal.js"></script>
+  <script src="vendor/reveal/plugin/notes/notes.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="animations.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>
