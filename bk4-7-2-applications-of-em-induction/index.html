@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Bk4 7.2 電磁感應的應用</title>
+  <link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../home/catalog-return.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="catalog-return catalog-return--deck" href="../index.html#lessons" aria-label="返回教材目錄" title="返回教材目錄">↩</a>
+  <div class="reveal"><div class="slides">
+<section>
+<section id="h01-v00" data-coordinate="H01/V00" data-reveals="1" aria-label="7.2 電磁感應的應用" class="cover">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.1–3</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00" aria-current="location">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h1>7.2 電磁感應的應用</h1></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h01-v01" data-jump="h01-v01">↓ 簡單直流發電機的結構</a></nav>
+    </header>
+    <div class="content two-col cover-layout" ><div class="stack " ><p class="prompt" >踩踏單車時，甚麼能量使燈泡亮起？</p>
+<nav class="cover-choices" aria-label="學習地圖"><a class="chip " href="#/h01-v01" data-jump="h01-v01">1 發電機</a>
+<a class="chip " href="#/h07-v00" data-jump="h07-v00">2 渦電流</a>
+<a class="chip " href="#/h06-v00" data-jump="h06-v00">日常應用</a>
+<a class="chip " href="#/h03-v02" data-jump="h03-v02">快測 4</a>
+<a class="chip " href="#/h05-v01" data-jump="h05-v01">快測 5</a>
+<a class="chip " href="#/h09-v00" data-jump="h09-v00">快測 6</a>
+<a class="chip " href="#/h05-v02" data-jump="h05-v02">簡易練習 1</a>
+<a class="chip " href="#/h09-v01" data-jump="h09-v01">簡易練習 2</a>
+<a class="chip " href="#/h11-v00" data-jump="h11-v00">結構題</a>
+<a class="chip " href="#/h12-v01" data-jump="h12-v01">DSE 訓練 2</a></nav>
+<nav class="cover-choices" aria-label="互動實驗室"><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01">A1 發電機</a>
+<a class="chip model-link" href="#/h04-v02" data-jump="h04-v02">A2 峰值與週期</a>
+<a class="chip model-link" href="#/h07-v02" data-jump="h07-v02">A3 跳環與加熱</a>
+<a class="chip model-link" href="#/h12-v00" data-jump="h12-v00">A4 阻尼與移動</a></nav>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >輪胎側置或輪轂內置的發電機，均把機械能轉換為電能。</p></div></div>
+<div class="stack " ><figure class="source" style="--art-h:320px;--art-pad:8px"><img class="" src="media/oxford/image6.jpeg" alt="左為輪胎側置發電機，右為內置於輪轂的發電機" >
+<figcaption>兩種單車發電機</figcaption></figure>
+<img class="cover-oxford" src="media/oxford/image1.jpeg" alt="Oxford University Press" ></div></div>
+  </article>
+  <aside class="notes"><p>指出照片上的兩種單車發電機。踩單車時誰做功？</p><p>指出側置和輪轂內置兩款，說明機械能轉成電能。</p><p>H01/V00 · 原 PPT p.1–3</p></aside>
+</section>
+<section id="h01-v01" data-coordinate="H01/V01" data-reveals="2" aria-label="簡單直流發電機的結構" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.4–6</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00" aria-current="location">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>簡單直流發電機的結構</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h01-v00" data-jump="h01-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-dc-zero" data-source-entry="4-upper">模擬 ①｜直流水平位</a><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-dc-vertical" data-source-entry="4-lower">模擬 ②｜直流垂直位</a><a class="chip " href="#/h01-v02" data-jump="h01-v02">↓ 直流發電機三個位置</a></nav>
+    </header>
+    <div class="content two-col" ><div class="stack " ><p class="prompt" >用外力帶動線圈。在閉合電路中，燈泡如何接收能量？</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >線圈兩端各接換向器一半。碳電刷保持與換向器接觸，並連接外電路。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >線圈轉動時切割磁力線，產生感生電動勢。簡單直流電動機的裝置亦可用作發電機。</p></div></div>
+<div class="equal-col" ><figure class="source" style="--art-h:255px;--art-pad:8px"><img class="" src="media/oxford/image8.png" alt="簡單直流發電機整套裝置" >
+<figcaption>手轉線圈裝置</figcaption></figure>
+<figure class="source" style="--art-h:255px;--art-pad:8px"><img class="" src="media/oxford/image9.png" alt="N、S、線圈、換向器、碳電刷與燈泡" >
+<figcaption>結構及閉合通路</figcaption></figure></div></div>
+  </article>
+  <aside class="notes"><p>在 N/S 中描出線圈供電至燈泡的路徑。</p><p>線圈末端各接換向器一半，碳電刷接 P/Q。如果混淆電動機，說出哪一端提供能量。</p><p>H01/V01 · 原 PPT p.4–6</p></aside>
+</section>
+<section id="h01-v02" data-coordinate="H01/V02" data-reveals="2" aria-label="直流發電機三個位置" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.7–9</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00" aria-current="location">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>直流發電機三個位置</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h01-v00" data-jump="h01-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-dc-zero">用 A1 定格</a></nav>
+    </header>
+    <div class="content three-col" ><div class="study-panel " ><h3>① 線圈平面與磁場平行</h3>
+<figure class="source" style="--art-h:188px;--art-pad:8px"><img class="" src="media/oxford/image10.png" alt="線圈平面與磁場平行" >
+</figure>
+<div class="fragment " data-fragment-index="0"><figure class="source" style="--art-h:119px;--art-pad:8px"><img class="" src="media/oxford/image11.png" alt="原稿線圈端視及電流指示" >
+</figure></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >WX 上移、YZ 下移。圈內 W→X、Y→Z，外路 Q→P。</p></div></div>
+<div class="study-panel " ><h3>② 繼續沿同方向轉動</h3>
+<figure class="source" style="--art-h:188px;--art-pad:8px"><img class="" src="media/oxford/image12.png" alt="繼續沿同方向轉動" >
+</figure>
+<div class="fragment " data-fragment-index="0"><figure class="source" style="--art-h:119px;--art-pad:8px"><img class="" src="media/oxford/image13.png" alt="原稿線圈端視及電流指示" >
+</figure></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >傾斜時仍有切割分量。外路仍為 Q→P。</p></div></div>
+<div class="study-panel " ><h3>③ 轉過垂直位置以後</h3>
+<figure class="source" style="--art-h:188px;--art-pad:8px"><img class="" src="media/oxford/image14.png" alt="轉過垂直位置以後" >
+</figure>
+<div class="fragment " data-fragment-index="1"><figure class="source" style="--art-h:119px;--art-pad:8px"><img class="" src="media/oxford/image15.png" alt="原稿線圈端視及電流指示" >
+</figure></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >WX 下移、YZ 上移。圈內反向，換向後外路仍為 Q→P。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>看 WXYZ 三定格，先標 WX、YZ 速度，再標圈內、外路。</p><p>①②外路 Q→P，③圈內掉轉而外路仍 Q→P。示範用手指沿碳電刷追電路。</p><p>H01/V02 · 原 PPT p.7–9</p></aside>
+</section>
+</section>
+<section>
+<section id="h02-v00" data-coordinate="H02/V00" data-reveals="2" aria-label="直流外路電流與轉動周數" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.10–11</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00" aria-current="location">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>直流外路電流與轉動周數</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-dc-zero">對讀圈內與外路</a><a class="chip " href="#/h02-v01" data-jump="h02-v01">↓ 直流、交流與負載</a></nav>
+    </header>
+    <div class="content two-col" ><div class="stack " ><p class="prompt" >線圈勻速轉動一周，外路有多少次電流峰值？</p>
+<p class="" >比較 WX、YZ 在不同位置切割磁力線的快慢。</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >線圈平面平行於磁場時，兩長邊的垂直切割分量最大。線圈平面垂直於磁場時，電流為零。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" ><span class="math" data-math="f_{\text{外}}=2f_{\text{轉}}"></span>。換向器每半轉換接一次，線圈內的電流反向，外路仍為同向脈動。</p></div></div>
+<div class="stack " ><div class="stage" data-from="0" data-through="0"><figure class="source" style="--art-h:342px;--art-pad:8px"><img class="" src="media/oxford/image14.png" alt="WX 和 YZ 導線正在磁場內轉動" >
+<figcaption>原 PPT p.10｜切割率隨線圈位置改變</figcaption></figure></div>
+<div class="stage fragment" data-from="1" data-through="2" data-fragment-index="0" hidden><figure class="diagram-card diagram-view" style="--view-width:680px"><div class="assembly-window" data-overlay="11" style="--view-aspect:7606789.00000 / 4110071.00000"><img class="source-layer" src="media/oxford/image16.png" alt="一個轉動周期內外電路電流兩個同向脈動及線圈端視圖" data-layer="image16.png" style="--left:0.00000000%;--top:0.00000000%;--width:100.00000000%;--height:79.72983922%">
+<img class="source-layer multiply fragment" src="media/oxford/image17.png" alt="原圖左下補充的端視圖和文字標籤" data-layer="image17.png" style="--left:11.65744179%;--top:74.77620216%;--width:39.50707716%;--height:25.22379784%" data-fragment-index="0"></div>
+<figcaption>每轉兩個同向脈動</figcaption></figure></div></div></div>
+  </article>
+  <aside class="notes"><p>端視圖哪兩格過零？一轉有幾個外路峰？</p><p>垂直位零、水平位兩峰，同向。用 F1/F2 沿曲線逐段對應端視。</p><p>H02/V00 · 原 PPT p.10–11</p></aside>
+</section>
+<section id="h02-v01" data-coordinate="H02/V01" data-reveals="2" aria-label="A1｜直流、交流與負載" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.3–21</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00" aria-current="location">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>A1｜直流、交流與負載</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h02-v00" data-jump="h02-v00">↑ 本欄首張</a><a class="chip model-link" href="#" data-jump="" data-return-link="" data-restore-fragment="" hidden></a><a class="chip " href="#/h02-v02" data-jump="h02-v02">↓ 簡單交流發電機的結構</a></nav>
+    </header>
+    <div class="content two-col demonstration" ><div class="stack lab-intro" ><p class="" >在同一角度切換換向器／匯電環。比較圈內、外路兩條波形，然後接上燈泡。</p>
+<p class="formula" ><span class="math" data-math="\varepsilon_{\text{峰}}=NBA\omega"></span></p>
+</div>
+<figure class="animation" data-model="a1"><div class="scope-visual" ><div class="scope-frame" ><canvas id="a1-canvas" width="760" height="406" role="img" aria-label="A1｜直流、交流與負載"></canvas>
+<output class="scope-status" aria-live="off" data-model-readout=""></output></div>
+<div class="stage fragment" data-from="1" data-through="1" data-fragment-index="0" hidden><div class="reveal-note good" ><p class="" >直流外路每轉兩個同向脈動。交流外路每轉一週期，含正負半週。</p></div></div><div class="stage fragment" data-from="2" data-through="2" data-fragment-index="1" hidden><div class="reveal-note good" ><p class="" >閉路時外力克服抗衡磁力矩。零摩擦模型中，機械輸入等於燈泡與線圈的總電功率。</p></div></div></div>
+<div class="motion-controls" aria-label="實驗室控件"></div></figure></div>
+  </article>
+  <aside class="notes"><p>A1 180° 轉接 AC 時外路如何？何時需要額外轉矩？</p><p>DC Q→P、AC P→Q。閉路有抗衡力矩和燈泡功率。開路有電動勢、零電流。做 Q83–85。</p><p>H02/V01 · 原 PPT p.3–21</p></aside>
+</section>
+<section id="h02-v02" data-coordinate="H02/V02" data-reveals="1" aria-label="簡單交流發電機的結構" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.12</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00" aria-current="location">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>簡單交流發電機的結構</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h02-v00" data-jump="h02-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-ac-zero" data-source-entry="12">模擬｜交流發電機</a></nav>
+    </header>
+    <div class="content two-col" ><div class="stack " ><p class="prompt" >把換向器換成一對匯電環，外電路的方向會怎樣？</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >線圈每個末端分別接一個匯電環。兩環經碳電刷接入外電路，轉動時接線的相對關係保持。</p></div></div>
+<figure class="source" style="--art-h:426px;--art-pad:8px"><img class="" src="media/oxford/image18.png" alt="兩匯電環、碳電刷、N/S、WXYZ、P/Q 及燈泡" >
+<figcaption>簡單交流發電機</figcaption></figure></div>
+  </article>
+  <aside class="notes"><p>從原圖沿任一線圈末端走一圈，哪一個環與該末端相連？</p><p>每一端分別連一個匯電環，環不交換接線。</p><p>H02/V02 · 原 PPT p.12</p></aside>
+</section>
+</section>
+<section>
+<section id="h03-v00" data-coordinate="H03/V00" data-reveals="2" aria-label="簡單交流發電機怎樣運作？" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.13–15</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00" aria-current="location">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>簡單交流發電機怎樣運作？</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-ac-zero">用 A1 轉動交流線圈</a><a class="chip " href="#/h03-v01" data-jump="h03-v01">↓ 交流波形與兩種發電機比較</a></nav>
+    </header>
+    <div class="content three-col" ><div class="study-panel " ><h3>① 線圈平面平行於磁場</h3>
+<figure class="source" style="--art-h:275px;--art-pad:8px"><img class="" src="media/oxford/image19.png" alt="線圈平面平行於磁場" >
+</figure>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >WX 向上、YZ 向下。圈內 W→X、Y→Z，外路 Q→P。</p></div></div>
+<div class="study-panel " ><h3>② 線圈平面垂直於磁場</h3>
+<figure class="source" style="--art-h:275px;--art-pad:8px"><img class="" src="media/oxford/image20.png" alt="線圈平面垂直於磁場" >
+</figure>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >WX、YZ 沿磁場方向運動，感生電動勢為零。</p></div></div>
+<div class="study-panel " ><h3>③ 線圈轉過垂直位</h3>
+<figure class="source" style="--art-h:275px;--art-pad:8px"><img class="" src="media/oxford/image21.png" alt="線圈轉過垂直位" >
+</figure>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >WX 向下、YZ 向上。圈內與外路均反向，外路 P→Q。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>交流垂直位 WX、YZ 朝哪裏移？</p><p>沿磁場，切割有效分量零。再轉使圈內及外路逆向。</p><p>H03/V00 · 原 PPT p.13–15</p></aside>
+</section>
+<section id="h03-v01" data-coordinate="H03/V01" data-reveals="2" aria-label="交流波形與兩種發電機比較" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.16–18</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00" aria-current="location">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>交流波形與兩種發電機比較</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h03-v00" data-jump="h03-v00">↑ 本欄首張</a><a class="chip " href="#/h03-v02" data-jump="h03-v02">↓ 快測 4 Q1 四句是非</a></nav>
+    </header>
+    <div class="content two-col drawing-left" ><figure class="diagram-card diagram-view" style="--view-width:585px"><div class="crop-window" data-crop="16" style="--view-aspect:5817967.00000 / 4075529.00000"><img class="crop-original" src="media/oxford/image22.png" alt="原稿交流發電機外路橙色波形，有正負半週、周數、零位和端視圖" style="--left:4.69793745%;--top:0.97637296%;--width:91.50637799%;--height:99.02362704%"></div>
+<figcaption>交流｜一轉一個週期</figcaption></figure>
+<div class="stack " ><p class="prompt" >交流發電機轉一周，外路電流怎樣變化？</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >外路電流每逢垂直零位反向，兩個零位相隔半轉。</p></div>
+<div class="fragment " data-fragment-index="1"><table class="lesson-table" ><thead><tr><th scope='col'>接法</th><th scope='col'>圈內</th><th scope='col'>外路</th></tr></thead>
+<tbody><tr><th scope='row'>直流<br>換向器</th><td>每半轉反向</td><td>同向脈動<br>一轉兩週</td></tr><tr><th scope='row'>交流<br>匯電環</th><td>每半轉反向</td><td>交替反向<br>一轉一週</td></tr></tbody></table></div></div></div>
+  </article>
+  <aside class="notes"><p>在板上畫同一轉速的兩條外路曲線，各圈一個週期。</p><p>交流在軸兩側各一半週。直流同側有兩峰。表內一併標換向器和匯電環。</p><p>H03/V01 · 原 PPT p.16–18</p></aside>
+</section>
+<section id="h03-v02" data-coordinate="H03/V02" data-reveals="2" aria-label="快測 4 Q1 四句是非" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.19–20</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00" aria-current="location">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>快測 4 Q1 四句是非</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h03-v00" data-jump="h03-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-dc-zero">用波形核對 Q1</a></nav>
+    </header>
+    <div class="content stack wide" ><p class="prompt" >逐句判斷正誤，再說明你指的是哪個電路。</p>
+<div class="equal-col dense-grid" ><div class="study-panel " ><h3>(a)</h3>
+<p class="" >簡單交流發電機中，線圈通過換向器連接到外電路。</p>
+<div class="tf-option" ><span aria-hidden="true">✓　／　×</span>
+<span class="answer-mark incorrect fragment" data-answer-mark="q4-a" data-fragment-index="0">圈選 ×</span></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >交流發電機用匯電環。</p></div></div>
+<div class="study-panel " ><h3>(b)</h3>
+<p class="" >簡單直流發電機中，線圈中的感生電流保持向同一方向流動。</p>
+<div class="tf-option" ><span aria-hidden="true">✓　／　×</span>
+<span class="answer-mark incorrect fragment" data-answer-mark="q4-b" data-fragment-index="0">圈選 ×</span></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >圈內電流每半轉反向。</p></div></div>
+<div class="study-panel " ><h3>(c)</h3>
+<p class="" >簡單交流發電機中，線圈中感生電動勢的量值是恆定的。</p>
+<div class="tf-option" ><span aria-hidden="true">✓　／　×</span>
+<span class="answer-mark incorrect fragment" data-answer-mark="q4-c" data-fragment-index="1">圈選 ×</span></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >磁通量變化率隨線圈位置改變。</p></div></div>
+<div class="study-panel " ><h3>(d)</h3>
+<p class="" >簡單直流發電機中，感生電流的頻率與線圈轉動的頻率相同。</p>
+<div class="tf-option" ><span aria-hidden="true">✓　／　×</span>
+<span class="answer-mark incorrect fragment" data-answer-mark="q4-d" data-fragment-index="1">圈選 ×</span></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >按外電路判斷。外路每轉兩個脈動，圈內有號電流每轉一週期。</p></div></div></div></div>
+  </article>
+  <aside class="notes"><p>快測 4 Q1，四個判斷每個附一個物理詞。</p><p>(a) 匯電環。(b) 圈內反向。(c) 量值變動。(d) 外路兩脈動。原四圈 ×。對 (d) 寫清圈內外語境。</p><p>H03/V02 · 原 PPT p.19–20</p></aside>
+</section>
+</section>
+<section>
+<section id="h04-v00" data-coordinate="H04/V00" data-reveals="2" aria-label="快測 4 Q2 線圈末端" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.21</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00" aria-current="location">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>快測 4 Q2 線圈末端</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-dc-zero">A1｜0°</a><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-dc-tilted">A1｜45°</a><a class="chip model-link" href="#/h02-v01" data-jump="h02-v01" data-remember-source="" data-motion-jump-action="a1-dc-vertical">A1｜90°</a><a class="chip " href="#/h04-v01" data-jump="h04-v01">↓ 影響發電機輸出的五項因素</a></nav>
+    </header>
+    <div class="content stack wide" ><p class="prompt" >線圈在勻強磁場中穩定轉動。哪一幅端視圖的感生電動勢量值最大？</p>
+<div class="three-col" ><div class="orientation-option" ><div class="choice-letter" aria-label="選項 A">A
+<img class="original-ring fragment" src="media/oxford/image26.png" alt="原稿紅圈標記" data-answer-mark="q4-A" data-fragment-index="1"></div>
+<figure class="source" style="--art-h:234px;--art-pad:8px"><img class="" src="media/oxford/image23.png" alt="選項 A 線圈端視" >
+</figure></div>
+<div class="orientation-option" ><div class="choice-letter" aria-label="選項 B">B
+</div>
+<figure class="source" style="--art-h:234px;--art-pad:8px"><img class="" src="media/oxford/image24.png" alt="選項 B 線圈端視" >
+</figure></div>
+<div class="orientation-option" ><div class="choice-letter" aria-label="選項 C">C
+</div>
+<figure class="source" style="--art-h:234px;--art-pad:8px"><img class="" src="media/oxford/image25.png" alt="選項 C 線圈端視" >
+</figure></div></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >以線圈兩長邊的垂直切割分量比較三個位置。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >A 最大。平面平行於磁場時有效切割分量最大。B 較小，C 為零。</p></div></div>
+  </article>
+  <aside class="notes"><p>Q2 先用端視比較 A/B/C。哪幅的有效切割速度最大？</p><p>A 為水平，B 有部分垂直分量，C 垂直時為零。可用 A1 0°/45°/90°讀峰值比例。</p><p>H04/V00 · 原 PPT p.21</p></aside>
+</section>
+<section id="h04-v01" data-coordinate="H04/V01" data-reveals="2" aria-label="影響發電機輸出的五項因素" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.22</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00" aria-current="location">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>影響發電機輸出的五項因素</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h04-v00" data-jump="h04-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h04-v02" data-jump="h04-v02" data-remember-source="" data-motion-jump-action="a2-reference">在 A2 逐項試驗</a><a class="chip " href="#/h04-v02" data-jump="h04-v02">↓ 發電機峰值與週期</a></nav>
+    </header>
+    <div class="content two-col" ><div class="stack " ><p class="prompt" >怎樣提高發電機的感生電動勢峰值？</p>
+<div class="reveal-note good" ><p class="" >從磁通量的改變率推論。改變轉速時，同時留意波形的週期。</p></div>
+<div class="fragment " data-fragment-index="1"><p class="formula" ><span class="math" data-math="\varepsilon_{\text{峰}}=NBA\omega"></span></p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >軟鐵心令穿過線圈的有效磁通較大。只改回路電阻可改變電流。</p></div></div>
+<div class="fragment " data-fragment-index="0"><div class="study-panel " ><h3>五項改動</h3>
+<ol class="teaching-list" ><li>使用較強的磁鐵</li>
+<li>增加線圈匝數</li>
+<li>增大線圈在磁場中的面積</li>
+<li>在軟鐵心上繞線圈</li>
+<li>較快轉動線圈</li></ol></div></div></div>
+  </article>
+  <aside class="notes"><p>說出哪個變量同時影響峰值及週期。</p><p>轉頻同時改兩者。強場、多匝、大面積、加軟鐵心在固定轉頻下增峰。</p><p>H04/V01 · 原 PPT p.22</p></aside>
+</section>
+<section id="h04-v02" data-coordinate="H04/V02" data-reveals="1" aria-label="A2｜發電機峰值與週期" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.22–29</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00" aria-current="location">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>A2｜發電機峰值與週期</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h04-v00" data-jump="h04-v00">↑ 本欄首張</a><a class="chip model-link" href="#" data-jump="" data-return-link="" data-restore-fragment="" hidden></a></nav>
+    </header>
+    <div class="content two-col demonstration" ><div class="stack lab-intro" ><p class="" >改變一個量，對照同軸的原設定虛線。先找相同相位，再讀週期。</p>
+<p class="formula" ><span class="math" data-math="I_{\text{峰}}=\frac{\varepsilon_{\text{峰}}}{R_{\text{圈}}+R_{\text{負}}}"></span></p>
+</div>
+<figure class="animation" data-model="a2"><div class="scope-visual" ><div class="scope-frame" ><canvas id="a2-canvas" width="760" height="406" role="img" aria-label="A2｜發電機峰值與週期"></canvas>
+<output class="scope-status" aria-live="off" data-model-readout=""></output></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >轉頻、磁場、匝數及面積可改變感生電動勢。只降低線圈電阻時，電流峰值上升而電動勢峰值維持。</p></div></div>
+<div class="motion-controls" aria-label="實驗室控件"></div></figure></div>
+  </article>
+  <aside class="notes"><p>A2 單改線圈電阻，請盯兩個峰值讀數。</p><p>電動勢峰維持約 9.425 V。電流峰由 0.9425 到 1.346 A，答案對應快測 5 第 3 格不勾。</p><p>H04/V02 · 原 PPT p.22–29</p></aside>
+</section>
+</section>
+<section>
+<section id="h05-v00" data-coordinate="H05/V00" data-reveals="2" aria-label="例題 6(a)(b) 交流的峰與週期" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.23–24</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00" aria-current="location">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>例題 6(a)(b) 交流的峰與週期</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#/h04-v02" data-jump="h04-v02" data-remember-source="" data-motion-jump-action="a2-reference">A2｜例題 6 基準</a><a class="chip " href="#/h05-v01" data-jump="h05-v01">↓ 例題 6(c) 及快測 5</a></nav>
+    </header>
+    <div class="content two-col drawing-left" ><figure class="source" style="--art-h:345px;--art-pad:8px"><img class="" src="media/oxford/image27.png" alt="例題 6 原交流電流曲線，0.04 秒同向過零" >
+<figcaption>交流發電機輸出的 I–t 圖</figcaption></figure>
+<div class="stack " ><p class="prompt" >(a) 各舉一個時刻，線圈平面 (i) 平行於磁場，(ii) 垂直於磁場。</p>
+<p class="prompt" >(b) 電流的頻率是多少？</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >(i) 0.01 s、0.03 s 或 0.05 s。 (ii) 0 s、0.02 s 或 0.04 s。</p></div>
+<div class="fragment " data-fragment-index="1"><div class="stack " ><p class="" >兩次同向過零相隔 0.04 s。</p>
+<p class="formula" ><span class="math" data-math="f=\frac{1}{T}=\frac{1}{0.04}=25\,\mathrm{Hz}"></span></p></div></div></div></div>
+  </article>
+  <aside class="notes"><p>例題 6(a) 找線圈姿態。(b) 選兩個相同相位的點。</p><p>平行時電流量值最大，垂直時為零。可用 0／0.04 s 的同向過零。<span class="math" data-math="1/0.04=25\,\mathrm{Hz}"></span>。</p><p>H05/V00 · 原 PPT p.23–24</p></aside>
+</section>
+<section id="h05-v01" data-coordinate="H05/V01" data-reveals="2" aria-label="例題 6(c) 及快測 5" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.25–26</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00" aria-current="location">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>例題 6(c) 及快測 5</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h05-v00" data-jump="h05-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h04-v02" data-jump="h04-v02" data-remember-source="" data-motion-jump-action="a2-double">A2｜例題 6(c) 倍速</a><a class="chip " href="#/h05-v02" data-jump="h05-v02">↓ 簡易練習 1 三幅脈動線圖</a></nav>
+    </header>
+    <div class="content equal-col" ><div class="stack " ><p class="prompt" >(c) 轉速加倍，草繪新的電流波形。</p>
+<figure class="diagram-card diagram-view" style="--view-width:605px"><div class="assembly-window" data-overlay="25" style="--view-aspect:5319537.00000 / 2498194.00000"><img class="source-layer" src="media/oxford/image27.png" alt="原橙線，周期為 0.04 秒" data-layer="image27.png" style="--left:0.00000000%;--top:0.00000000%;--width:100.00000000%;--height:100.00000000%">
+<img class="source-layer multiply fragment" src="media/oxford/image29.png" alt="覆圖綠線，周期為 0.02 秒且峰值較高" data-layer="image29.png" style="--left:5.98035130%;--top:26.55582393%;--width:72.00626671%;--height:68.31094783%" data-fragment-index="0"></div>
+<figcaption>橙線為基準　綠線為倍速</figcaption></figure>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >提提你　轉速加倍時，頻率加倍、週期減半。回路電阻固定時，峰值電流加倍。</p></div></div>
+<div class="study-panel compact-panel" ><h3>快測 5｜哪些改變會增加感生電動勢？</h3>
+<div class="checkbox-line" ><span class="checkbox-symbol" ><span class="answer-mark  fragment" data-answer-mark="q5-1" data-fragment-index="1">✓</span></span>
+<p class="" >使用較多匝數的線圈</p></div>
+<div class="checkbox-line" ><span class="checkbox-symbol" ><span class="answer-mark  fragment" data-answer-mark="q5-2" data-fragment-index="1">✓</span></span>
+<p class="" >使用較大面積的線圈</p></div>
+<div class="checkbox-line" ><span class="checkbox-symbol" ></span>
+<p class="" >使用較低電阻的線圈</p></div>
+<div class="checkbox-line" ><span class="checkbox-symbol" ><span class="answer-mark  fragment" data-answer-mark="q5-4" data-fragment-index="1">✓</span></span>
+<p class="" >使用較強的磁鐵</p></div>
+<div class="checkbox-line" ><span class="checkbox-symbol" ><span class="answer-mark  fragment" data-answer-mark="q5-5" data-fragment-index="1">✓</span></span>
+<p class="" >加速轉動線圈</p></div>
+<div class="checkbox-line" ><span class="checkbox-symbol" ><span class="answer-mark  fragment" data-answer-mark="q5-6" data-fragment-index="1">✓</span></span>
+<p class="" >在線圈中加入軟鐵心</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >較低的線圈電阻會增加感生電流，電動勢峰值維持。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>倍速後畫綠線，再勾可增電動勢的選項。</p><p>週期一半，固定回路電阻下電流峰兩倍。勾 1、2、4、5、6，低電阻改電流。</p><p>H05/V01 · 原 PPT p.25–26</p></aside>
+</section>
+<section id="h05-v02" data-coordinate="H05/V02" data-reveals="2" aria-label="簡易練習 1 三幅脈動線圖" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.27–29</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00" aria-current="location">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>簡易練習 1 三幅脈動線圖</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h05-v00" data-jump="h05-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h04-v02" data-jump="h04-v02" data-remember-source="" data-motion-jump-action="a2-pulse">A2｜直流基準</a><a class="chip model-link" href="#/h04-v02" data-jump="h04-v02" data-remember-source="" data-motion-jump-action="a2-turns">加匝</a><a class="chip model-link" href="#/h04-v02" data-jump="h04-v02" data-remember-source="" data-motion-jump-action="a2-half">減半轉頻</a></nav>
+    </header>
+    <div class="content stack wide" ><p class="prompt" >簡單直流發電機連接燈泡。原來通過燈泡的電流頻率是 50 Hz。</p>
+<div class="three-col" ><div class="study-panel " ><h3>(a) 外路原波形</h3>
+<p class="" >畫出電流隨時間的變化。</p>
+<div class="fragment " data-fragment-index="0"><figure class="source" style="--art-h:193px;--art-pad:8px"><img class="" src="media/oxford/image30.png" alt="原稿 (a) 外路原波形 的直流脈動線圖" >
+</figure></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >一開始通過燈泡的電流全為同向。</p></div></div>
+<div class="study-panel " ><h3>(b)(i) 增加匝數</h3>
+<p class="" >另畫增加匝數後的波形。</p>
+<div class="fragment " data-fragment-index="1"><figure class="source" style="--art-h:193px;--art-pad:8px"><img class="" src="media/oxford/image31.png" alt="原稿 (b)(i) 增加匝數 的直流脈動線圖" >
+</figure></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >峰值增加，週期維持 0.02 s。</p></div></div>
+<div class="study-panel " ><h3>(b)(ii) 轉頻減半</h3>
+<p class="" >另畫轉頻減半後的波形。</p>
+<div class="fragment " data-fragment-index="1"><figure class="source" style="--art-h:193px;--art-pad:8px"><img class="" src="media/oxford/image32.png" alt="原稿 (b)(ii) 轉頻減半 的直流脈動線圖" >
+</figure></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >峰值減半，週期增至 0.04 s。</p></div></div></div>
+<div class="fragment " data-fragment-index="0"><p class="formula" ><span class="math" data-math="T_{\text{外}}=0.02\,\mathrm{s},\qquad f_{\text{轉}}=25\,\mathrm{Hz}"></span></p></div></div>
+  </article>
+  <aside class="notes"><p>先讓學生在三個共用時間軸上畫 (a)、加匝、轉頻減半。</p><p>初始 <span class="math" data-math="T=0.02\,\mathrm s"></span>，加匝週期維持。減半轉頻峰減半、週期 0.04 s。徵用兩個不同錯誤波形作即時修正。</p><p>H05/V02 · 原 PPT p.27–29</p></aside>
+</section>
+</section>
+<section>
+<section id="h06-v00" data-coordinate="H06/V00" data-reveals="2" aria-label="應用一｜動圈式微音器" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.30–31</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00" aria-current="location">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>應用一｜動圈式微音器</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h06-v01" data-jump="h06-v01">↓ 電腦硬碟</a></nav>
+    </header>
+    <div class="content equal-col" ><div class="stack " ><div class="equal-col" ><figure class="source" style="--art-h:175px;--art-pad:8px"><img class="" src="media/oxford/image33.jpeg" alt="原稿微音器照片" >
+<figcaption>微音器</figcaption></figure>
+<figure class="source" style="--art-h:175px;--art-pad:8px"><img class="" src="media/oxford/image34.png" alt="膜片、線圈與磁鐵" >
+<figcaption>動圈式結構</figcaption></figure></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >說話時空氣振動帶動膜片，線圈在磁場中跟着上下移動。</p></div></div>
+<div class="stack " ><p class="prompt" >線圈上下移動時，訊號方向怎樣改變？</p>
+<div class="fragment " data-fragment-index="1"><div class="equal-col" ><figure class="source" style="--art-h:232px;--art-pad:8px"><img class="" src="media/oxford/image35.png" alt="上移時的磁場、線圈及電流箭嘴" >
+<figcaption>一個方向</figcaption></figure>
+<figure class="source" style="--art-h:232px;--art-pad:8px"><img class="" src="media/oxford/image36.png" alt="下移時相反的電流箭嘴" >
+<figcaption>相反方向</figcaption></figure></div></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >線圈中感生交流電。電訊號的頻率和振幅隨聲波改變。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>微音器中哪個器件振動？向相反方向運動時的訊號如何？</p><p>膜片帶動線圈在磁場中往復，感生訊號方向交替，振幅和頻率隨聲波而變。</p><p>H06/V00 · 原 PPT p.30–31</p></aside>
+</section>
+<section id="h06-v01" data-coordinate="H06/V01" data-reveals="2" aria-label="應用二｜電腦硬碟" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.32–34</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00" aria-current="location">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>應用二｜電腦硬碟</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h06-v00" data-jump="h06-v00">↑ 本欄首張</a><a class="chip " href="#/h06-v02" data-jump="h06-v02">↓ 數碼筆、八達通卡、NFC</a></nav>
+    </header>
+    <div class="content equal-col" ><figure class="source" style="--art-h:410px;--art-pad:8px"><img class="" src="media/oxford/image37.png" alt="電腦硬碟內的磁碟和讀寫磁頭" >
+<figcaption>磁碟及讀寫磁頭</figcaption></figure>
+<div class="stack " ><p class="prompt" >讀取資料時，甚麼使磁頭感生出電訊號？</p>
+<div class="fragment " data-fragment-index="0"><div class="figure-note-row" ><figure class="source" style="--art-h:139px;--art-pad:8px"><img class="" src="media/oxford/image38.png" alt="寫入時磁頭令磁性微粒磁化" >
+</figure>
+<div class="reveal-note good" ><p class="" >寫入｜把電訊號送至磁頭線圈，磁碟上的磁性微粒被磁化。</p></div></div></div>
+<div class="fragment " data-fragment-index="1"><div class="figure-note-row" ><figure class="source" style="--art-h:139px;--art-pad:8px"><img class="" src="media/oxford/image39.png" alt="感應式磁頭讀取示意" >
+</figure>
+<div class="reveal-note good" ><p class="" >讀取｜磁頭掠過磁粒時，磁通量改變，感應式讀頭得到電訊號。</p></div></div></div></div></div>
+  </article>
+  <aside class="notes"><p>在「寫入」與「讀取」兩張卡各畫一條能量／訊號箭嘴。</p><p>寫入是電訊號令磁粒磁化。教材的感應式讀頭在磁粒掠過時由變磁通產生電訊號。</p><p>H06/V01 · 原 PPT p.32–34</p></aside>
+</section>
+<section id="h06-v02" data-coordinate="H06/V02" data-reveals="2" aria-label="應用三至五｜數碼筆、八達通卡、NFC" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.35–38</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00" aria-current="location">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>應用三至五｜數碼筆、八達通卡、NFC</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h06-v00" data-jump="h06-v00">↑ 本欄首張</a></nav>
+    </header>
+    <div class="content three-col" ><div class="study-panel " ><h3>數碼筆</h3>
+<figure class="source" style="--art-h:158px;--art-pad:8px"><img class="" src="media/oxford/image40.jpeg" alt="原稿數碼筆與手機外觀" >
+<figcaption>靠近感應板</figcaption></figure>
+<p class="" >線圈陣列向筆供能並感測位置。</p>
+<div class="stage fragment" data-from="1" data-through="1" data-fragment-index="0" hidden><figure class="source" style="--art-h:151px;--art-pad:8px"><img class="" src="media/oxford/image41.png" alt="紙面下的手機感應板線圈陣列和筆線圈" >
+<figcaption>感應板令筆內線圈感生電流</figcaption></figure></div>
+<div class="stage fragment" data-from="2" data-through="2" data-fragment-index="1" hidden><figure class="source" style="--art-h:151px;--art-pad:8px"><img class="" src="media/oxford/image42.png" alt="接收線圈在不同位置收到的訊號強度" >
+<figcaption>以不同線圈的訊號強度定位</figcaption></figure></div></div>
+<div class="study-panel " ><h3>八達通卡</h3>
+<figure class="source" style="--art-h:158px;--art-pad:8px"><img class="" src="media/oxford/image43.jpeg" alt="原稿八達通卡照片" >
+<figcaption>靠近讀卡器</figcaption></figure>
+<p class="" >讀卡器的變動磁場與卡片線圈耦合。</p>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >卡片資料由通訊訊號表達。</p></div></div>
+<div class="study-panel " ><h3>NFC 付款</h3>
+<figure class="source" style="--art-h:158px;--art-pad:8px"><img class="" src="media/oxford/image44.jpeg" alt="原稿手機靠近收費終端照片" >
+<figcaption>靠近付款終端</figcaption></figure>
+<p class="" >手機靠近收費設備，以近場通訊交換訊息。</p>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >找出手機及收費設備兩端。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>配對三個裝置：哪項找位置？哪兩項要短距離讀寫？</p><p>數碼筆取能，訊號強度陣列定位。八達通和 NFC 透過近場耦合交換訊息。</p><p>H06/V02 · 原 PPT p.35–38</p></aside>
+</section>
+</section>
+<section>
+<section id="h07-v00" data-coordinate="H07/V00" data-reveals="2" aria-label="磁鐵下墜與渦電流" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.39–42</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00" aria-current="location">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>磁鐵下墜與渦電流</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#/h07-v02" data-jump="h07-v02" data-remember-source="" data-motion-jump-action="a3-foil" data-source-entry="39">影片替代｜磁鐵下墜</a><a class="chip " href="#/h07-v01" data-jump="h07-v01">↓ 完整環與開口環</a></nav>
+    </header>
+    <div class="content two-col" ><div class="stack " ><p class="prompt" >把磁鐵放在一卷鋁箔的上方，N 極向下。放手後，磁鐵會自由下墜嗎？</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >磁鐵緩慢下墜。上方渦流吸引 S 極，下方渦流排斥 N 極，兩力合成向上。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >渦電流在導體內繞閉合迴路流動。改用長線圈，磁鐵到正中時，兩側串聯電動勢相消。</p></div></div>
+<div class="equal-col" ><figure class="source" style="--art-h:397px;--art-pad:8px"><img class="" src="media/oxford/image45.png" alt="磁鐵於鋁箔卷上方的原圖" >
+<figcaption>鋁箔卷</figcaption></figure>
+<div class="fragment " data-fragment-index="0"><figure class="source" style="--art-h:397px;--art-pad:8px"><img class="" src="media/oxford/image47.png" alt="上方電流吸引南極、下方電流排斥北極" >
+<figcaption>相反的局部渦流</figcaption></figure></div></div></div>
+  </article>
+  <aside class="notes"><p>N 在下的磁鐵下墜，先說上、下兩圈各抗衡甚麼變化。</p><p>上圈吸、下圈斥，兩圈方向相反，兩力同向上。對照長線圈正中總電動勢相消。</p><p>H07/V00 · 原 PPT p.39–42</p></aside>
+</section>
+<section id="h07-v01" data-coordinate="H07/V01" data-reveals="2" aria-label="實驗 7c 甲部｜完整環與開口環" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.43–45</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00" aria-current="location">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>實驗 7c 甲部｜完整環與開口環</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h07-v00" data-jump="h07-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h07-v02" data-jump="h07-v02" data-remember-source="" data-motion-jump-action="a3-ring-dc" data-source-entry="43">影片替代｜跳環</a><a class="chip " href="#/h07-v02" data-jump="h07-v02">↓ 鋁管、鋁環與感應加熱</a></nav>
+    </header>
+    <div class="content two-col" ><div class="stack " ><div class="safety-notice" data-safety="p44"><p class="" >交流電源接通時鋁環很熱，切勿觸摸。</p></div>
+<div class="study-panel " ><h3>直流｜步驟 1–2</h3>
+<p class="" >在鐵支架底部放 1100 匝線圈，鋁環放在線圈頂部。接直流電源，接通並觀察。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >交流｜步驟 3　轉用交流電源，重複接通及觀察。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >開口環｜步驟 4　用有開口的環重複直流與交流試驗。</p></div></div>
+<div class="stack " ><figure class="source" style="--art-h:277px;--art-pad:8px"><img class="" src="media/oxford/image48.jpeg" alt="鐵支架、1100 匝線圈、完整鋁環及電源" >
+<figcaption>實驗裝置</figcaption></figure>
+<div class="equal-col" ><div class="fragment " data-fragment-index="0"><figure class="source" style="--art-h:99px;--art-pad:8px"><img class="" src="media/oxford/image49.jpeg" alt="線圈頂端及鋁環位置" >
+<figcaption>放環位置</figcaption></figure></div>
+<div class="fragment " data-fragment-index="1"><figure class="source" style="--art-h:99px;--art-pad:8px"><img class="" src="media/oxford/image50.jpeg" alt="有開口鋁環及原實驗裝置" >
+<figcaption>開口環</figcaption></figure></div></div></div></div>
+  </article>
+  <aside class="notes"><p>F0 讀安全警語。圖上指完整環／線圈，問轉用 AC 前哪項條件改變。</p><p>步驟 1–2 用直流，步驟 3 用交流，步驟 4 用開口環。能指出大迴路是否閉合。</p><p>H07/V01 · 原 PPT p.43–45</p></aside>
+</section>
+<section id="h07-v02" data-coordinate="H07/V02" data-reveals="1" aria-label="A3｜鋁管、鋁環與感應加熱" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.39–51、59、63–65</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00" aria-current="location">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>A3｜鋁管、鋁環與感應加熱</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h07-v00" data-jump="h07-v00">↑ 本欄首張</a><a class="chip model-link" href="#" data-jump="" data-return-link="" data-restore-fragment="" hidden></a></nav>
+    </header>
+    <div class="content two-col demonstration" ><div class="stack lab-intro" ><p class="" >比較鋁箔卷、跳環及兩個加熱例子。切換模式後可慢播或逐步查看。</p>
+<p class="formula" ><span class="math" data-math="\varepsilon=-\frac{d\Phi}{dt},\qquad P_{\text{熱}}=I^2R"></span></p>
+<div class="safety-notice" data-safety="p44"><p class="" >交流電源接通時鋁環很熱，切勿觸摸。</p></div></div>
+<figure class="animation" data-model="a3"><div class="scope-visual" ><div class="scope-frame" ><canvas id="a3-canvas" width="760" height="406" role="img" aria-label="A3｜鋁管、鋁環與感應加熱"></canvas>
+<output class="scope-status" aria-live="off" data-model-readout=""></output></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >鋁箔內的兩個環可反向流動。交流懸浮取平均磁力，開口環只餘細小迴路。鍋底與鋁箔以焦耳熱升溫。</p></div></div>
+<div class="motion-controls" aria-label="實驗室控件"></div></figure></div>
+  </article>
+  <aside class="notes"><p>A3 先停在對稱位置，再切三個跳環子態。</p><p>有無閉路、通量是否改變、力的方向、熱與時間尺度各說一句。</p><p>H07/V02 · 原 PPT p.39–51、59、63–65</p></aside>
+</section>
+</section>
+<section>
+<section id="h08-v00" data-coordinate="H08/V00" data-reveals="1" aria-label="實驗 7c 乙部｜實心及有縫鋁片" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.46–47</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00" aria-current="location">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>實驗 7c 乙部｜實心及有縫鋁片</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-pendulum">在 A4 比較兩擺片</a><a class="chip " href="#/h08-v01" data-jump="h08-v01">↓ 三種結果</a></nav>
+    </header>
+    <div class="content stack wide" ><p class="prompt" >懸掛鋁片使它可繞支點擺動，放在兩個不同磁極之間。</p>
+<div class="equal-col" ><figure class="source" style="--art-h:285px;--art-pad:8px"><img class="" src="media/oxford/image51.jpeg" alt="帶支點的實心鋁片放在兩磁極之間" >
+<figcaption>實心鋁片</figcaption></figure>
+<figure class="source" style="--art-h:285px;--art-pad:8px"><img class="" src="media/oxford/image52.jpeg" alt="放在磁極間的有縫鋁片" >
+<figcaption>有縫鋁片</figcaption></figure></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >將鋁片拉到一側後放手。用同一初始角比較兩片的擺動及停止時間。</p></div></div>
+  </article>
+  <aside class="notes"><p>以同一角度放手想比較甚麼？</p><p>控制起始角。實心片較早到小振幅門檻，帶縫片較久。</p><p>H08/V00 · 原 PPT p.46–47</p></aside>
+</section>
+<section id="h08-v01" data-coordinate="H08/V01" data-reveals="2" aria-label="實驗 7c 甲部｜三種結果" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.48–51</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00" aria-current="location">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>實驗 7c 甲部｜三種結果</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h08-v00" data-jump="h08-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h07-v02" data-jump="h07-v02" data-remember-source="" data-motion-jump-action="a3-ring-dc">用 A3 重播甲部</a><a class="chip " href="#/h08-v02" data-jump="h08-v02">↓ 進場、離場與阻尼</a></nav>
+    </header>
+    <div class="content three-col" ><div class="study-panel " ><h3>直流接通</h3>
+<p class="" >鋁環在何時跳起及落下？</p>
+<div class="fragment " data-fragment-index="0"><figure class="source" style="--art-h:218px;--art-pad:8px"><img class="" src="media/oxford/image53.png" alt="DC 剛接通時鋁環渦流和向上排斥示意" >
+<figcaption>通量剛增加</figcaption></figure></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >接通時通量增加，環彈起。電流穩定後渦流衰減，鋁環落下。</p></div></div>
+<div class="study-panel " ><h3>交流接通</h3>
+<p class="" >鋁環能否維持在半空？</p>
+<div class="fragment " data-fragment-index="1"><figure class="source" style="--art-h:218px;--art-pad:8px"><img class="" src="media/oxford/image54.png" alt="交變磁場中鋁環保持懸浮" >
+<figcaption>交變磁場</figcaption></figure></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >通量不斷改變，環受向上平均斥力而懸浮，亦會發熱。</p></div></div>
+<div class="study-panel " ><h3>開口鋁環</h3>
+<p class="" >電流可以環繞整個鋁環嗎？</p>
+<div class="fragment " data-fragment-index="1"><figure class="source" style="--art-h:218px;--art-pad:8px"><img class="" src="media/oxford/image55.png" alt="開口鋁環及細小的局部迴路" >
+<figcaption>大迴路中斷</figcaption></figure></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >只有很小的局部迴路，磁力很弱，環留在原位。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>分三欄回答「DC 接通瞬間／恆定 DC／AC」，另問開口。</p><p>瞬間跳起、恆流後下落，AC 有持續平均斥力及熱。開口隔斷大圈，觀察不到跳起。</p><p>H08/V01 · 原 PPT p.48–51</p></aside>
+</section>
+<section id="h08-v02" data-coordinate="H08/V02" data-reveals="2" aria-label="實驗 7c 乙部｜進場、離場與阻尼" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.52–53</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00" aria-current="location">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>實驗 7c 乙部｜進場、離場與阻尼</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h08-v00" data-jump="h08-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-pendulum" data-source-entry="52">影片替代｜比較擺片阻尼</a></nav>
+    </header>
+    <div class="content stack wide" ><p class="prompt" >鋁片向左進場與離場時，分別怎樣抗衡磁通量變化？</p>
+<div class="stage" data-from="0" data-through="1"><div class="equal-col" ><figure class="source" style="--art-h:327px;--art-pad:8px"><img class="" src="media/oxford/image56.png" alt="左移鋁片進入出頁場，紫圈順時針及向右抗衡力" >
+<figcaption>進場</figcaption></figure>
+<figure class="diagram-card diagram-view" style="--view-width:548px"><div class="crop-window" data-crop="52" style="--view-aspect:4329986.00000 / 2592287.00000"><img class="crop-original" src="media/oxford/image57.png" alt="左移鋁片離開出頁場，紫圈逆時針及向右抗衡力" style="--left:0.02398849%;--top:-0.00000000%;--width:99.95202303%;--height:100.00000000%"></div>
+<figcaption>離場</figcaption></figure></div></div>
+<div class="stage fragment" data-from="2" data-through="2" data-fragment-index="1" hidden><div class="equal-col" ><figure class="source" style="--art-h:328px;--art-pad:8px"><img class="" src="media/oxford/image52.jpeg" alt="有縫鋁片在磁極之間" >
+<figcaption>縫隙限制大迴路</figcaption></figure>
+<figure class="diagram-card diagram-view" style="--view-width:548px"><div class="crop-window" data-crop="53" style="--view-aspect:4329986.00000 / 2592287.00000"><img class="crop-original" src="media/oxford/image57.png" alt="原 p.53 沿用的實心片離場圖，完整保留紅箭嘴與指線" style="--left:0.02398849%;--top:-0.00000000%;--width:99.95202303%;--height:100.00000000%"></div>
+<figcaption>以原實心片離場圖對照</figcaption></figure></div></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >原圖磁場出頁。左移進場渦流順時針，離場逆時針。兩種磁力均向右。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >有縫鋁片只形成細小迴路，抗衡力減弱，需較久才停下。</p></div></div>
+  </article>
+  <aside class="notes"><p>讀原圖出頁場，鋁片往左。兩個位置磁力哪向？</p><p>進場順時針、離場逆時針，兩力均右。有縫片只形成更小局部迴路。</p><p>H08/V02 · 原 PPT p.52–53</p></aside>
+</section>
+</section>
+<section>
+<section id="h09-v00" data-coordinate="H09/V00" data-reveals="2" aria-label="快測 6｜渦電流與三個位置" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.54–55</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00" aria-current="location">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>快測 6｜渦電流與三個位置</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-plate-enter">對讀進／全／離場</a><a class="chip " href="#/h09-v01" data-jump="h09-v01">↓ 金屬板小車的磁力</a></nav>
+    </header>
+    <div class="content stack wide" ><div class="quiz-inline" ><p class="prompt" >Q1　渦電流必定繞圈流動。</p>
+<span class="answer-mark  fragment" data-answer-mark="q6-q1" data-fragment-index="0">圈選 ✓</span></div>
+<p class="prompt" >Q2　板向右移動。哪一刻會感生渦電流？</p>
+<div class="three-col" ><div class="quiz-card" ><div class="checkbox-line" ><span class="checkbox-symbol" ><span class="answer-mark  fragment" data-answer-mark="q6-enter" data-fragment-index="1">✓</span></span>
+<p class="" >左上</p></div>
+<figure class="source" style="--art-h:166px;--art-pad:8px"><img class="" src="media/oxford/image58.png" alt="金屬板右移並正在進入勻強場" >
+</figure></div>
+<div class="quiz-card" ><div class="checkbox-line" ><span class="checkbox-symbol" ></span>
+<p class="" >右上</p></div>
+<figure class="source" style="--art-h:166px;--art-pad:8px"><img class="" src="media/oxford/image59.png" alt="金屬板整塊在場內並繼續右移" >
+</figure></div>
+<div class="quiz-card" ><div class="checkbox-line" ><span class="checkbox-symbol" ><span class="answer-mark  fragment" data-answer-mark="q6-exit" data-fragment-index="1">✓</span></span>
+<p class="" >左下</p></div>
+<figure class="source" style="--art-h:166px;--art-pad:8px"><img class="" src="media/oxford/image60.png" alt="金屬板右移並正在離開勻強場" >
+</figure></div></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >Q1 對。渦電流形成閉合迴路。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >Q2 勾左上、左下。右上整板在勻強場內，通量維持。</p></div></div>
+  </article>
+  <aside class="notes"><p>快測 6 Q1 先畫一個局部迴路。Q2 逐圖說重疊面積變否。</p><p>Q1 ✓，電流形成閉合圈。Q2 只勾左上／左下，整板在勻強場內時重疊面積恆定。</p><p>H09/V00 · 原 PPT p.54–55</p></aside>
+</section>
+<section id="h09-v01" data-coordinate="H09/V01" data-reveals="2" aria-label="簡易練習 2｜金屬板小車的磁力" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.56–58</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00" aria-current="location">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>簡易練習 2｜金屬板小車的磁力</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h09-v00" data-jump="h09-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-plate-enter">在 A4 反轉磁極</a></nav>
+    </header>
+    <div class="content two-col drawing-left" ><figure class="source" style="--art-h:313px;--art-pad:8px"><img class="" src="media/oxford/image61.png" alt="金屬板垂直安裝在向右小車上，將穿過兩磁鐵間的場" >
+<figcaption>金屬板小車向右</figcaption></figure>
+<div class="stack " ><p class="prompt" >(a) 小車 (i) 移近、(ii) 移離磁鐵時，金屬板的磁力指向哪個方向？</p>
+<p class="prompt" >(b) 如果兩個磁極對調，答案會有甚麼改變？</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >(a)(i)、(ii) 均向左。感生電流形成的磁力抗衡小車運動。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >(b) 磁力方向維持向左。外加磁場及感生電流方向均反轉。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>小車向右，進場、離場、對調兩極各判磁力。</p><p>都向左。互換磁極後感生電流與 B 同時反轉，磁力仍抗衡運動。</p><p>H09/V01 · 原 PPT p.56–58</p></aside>
+</section>
+</section>
+<section>
+<section id="h10-v00" data-coordinate="H10/V00" data-reveals="2" aria-label="應用｜電磁爐" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.59</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00" aria-current="location">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>應用｜電磁爐</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#/h07-v02" data-jump="h07-v02" data-remember-source="" data-motion-jump-action="a3-pan" data-source-entry="59">影片替代｜電磁爐</a><a class="chip " href="#/h10-v01" data-jump="h10-v01">↓ 渦電流制動器</a></nav>
+    </header>
+    <div class="content two-col drawing-left" ><figure class="diagram-card diagram-view" style="--view-width:688px"><div class="crop-window" data-crop="59" style="--view-aspect:5976664.00000 / 3357922.00000"><img class="crop-original" src="media/oxford/image62.png" alt="電磁爐內的線圈、爐面和金屬鍋，箭嘴及標籤完整" style="--left:-0.00000000%;--top:0.52444093%;--width:100.00000000%;--height:98.95111815%"></div>
+<figcaption>鍋底內的渦電流</figcaption></figure>
+<div class="stack " ><p class="prompt" >電磁爐由哪一部分先產生熱？</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >高頻交流電通過爐內線圈，建立快速變化的磁場，鍋底因而感生渦電流。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >渦電流的加熱效應令鍋底發熱，熱量由鍋傳給食物。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>指爐線圈與鍋底。食物熱量來自哪裏？</p><p>爐線圈的高頻交變電流造成變磁場，合適的鍋底有渦電流並發熱，再加熱食物。</p><p>H10/V00 · 原 PPT p.59</p></aside>
+</section>
+<section id="h10-v01" data-coordinate="H10/V01" data-reveals="2" aria-label="應用｜渦電流制動器" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.60–62</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00" aria-current="location">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>應用｜渦電流制動器</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h10-v00" data-jump="h10-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-plate-enter">比較高速與低速</a><a class="chip " href="#/h10-v02" data-jump="h10-v02">↓ 鋁箔密封蓋</a></nav>
+    </header>
+    <div class="content equal-col" ><div class="stack " ><div class="equal-col" ><figure class="source" style="--art-h:169px;--art-pad:8px"><img class="" src="media/oxford/image63.jpeg" alt="高速列車的渦電流制動器" >
+<figcaption>高速列車</figcaption></figure>
+<figure class="source" style="--art-h:169px;--art-pad:8px"><img class="" src="media/oxford/image64.jpeg" alt="過山車的渦電流制動器" >
+<figcaption>過山車</figcaption></figure></div>
+<p class="prompt" >接近停下時，仍能靠這種磁制動嗎？</p>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >高速時制動較強。接近停下時仍要靠摩擦制動。</p></div></div>
+<div class="stack " ><div class="fragment " data-fragment-index="0"><figure class="diagram-card diagram-view" style="--view-width:633px"><div class="crop-window" data-crop="61" style="--view-aspect:7225434.00000 / 3240360.00000"><img class="crop-original" src="media/oxford/image65.png" alt="金屬板穿過磁場，進出邊界的渦流反向，抗衡力同向" style="--left:-0.00000000%;--top:1.95264453%;--width:100.00000000%;--height:96.09471095%"></div>
+<figcaption>金屬板的動能 → 渦電流的電能 → 內能</figcaption></figure></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >金屬板進、出場都受到抗衡運動的磁力。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>比較快車與快停止的車，甚麼時候磁制動愈弱？</p><p>高速的重疊變化率較大。低速時磁阻尼弱，摩擦制動負責末段。</p><p>H10/V01 · 原 PPT p.60–62</p></aside>
+</section>
+<section id="h10-v02" data-coordinate="H10/V02" data-reveals="2" aria-label="應用｜鋁箔密封蓋" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.63–65</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00" aria-current="location">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>應用｜鋁箔密封蓋</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h10-v00" data-jump="h10-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h07-v02" data-jump="h07-v02" data-remember-source="" data-motion-jump-action="a3-seal">用 A3 查看鋁箔加熱</a></nav>
+    </header>
+    <div class="content two-col" ><div class="stack " ><p class="prompt" >密封蓋包含鋁箔及塑膠薄膜。哪一層會先發熱？</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >快速變動的磁場在鋁箔內感生渦電流。鋁箔加熱，使部分塑膠薄膜熔化。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >薄膜冷卻後緊貼瓶口，形成密封。</p></div></div>
+<div class="stack " ><div class="stage" data-from="0" data-through="0"><figure class="diagram-card diagram-view" style="--view-width:565px"><div class="assembly-window" data-overlay="63" style="--view-aspect:3100985.00000 / 1376862.00000"><img class="source-layer" src="media/oxford/image66.png" alt="放在瓶口的鋁箔與塑膠薄膜複合蓋" data-layer="image66.png" style="--left:0.00000000%;--top:0.00000000%;--width:100.00000000%;--height:100.00000000%"></div>
+<figcaption>① 放上密封蓋</figcaption></figure></div>
+<div class="stage fragment" data-from="1" data-through="1" data-fragment-index="0" hidden><figure class="diagram-card diagram-view" style="--view-width:670px"><div class="assembly-window" data-overlay="64" style="--view-aspect:6025257.00000 / 2324957.00000"><img class="source-layer" src="media/oxford/image67.png" alt="螺旋感應線圈位於覆有薄膜的瓶口上方" data-layer="image67.png" style="--left:52.02164821%;--top:0.00000000%;--width:47.97835179%;--height:100.00000000%">
+<img class="source-layer" src="media/oxford/image66.png" alt="放在瓶口的鋁箔與塑膠薄膜複合蓋" data-layer="image66.png" style="--left:0.00000000%;--top:39.90465200%;--width:51.46643537%;--height:59.22096624%"></div>
+<figcaption>② 以交變磁場加熱</figcaption></figure></div>
+<div class="stage fragment" data-from="2" data-through="2" data-fragment-index="1" hidden><figure class="diagram-card diagram-view" style="--view-width:680px"><div class="assembly-window" data-overlay="65" style="--view-aspect:7831766.00000 / 2324957.00000"><img class="source-layer" src="media/oxford/image67.png" alt="螺旋感應線圈位於覆有薄膜的瓶口上方" data-layer="image67.png" style="--left:40.02210996%;--top:0.00000000%;--width:36.91145777%;--height:100.00000000%">
+<img class="source-layer" src="media/oxford/image66.png" alt="放在瓶口的鋁箔與塑膠薄膜複合蓋" data-layer="image66.png" style="--left:0.00000000%;--top:39.90465200%;--width:39.59496492%;--height:59.22096624%">
+<img class="source-layer multiply" src="media/oxford/image68.png" alt="冷卻密封後的瓶口" data-layer="image68.png" style="--left:71.49751410%;--top:15.05094503%;--width:28.50248590%;--height:82.97078183%"></div>
+<figcaption>③ 冷卻後密封</figcaption></figure></div></div></div>
+  </article>
+  <aside class="notes"><p>叫學生按圖說出放蓋、加熱、冷卻的順序。</p><p>箔層中有渦電流而發熱，薄膜一部分熔化，冷卻貼合瓶口。</p><p>H10/V02 · 原 PPT p.63–65</p></aside>
+</section>
+</section>
+<section>
+<section id="h11-v00" data-coordinate="H11/V00" data-reveals="2" aria-label="文字作答訓練｜雙棒 AB/CD" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.66–68</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00" aria-current="location">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>文字作答訓練｜雙棒 AB/CD</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-rails-fixed">A4｜固定 CD</a><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-rails-equal">A4｜兩棒同速</a><a class="chip " href="#/h11-v01" data-jump="h11-v01">↓ 移離磁場的金屬板</a></nav>
+    </header>
+    <div class="content two-col drawing-left" ><div class="stack " ><p class="" >勻強磁場中，AB 沿平滑導軌向右移動，CD 固定。</p>
+<figure class="diagram-card" ><div class="rail-figure" ><img class="" src="media/oxford/image69.png" alt="AB 右移，CD 位於右側，入頁磁場和導軌" >
+<span class="rail-cd-arrow fragment" data-restored-label="CD-direction" data-fragment-index="1" aria-label="CD 同向右移"></span>
+<span class="rail-cd-label fragment" data-fragment-index="1">CD 同速</span></div>
+<figcaption>Q2 補示 CD 的速度。兩棒沿平滑導軌向右。</figcaption></figure></div>
+<div class="stack " ><div class="study-panel " ><h3>Q1｜為甚麼需要外力保持 AB 移動？（2 分）</h3>
+<div class="fragment " data-fragment-index="0"><div class="stack " ><div class="marking-point" ><p class="" >根據楞次定律，感生電流的磁力作用於 AB，抗衡它的運動。</p>
+<b>1A</b></div>
+<div class="marking-point" ><p class="" >外力平衡磁力，使 AB 維持運動。</p>
+<b>1A</b></div></div></div></div>
+<div class="study-panel " ><h3>Q2｜AB 和 CD 同向同速時，AB 有電流嗎？（2 分）</h3>
+<div class="fragment " data-fragment-index="1"><div class="stack " ><div class="marking-point" ><p class="" >沒有感生電流。</p>
+<b>1A</b></div>
+<div class="marking-point" ><p class="" >兩棒感生電動勢等大，在同一迴路中互相抵消。</p>
+<b>1A</b></div></div></div></div></div></div>
+  </article>
+  <aside class="notes"><p>在圖上補 CD 同速箭嘴。分別回答兩題，每題兩個給分點。</p><p>固定 CD 時說抗衡和外力平衡。同速時說零電流和等大電動勢相消。</p><p>H11/V00 · 原 PPT p.66–68</p></aside>
+</section>
+<section id="h11-v01" data-coordinate="H11/V01" data-reveals="2" aria-label="試一試｜移離磁場的金屬板" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.69–71</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00" aria-current="location">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00">DSE</a></nav></div>
+      <div class="heading"><h2>試一試｜移離磁場的金屬板</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h11-v00" data-jump="h11-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-plate-exit">A4｜出場</a><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-plate-inside">A4｜全板在內</a></nav>
+    </header>
+    <div class="content two-col drawing-left" ><div class="stack " ><div class="stage" data-from="0" data-through="0"><figure class="diagram-card diagram-view" style="--view-width:610px"><div class="crop-window" data-crop="69" style="--view-aspect:4361679.00000 / 2520280.00000"><img class="crop-original" src="media/oxford/image70.png" alt="入頁勻強場中，金屬板部分離場，右向恆速箭嘴及邊界標籤" style="--left:-0.00000000%;--top:0.62313602%;--width:100.00000000%;--height:98.75372795%"></div>
+<figcaption>原題｜恆速拉出金屬板</figcaption></figure></div>
+<div class="stage fragment" data-from="1" data-through="1" data-fragment-index="0" hidden><figure class="diagram-card diagram-view" style="--view-width:610px"><div class="crop-window" data-crop="70" style="--view-aspect:3964419.00000 / 2290734.00000"><img class="crop-original" src="media/oxford/image70.png" alt="入頁勻強場中，金屬板部分離場，右向恆速箭嘴及邊界標籤" style="--left:-0.00000000%;--top:0.62313602%;--width:100.00000000%;--height:98.75372795%"></div>
+<figcaption>Q1 原圖｜金屬板移離磁場</figcaption></figure></div>
+<div class="stage fragment" data-from="2" data-through="2" data-fragment-index="1" hidden><div class="stack " ><figure class="diagram-card diagram-view" style="--view-width:362px"><div class="crop-window" data-crop="71" style="--view-aspect:3964419.00000 / 2290734.00000"><img class="crop-original" src="media/oxford/image70.png" alt="入頁勻強場中，金屬板部分離場，右向恆速箭嘴及邊界標籤" style="--left:-0.00000000%;--top:0.62313602%;--width:100.00000000%;--height:98.75372795%"></div>
+<figcaption>Q2 原稿沿用 Q1 出場圖</figcaption></figure>
+<figure class="diagram-card" ><div class="field-study full-plate-study" role="img" aria-label="金屬板整塊在入頁勻強磁場內，向右平移" data-full-field=""><div class="field-grid" aria-hidden="true"><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span></div>
+<span class="full-plate"></span>
+<span class="field-movement" aria-hidden="true">→</span></div>
+<figcaption>對照｜全板在勻強場內平移</figcaption></figure></div></div></div>
+<div class="stack " ><div class="study-panel " ><h3>Q1｜為甚麼要用力才可恆速拉出金屬板？（2 分）</h3>
+<div class="fragment " data-fragment-index="0"><div class="stack " ><div class="marking-point" ><p class="" >根據楞次定律，感生渦電流的磁力抗衡金屬板的運動。</p>
+<b>1A</b></div>
+<div class="marking-point" ><p class="" >外力平衡磁力，使金屬板保持恆速。</p>
+<b>1A</b></div></div></div></div>
+<div class="study-panel " ><h3>Q2｜整板在勻強場內恆速移動，有電流嗎？（2 分）</h3>
+<div class="fragment " data-fragment-index="1"><div class="stack " ><div class="marking-point" ><p class="" >沒有渦電流。</p>
+<b>1A</b></div>
+<div class="marking-point" ><p class="" >隨板移動的閉合路徑中，磁通量恆定。</p>
+<b>1A</b></div></div></div></div></div></div>
+  </article>
+  <aside class="notes"><p>把原 p.71 旁的對照圖圈起，兩條板路徑重疊面積怎樣？</p><p>出場有磁力須外力，場內任一閉合路徑磁通量恆定而沒有渦電流。</p><p>H11/V01 · 原 PPT p.69–71</p></aside>
+</section>
+</section>
+<section>
+<section id="h12-v00" data-coordinate="H12/V00" data-reveals="1" aria-label="A4｜阻尼、滑軌與銅板小車" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.46–47、52–58、60–62、66–74</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00" aria-current="location">DSE</a></nav></div>
+      <div class="heading"><h2>A4｜阻尼、滑軌與銅板小車</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip model-link" href="#" data-jump="" data-return-link="" data-restore-fragment="" hidden></a><a class="chip " href="#/h12-v01" data-jump="h12-v01">↓ 渦電流與小車</a></nav>
+    </header>
+    <div class="content two-col demonstration" ><div class="stack lab-intro" ><p class="" >比較兩種擺片與板的三個位置，再檢查雙棒或銅板小車。留意電流與磁力的方向。</p>
+<p class="formula" ><span class="math" data-math="\varepsilon=-\frac{d\Phi}{dt},\qquad P_{\text{熱}}=I^2R"></span></p>
+</div>
+<figure class="animation" data-model="a4"><div class="scope-visual" ><div class="scope-frame" ><canvas id="a4-canvas" width="760" height="406" role="img" aria-label="A4｜阻尼、滑軌與銅板小車"></canvas>
+<output class="scope-status" aria-live="off" data-model-readout=""></output></div>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >對調磁極會反轉渦流。制動的磁力繼續抗衡相對運動，磁鐵損失的動能可由能量條對讀。</p></div></div>
+<div class="motion-controls" aria-label="實驗室控件"></div></figure></div>
+  </article>
+  <aside class="notes"><p>A4 用同速、倍速及反極測三種板態，再切 DSE 小車。</p><p>能將電流方向和磁力方向分開。兩棒同速時淨電動勢零。確認能量條收支。</p><p>H12/V00 · 原 PPT p.46–47、52–58、60–62、66–74</p></aside>
+</section>
+<section id="h12-v01" data-coordinate="H12/V01" data-reveals="2" aria-label="DSE 訓練 2｜渦電流與小車" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　原 PPT p.72–74</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00" aria-current="location">DSE</a></nav></div>
+      <div class="heading"><h2>DSE 訓練 2｜渦電流與小車</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h12-v00" data-jump="h12-v00">↑ 本欄首張</a><a class="chip model-link" href="#/h12-v00" data-jump="h12-v00" data-remember-source="" data-motion-jump-action="a4-cart" data-source-entry="72">影片替代｜DSE 銅板小車</a><a class="chip " href="#/h12-v02" data-jump="h12-v02">↓ 全課總結與 Exit Ticket</a></nav>
+    </header>
+    <div class="content two-col drawing-left" ><div class="stack " ><div class="stage" data-from="0" data-through="1"><figure class="diagram-card diagram-view" style="--view-width:691px"><div class="assembly-window" data-overlay="73" style="--view-aspect:4972034.00000 / 2622068.00000"><img class="source-layer" src="media/oxford/image71.png" alt="原題磁場出頁，銅板小車在右，磁鐵突然向左移" data-layer="image71.png" style="--left:0.00000000%;--top:0.00000000%;--width:100.00000000%;--height:100.00000000%">
+<img class="source-layer multiply fragment" src="media/oxford/image72.png" alt="紫色逆時針渦流圓圈，右側箭嘴向上" data-layer="image72.png" style="--left:47.10347918%;--top:33.95026368%;--width:19.54403369%;--height:35.22006294%" data-fragment-index="0"></div>
+<figcaption>p.72 題圖；p.73 揭示方向</figcaption></figure></div>
+<div class="stage fragment" data-from="2" data-through="2" data-fragment-index="1" hidden><figure class="diagram-card diagram-view" style="--view-width:691px"><div class="assembly-window" data-overlay="74" style="--view-aspect:4972034.00000 / 2622068.00000"><img class="source-layer" src="media/oxford/image71.png" alt="原題磁場出頁，銅板小車在右，磁鐵突然向左移" data-layer="image71.png" style="--left:0.00000000%;--top:0.00000000%;--width:100.00000000%;--height:100.00000000%">
+<img class="source-layer multiply" src="media/oxford/image72.png" alt="紫色逆時針渦流圓圈，右側箭嘴向上" data-layer="image72.png" style="--left:47.10347918%;--top:33.95026368%;--width:19.54403369%;--height:35.22006294%"></div>
+<figcaption>p.74 磁鐵移動時的能量變化</figcaption></figure></div></div>
+<div class="stack " ><p class="" >銅板部分位於勻強磁場內。磁鐵突然向左移動。</p>
+<p class="prompt" >(a) 畫出渦電流圈及箭嘴。　(b) 描述小車運動。　(c) 說明磁鐵移動時的能量變化。</p>
+<div class="reveal-note good fragment" data-fragment-index="0"><p class="" >(a) 銅板在右側場界的出頁通量減少，渦流逆時針以維持出頁磁場。(b) 小車向左。</p></div>
+<div class="reveal-note good fragment" data-fragment-index="1"><p class="" >(c) 磁鐵動能 → 電能 → 銅板內能與小車動能。</p></div></div></div>
+  </article>
+  <aside class="notes"><p>F0 先畫銅板右側的渦流。(b) 先說甚麼力拉小車。(c) 填能量鏈。</p><p>紫圈逆時針、車向左、磁鐵動能 → 電能 → 銅板內能 + 小車動能。</p><p>H12/V01 · 原 PPT p.72–74</p></aside>
+</section>
+<section id="h12-v02" data-coordinate="H12/V02" data-reveals="2" aria-label="全課總結與 Exit Ticket" class="">
+  <article class="sheet">
+    <header class="slide-header">
+      <div class="meta"><span class="source-ref">Bk4 · 7.2　綜合 1–74</span><nav class="deck-map" aria-label="本章欄位"><a class="overview-link" href="#/h01-v00" data-jump="h01-v00">首頁</a><a class="overview-link" href="#/h02-v00" data-jump="h02-v00">直流輸出</a><a class="overview-link" href="#/h03-v00" data-jump="h03-v00">交流</a><a class="overview-link" href="#/h04-v00" data-jump="h04-v00">輸出因素</a><a class="overview-link" href="#/h05-v00" data-jump="h05-v00">例題 6</a><a class="overview-link" href="#/h06-v00" data-jump="h06-v00">日常應用</a><a class="overview-link" href="#/h07-v00" data-jump="h07-v00">渦電流</a><a class="overview-link" href="#/h08-v00" data-jump="h08-v00">實驗 7c</a><a class="overview-link" href="#/h09-v00" data-jump="h09-v00">快測 6</a><a class="overview-link" href="#/h10-v00" data-jump="h10-v00">制動與熱</a><a class="overview-link" href="#/h11-v00" data-jump="h11-v00">結構題</a><a class="overview-link" href="#/h12-v00" data-jump="h12-v00" aria-current="location">DSE</a></nav></div>
+      <div class="heading"><h2>全課總結與 Exit Ticket</h2></div>
+      <nav class="capsules" aria-label="本欄與實驗室"><a class="chip " href="#/h12-v00" data-jump="h12-v00">↑ 本欄首張</a><a class="chip " href="#/h01-v00" data-jump="h01-v00">返回學習地圖</a></nav>
+    </header>
+    <div class="content stack wide" ><p class="prompt" >由單車發電機到鋁箔卷，回想電磁感應如何轉移能量。</p>
+<div class="three-col" ><div class="study-panel " ><h3>1　單車發電機</h3>
+<p class="" >直流外路 50 Hz，求轉頻。只降低線圈電阻，電動勢峰及電流峰如何變？</p></div>
+<div class="study-panel " ><h3>2　雙棒</h3>
+<p class="" >AB 和 CD 同向同速，還有感生電流嗎？為甚麼？</p></div>
+<div class="study-panel " ><h3>3　銅板小車</h3>
+<p class="" >磁鐵突然左移。寫渦流方向、小車方向與能量去向。</p></div></div>
+<div class="stage fragment" data-from="1" data-through="1" data-fragment-index="0" hidden><div class="three-col" ><div class="study-panel " ><h3>換向與頻率</h3>
+<p class="" >每轉兩個同向直流脈動，交流每轉一週期。</p></div>
+<div class="study-panel " ><h3>峰值與能量</h3>
+<p class="" >磁通量改變率決定感生電動勢。接上負載時外力維持轉動。</p></div>
+<div class="study-panel " ><h3>渦流與作用</h3>
+<p class="" >鋁箔卷的渦流產生向上合力，磁鐵下墜較慢。渦流也可發熱。</p></div></div></div>
+<div class="stage fragment" data-from="2" data-through="2" data-fragment-index="1" hidden><div class="stack " ><div class="three-col" ><div class="reveal-note good" ><p class="" >25 Hz。電動勢峰維持，電流峰增加。</p></div>
+<div class="reveal-note good" ><p class="" >沒有電流。兩棒電動勢等大反向相消。</p></div>
+<div class="reveal-note good" ><p class="" >逆時針，車左移。磁鐵動能 → 電能 → 銅板內能與小車動能。</p></div></div>
+<p class="end-mark" >- 完 -</p></div></div></div>
+  </article>
+  <aside class="notes"><p>先靜默答離堂三題，才揭示判準。</p><p>先以單車解釋發電，再以鋁箔卷解釋合力，用三類答案確認所需補救。</p><p>H12/V02 · 綜合 1–74</p></aside>
+</section>
+</section>
+  </div></div>
+  <canvas id="ink-layer" hidden aria-label="螢幕畫筆標註"></canvas>
+  <div class="class-tools" aria-label="投影片及課堂工具">
+    <div id="pen-tools" class="tool-menu" hidden>
+      <button type="button" data-pen="#a0392e" aria-pressed="true">紅筆</button>
+      <button type="button" data-pen="#175e7a" aria-pressed="false">藍筆</button>
+      <button type="button" id="clear-ink">清除</button>
+    </div>
+    <div id="timer-tools" class="tool-menu" hidden>
+      <button type="button" data-minutes="2">2 分鐘</button>
+      <button type="button" data-minutes="3">3 分鐘</button>
+      <button type="button" data-minutes="5">5 分鐘</button>
+      <button type="button" id="stop-timer">停止</button>
+    </div>
+    <output id="timer" aria-label="剩餘時間" hidden></output>
+    <span id="place" aria-label="目前位置"></span>
+    <button type="button" id="draw-toggle" aria-label="畫筆 (D)" title="畫筆 (D)" aria-pressed="false">D</button>
+    <button type="button" id="time-toggle" aria-label="倒數計時 (T)" title="倒數計時 (T)" aria-expanded="false">T</button>
+    <button type="button" id="notes-toggle" aria-label="講者備註 (S)" title="講者備註 (S)">S</button>
+    <button type="button" data-nav="previous" aria-label="上一個步驟">←</button>
+    <button type="button" data-nav="up" aria-label="上一張垂直頁">↑</button>
+    <button type="button" data-nav="down" aria-label="進入垂直分頁">↓</button>
+    <button type="button" data-nav="next" aria-label="下一個步驟">→</button>
+  </div>
+  <dialog id="notes-fallback" aria-labelledby="notes-fallback-title"><h2 id="notes-fallback-title">講者備註</h2><div id="notes-fallback-body"></div><form method="dialog"><button>關閉</button></form></dialog>
+  <script src="vendor/reveal/dist/reveal.js"></script>
+  <script src="vendor/reveal/plugin/notes/notes.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="animations.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>
