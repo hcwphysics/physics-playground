@@ -706,7 +706,7 @@ function studyLink(){
   const url=location.protocol==='file:' ?
     new URL('https://hcwphysics.github.io/physics-playground/bk2-8-2-projectile/simulation/flight-lab.html') :
     new URL('./flight-lab.html',location.href);
-  url.searchParams.set('v','studio1');url.hash='study';
+  url.searchParams.set('v','studio2');url.hash='study';
   return setStudyQuery(url).href;
 }
 shareStudy.addEventListener('click',async()=>{

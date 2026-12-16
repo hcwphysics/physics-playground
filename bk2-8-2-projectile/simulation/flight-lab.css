@@ -198,3 +198,30 @@ details[open] > summary::after { content: "−"; }
 @media(max-height:480px) and (orientation:landscape) {#share-study{font-size:.7rem;padding-inline:3px} .filters legend{font-size:.8rem}}
 #manual-copy {display:block;margin-top:5px;font-size:.82rem;font-weight:600}
 #study-link {display:block;margin:5px 0 0;padding:6px;width:100%;min-width:0;border:1px solid var(--rim);border-radius:5px;font-size:16px;color:var(--ink)}
+/* Compact study controls use two columns and share the top row. */
+@media(max-height:480px) and (orientation:landscape),(max-height:725px) and (orientation:portrait) and (max-width:650px){
+  #lab[data-mode=study] #dock {padding:5px 8px 2px}
+  #lab[data-mode=study] .filters {padding:46px 0 4px}
+  #lab[data-mode=study] .filters legend {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  #lab[data-mode=study] #manual summary {position:absolute;left:8px;top:4px;width:min(102px,calc(100% - 146px));min-height:42px;font-size:.82rem}
+  #lab[data-mode=study] #share-tools {top:3px}
+  #lab[data-mode=study] .parameters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #lab[data-mode=study] .param {gap:0 2px;font-size:.74rem;margin-bottom:0;line-height:1.3}
+  #lab[data-mode=study] .param output{display:block}
+  #lab[data-mode=study] .param button.lock {padding-inline:3px;min-width:47px;font-size:.73rem}
+  #lab[data-mode=study] #manual .actions {position:sticky;bottom:0;background:var(--cream);margin:0;padding-block:1px 3px;z-index:2}
+  #lab[data-mode=study] #manual .actions button {padding-inline:4px;font-size:.76rem}
+  #lab[data-mode=study] #dock {scroll-padding-bottom:53px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  #lab[data-mode=study] #dock {width:clamp(242px,39vw,287px)}
+  #lab[data-mode=study] .switches span{display:flex;align-items:center;justify-content:center;gap:2px}
+  #lab[data-mode=study] .switches small {font-size:.62rem}
+  #lab[data-mode=study] .switches input:checked + span b::after{margin-left:0}
+}
+@media(max-height:366px) and (orientation:landscape){
+  .large-controls #lab[data-mode=study] #dock {max-height:calc(100% - var(--nav-bottom,70px) - 43px)}
+  .large-controls #lab[data-mode=study] #dock :is(.switches span,.param input,.lock,#share-study,#manual summary) {min-height:35px}
+  #lab[data-mode=study] .filters {padding:37px 0 2px}
+  #lab[data-mode=study] #watch button {min-height:40px}
+}
