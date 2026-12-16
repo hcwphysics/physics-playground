@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#174953">
   <title>青羽島飛行實驗場｜拋體運動</title>
-  <link rel="stylesheet" href="flight-lab.css?v=motion4">
+  <link rel="stylesheet" href="flight-lab.css?v=studio1">
   <link rel="stylesheet" href="../../home/catalog-return.css?v=catalog-nav1">
   <script defer src="flight-scene.js"></script>
-  <script defer src="flight-lab.js?v=motion4"></script>
+  <script defer src="flight-lab.js?v=studio1"></script>
 </head>
 <body>
 <main id="lab" data-mode="trial">
@@ -30,6 +30,9 @@
   </header>
 
   <aside id="dock" aria-label="教師控制">
+    <div id="share-tools" hidden>
+      <button id="share-study" aria-live="polite" type="button" title="只分享初速率、角度、鎖定項目和標示，不包含記錄">複製實驗設定連結</button>
+    </div>
     <fieldset class="filters">
       <legend>軌跡標示</legend>
       <div class="switches">
@@ -38,6 +41,9 @@
         <label><input type="checkbox" data-show="time" checked><span><b>t</b><small>總飛行時間</small></span></label>
       </div>
     </fieldset>
+    <label id="manual-copy" hidden>請複製以下網址，連結只包含實驗設定。
+      <input id="study-link" type="url" readonly aria-label="實驗設定連結">
+    </label>
     <div id="watch" class="actions" hidden>
       <button type="button" id="pause">暫停</button>
       <button type="button" id="next-moment">下一步</button>

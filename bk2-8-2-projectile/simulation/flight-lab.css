@@ -190,3 +190,11 @@ details[open] > summary::after { content: "−"; }
 #watch button {flex:1;white-space:nowrap;padding:4px 5px}
 #watch #next-moment {background:var(--yellow)}
 #manual .actions {flex-wrap:wrap}
+#share-tools {position:absolute;top:5px;right:9px;z-index:2}
+#lab[data-mode=study] .filters legend {display:flex;align-items:center;min-height:40px;box-sizing:content-box}
+#share-study {min-height:38px;box-sizing:border-box;padding:3px 7px;border:1px solid #88b7ac;background:#e1f3e9;color:#144d4c;border-radius:8px;font-size:.83rem;font-weight:750;white-space:nowrap}
+@media(max-width:850px) {#share-study{font-size:.76rem;padding-inline:5px} #share-tools{right:7px}}
+@media(max-width:650px) and (orientation:portrait) {#share-study{font-size:.86rem;padding-inline:9px}}
+@media(max-height:480px) and (orientation:landscape) {#share-study{font-size:.7rem;padding-inline:3px} .filters legend{font-size:.8rem}}
+#manual-copy {display:block;margin-top:5px;font-size:.82rem;font-weight:600}
+#study-link {display:block;margin:5px 0 0;padding:6px;width:100%;min-width:0;border:1px solid var(--rim);border-radius:5px;font-size:16px;color:var(--ink)}

@@ -222,6 +222,7 @@ for (const clip of document.querySelectorAll(".film video")) {
 }
 
 Reveal.initialize({
+    scrollActivationWidth:null,
   width: 1440,
   height: 810,
   margin: 0,

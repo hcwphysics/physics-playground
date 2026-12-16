@@ -384,6 +384,7 @@
   reveal.on("fragmenthidden",updateFragmentView);
   for (const event of ["overviewshown","overviewhidden","paused","resumed"]) reveal.on(event,syncActivity);
   reveal.initialize({
+    scrollActivationWidth:null,
     width:1440,height:810,margin:0,minScale:.12,maxScale:2.25,center:false,
     controls:false,progress:true,hash:true,transition:"none",backgroundTransition:"none",
     keyboardCondition:event=>!event.target?.closest?.("input,button,textarea,select"),

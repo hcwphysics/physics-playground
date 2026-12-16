@@ -4,6 +4,25 @@
   const $=s=>document.getElementById(s);
   const prefDialog=$("preferences"), panel=$("preference-form");
   let booting=false, failed=false;
+  const pendulum=$("pendulum"), openPendulum=$("pendulum-tools");
+  function showCradle(show,focus=false) {
+    pendulum.hidden=!show;
+    openPendulum.setAttribute("aria-expanded",String(show));
+    if (focus) openPendulum.focus({preventScroll:true});
+  }
+  openPendulum.addEventListener("click",()=>showCradle(pendulum.hidden));
+  $("close-pendulum").addEventListener("click",()=>showCradle(false,true));
+  $("cradle-start").addEventListener("click",()=>player.start());
+  window.addEventListener("keydown",e=>{
+    if (e.key==="Escape" && !pendulum.hidden && !prefDialog.open){
+      e.preventDefault();showCradle(false,true);
+    }
+  },true);
+  window.addEventListener("pointerdown",e=>{
+    if (pendulum.hidden || pendulum.contains(e.target) || openPendulum.contains(e.target) || e.target.closest("#playground")) return;
+    showCradle(false);
+  },true);
+  window.addEventListener("hashchange",()=>showCradle(false));
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   const isDirectory=()=>["#lessons","#simulations"].includes(location.hash);
   let deferred=isDirectory();
@@ -71,13 +90,15 @@
     fail:()=>{
       failed=true;booting=false;$("stage").removeAttribute("data-live");
       $("motion").hidden=true;
-      if ($("pendulum-tools")) $("pendulum-tools").hidden=true;
+      showCradle(false);openPendulum.hidden=true;
       document.body.removeAttribute("data-animated");
     }
   };
   function update() {
     fill(); poster();fitPoster();
     const play=player.shouldPlay();
+    $("cradle-start").hidden=play;
+    $("cradle-buttons").hidden=!play || !$("stage").hasAttribute("data-live");
     $("motion").setAttribute("aria-pressed",String(!play));
     $("motion-label").textContent=play?"暫停動畫":"播放動畫";
     document.body.toggleAttribute("data-paused",!play);

@@ -260,3 +260,52 @@ body[data-paused] .book-list,body[data-reading] .book-list {background:var(--pap
   .catalogue .subtitle {margin-top:4px;min-height:33px}
   .book-list {margin-block:5px}
 }
+/* The popover leaves the balls free for touch or mouse input. */
+.stage #playground {touch-action:pinch-zoom}
+#playground[data-grab] {cursor:grab}
+#playground[data-grab="held"] {cursor:grabbing}
+.ground-tools,#pendulum-tools,.demo-top,.demo-state{display:flex;align-items:center}
+.ground-tools{gap:clamp(18px,2.4vw,40px)}
+#pendulum-tools {gap:8px;color:var(--ink);background:none;border:0;border-radius:6px;min-height:44px;padding:0 4px 0 0;cursor:pointer;font:600 14px var(--chinese)}
+#pendulum-tools:hover,#pendulum-tools[aria-expanded=true]{color:#102b89}
+.pendulum-mark {height:7px;width:7px;border-left:1px solid;border-top:1px solid;transform:translateY(2px) rotate(45deg);margin-left:3px}
+[aria-expanded=true] .pendulum-mark {transform:translateY(-2px) rotate(225deg)}
+#pendulum {position:fixed;z-index:6;pointer-events:auto;left:max(var(--side),env(safe-area-inset-left));bottom:calc(clamp(48px,8vh,70px) + env(safe-area-inset-bottom) + 10px);width:min(328px,calc(100vw - 2 * var(--side)));max-height:calc(100dvh - 95px);overflow:auto;background:#fffefb;border:1px solid #b4c4e8;border-radius:14px;box-shadow:0 10px 36px #17316c20;padding:6px 15px 9px;font:500 14px/1.6 var(--chinese);color:#16377c}
+.demo-top {gap:11px}
+.demo-top strong {font-size:18px;color:var(--ink)}
+.demo-top span,.demo-state span {font-size:12px;color:#526489}
+#pendulum p{margin:2px 0 13px}
+#pendulum button {font:600 14px var(--chinese);cursor:pointer;background:none;color:var(--ink);border:0;border-radius:7px;min-width:44px;min-height:44px;padding:0 8px}
+#pendulum #close-pendulum {margin-left:auto;margin-right:-9px;font:400 26px sans-serif}
+.demo-row {display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr;gap:5px}
+#pendulum .demo-row button,#pendulum #cradle-start {background:#edf2fc;padding:0 3px}
+#pendulum #cradle-start {width:100%;margin-bottom:6px}
+#pendulum button:hover,#pendulum .demo-row button:hover {background:#dde9fd}
+#pendulum button[aria-pressed=true],#pendulum .demo-row button[aria-pressed=true]:hover {background:var(--ink);color:white}
+#pendulum #loop-swing {font-size:13px;margin-right:-5px}
+#pendulum button:disabled {color:#7181a0;cursor:default}
+.demo-state {justify-content:space-between;margin-top:4px}
+html[data-no-dog] .ground-hint {display:none}
+@media(max-width:830px){.ground-hint {display:none}}
+@media(max-width:540px){#pendulum-tools{gap:5px;font-size:13px}#pendulum-tools svg{width:19px}}
+@media(max-aspect-ratio:1/1){
+  #pendulum {top:calc(clamp(59px,7.7vh,86px) + env(safe-area-inset-top) + 10px);bottom:auto}
+}
+@media(max-aspect-ratio:1/1) and (min-width:756px){
+  #pendulum {left:auto;right:max(var(--side),env(safe-area-inset-right));width:min(40vw,328px)}
+}
+@media(max-aspect-ratio:1/1) and (max-width:755px){
+  .sheet:has(#pendulum:not([hidden])) .intro{visibility:hidden}
+  #pendulum{left:50%;transform:translateX(-50%)}
+}
+@media(min-aspect-ratio:1/1) and (max-height:825px){
+  .sheet:not([data-directory]):has(#pendulum:not([hidden])) .intro{visibility:hidden}
+  .sheet:not([data-directory]) #pendulum {top:48%;bottom:auto;transform:translateY(-50%)}
+}
+@media(max-height:490px) and (min-aspect-ratio:1/1){
+  #pendulum{width:min(310px,46vw);bottom:52px;padding-inline:12px}
+  #pendulum button{font-size:12px}
+  #pendulum p{font-size:13px;line-height:1.45}
+  .demo-row{gap:3px}
+  #pendulum .demo-row button{min-width:0;padding:0}
+}

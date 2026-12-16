@@ -405,6 +405,7 @@
   });
 
   Reveal.initialize({
+    scrollActivationWidth:null,
     width: 1440,
     height: 810,
     minScale: 0.2,

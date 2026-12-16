@@ -1,0 +1,88 @@
+/* Shared teaching controls sit outside the Reveal transform, in CSS pixels. */
+:root {
+  --pp-face:"PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
+  --pp-top:max(7px,env(safe-area-inset-top,0px));
+  --pp-bottom:max(7px,env(safe-area-inset-bottom,0px));
+  --pp-right:max(10px,env(safe-area-inset-right,0px));
+  --pp-left:max(8px,env(safe-area-inset-left,0px));
+}
+.class-tools [hidden],#teaching-preferences [hidden],#ink-layer[hidden]{display:none!important}
+body .class-tools {
+  position:fixed;z-index:110;inset:auto var(--pp-right) var(--pp-bottom) auto;
+  display:flex;align-items:center;gap:5px;font-family:var(--pp-face);
+}
+body .class-tools--classic {right:max(126px,calc(var(--pp-right) + 110px))}
+.reveal .controls .navigate-left,.reveal .controls .navigate-right {min-width:44px;min-height:44px;touch-action:manipulation}
+body .class-tools button,#class-open,
+#class-preferences button,#class-notes button {
+  display:inline-flex;align-items:center;justify-content:center;
+  box-sizing:border-box;min-width:44px;min-height:44px;gap:5px;
+  border-radius:8px;border:1px solid #9fbcb7;
+  background:#fffefa;color:#164c54;padding:4px 10px;
+  font:650 15px/1.2 var(--pp-face);letter-spacing:0;
+  cursor:pointer;white-space:nowrap;touch-action:manipulation;
+}
+body .class-tools button[data-nav] {font-size:22px;padding:0}
+body .class-tools button:disabled,#class-preferences button:disabled {opacity:.53;cursor:default}
+body .class-tools button[aria-pressed=true],body .class-tools button[aria-expanded=true],
+#class-preferences button[aria-current],#class-preferences form button,#class-notes form button {
+  color:white;background:#166960;border-color:#166960
+}
+body .class-tools [data-pen][aria-pressed=true] {opacity:1}
+body .class-tools [data-pen="#a0392e"][aria-pressed=true]{background:#a0392e;border-color:#a0392e}
+body .class-tools [data-pen="#175e7a"][aria-pressed=true]{background:#175e7a;border-color:#175e7a}
+body .class-tools button:not(:disabled):hover,#class-open:hover,#class-preferences button:not(:disabled):hover,#class-notes button:hover {box-shadow:inset 0 0 0 2px #639d97}
+#class-open:focus-visible,#teaching-preferences :focus-visible,.class-tools :focus-visible,#class-notes :focus-visible{outline:3px solid #b9561e;outline-offset:2px}
+body .class-tools .tool-menu {position:absolute;bottom:52px;right:0;display:flex;gap:5px;white-space:nowrap;padding:7px;border-radius:11px;border:1px solid #b5cfca;background:#f9f8f2;box-shadow:0 6px 18px #0d313623}
+body .class-tools #timer {padding:5px 9px;border-radius:7px;background:#164c54;color:white;font:700 21px/1.3 var(--pp-face);font-variant-numeric:tabular-nums}
+body #ink-layer {position:fixed;inset:0;z-index:105;width:100%;height:100%;pointer-events:none;touch-action:none;cursor:crosshair}
+body #ink-layer.active{pointer-events:auto}
+#class-open {position:fixed;z-index:111;bottom:var(--pp-bottom);left:var(--pp-left)}
+#class-preferences,#class-notes {
+  position:fixed;inset:0;margin:auto;
+  width:min(396px,calc(100vw - 28px));max-height:calc(100vh - 34px);max-height:calc(100dvh - 34px);
+  box-sizing:border-box;padding:0 20px 15px;overflow:auto;overscroll-behavior:contain;
+  border:1px solid #bad2cd;border-radius:16px;background:#fffefa;color:#153f43;
+  box-shadow:0 18px 70px #0c3e4633;letter-spacing:0;font:500 16px/1.55 var(--pp-face);
+}
+#class-preferences::backdrop,#class-notes::backdrop{background:#10313752;backdrop-filter:blur(3px)}
+#class-preferences form,#class-notes form,#class-preferences label {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#class-preferences form,#class-notes form {position:sticky;top:0;background:#fffefa;min-height:63px;z-index:1;font-size:20px;border-bottom:1px solid #c6d9d4}
+#class-preferences label{min-height:45px;cursor:pointer;font-weight:650;margin-top:7px}
+#class-preferences p {font-size:14px;color:#456566;margin:0 0 9px}
+#class-preferences #class-status {margin:8px 0 0;color:#9a3725}
+#class-preferences #class-status:empty{display:none}
+#class-preferences [role=switch] {appearance:none;-webkit-appearance:none;position:relative;width:44px;height:26px;border:0;background:#7d9496;border-radius:14px;cursor:pointer;margin:0;flex-shrink:0}
+#class-preferences [role=switch]:checked {background:#166960}
+#class-preferences [role=switch]::before {content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 1px 3px #14344440}
+#class-preferences [role=switch]:checked::before {left:21px}
+#class-preferences #erase-deck {margin-top:3px;color:#933522;border-color:#d4b2aa}
+#class-details {margin-top:16px;border-top:1px solid #c6d9d4;padding-top:13px}
+#class-links {display:flex;gap:5px;flex-wrap:wrap}
+#class-preferences .class-keys {font-size:13px;margin:13px 0 0}
+#class-notes {width:min(540px,calc(100vw - 28px))}
+#class-notes>div {margin-top:12px;white-space:pre-line}
+html[data-project] .slides .meta > span:first-child,
+html[data-project] .slides .meta .deck-map,html[data-project] .slides .meta .overview-links,
+html[data-project] .slides .meta nav[aria-label="本章欄位"],
+html[data-project] .reveal .slide-number {visibility:hidden!important;pointer-events:none}
+html[data-project] .class-tools #place {display:none}
+html[data-project] #class-open {background:#185f5a;color:white;border-color:#185f5a}
+@media(max-width:700px){
+  body .class-tools {gap:3px}
+  .class-tools #place,#class-open span {display:none}
+  #class-open {width:44px;padding:0}
+  body .class-tools button {padding-inline:7px}
+  body .class-tools #timer {position:fixed;left:var(--pp-left);bottom:calc(53px + var(--pp-bottom))}
+}
+@media(max-width:520px) {
+  body .class-tools #draw-toggle,body .class-tools #time-toggle,body .class-tools #notes-toggle {position:fixed;top:var(--pp-top);min-width:50px}
+  body .class-tools #draw-toggle{right:calc(108px + var(--pp-right))}
+  body .class-tools #time-toggle{right:calc(54px + var(--pp-right))}
+  body .class-tools #notes-toggle{right:var(--pp-right)}
+  body .class-tools .tool-menu {position:fixed;top:calc(51px + var(--pp-top));bottom:auto;right:var(--pp-right);max-width:calc(100vw - 30px);overflow:auto}
+  body .class-tools #timer {bottom:var(--pp-bottom);left:calc(52px + var(--pp-left));font-size:17px;padding-inline:6px}
+}
+@media(max-width:330px){body .class-tools #timer{bottom:calc(50px + var(--pp-bottom));left:var(--pp-left)}}
+html[data-pp-speaker] :is(#teaching-preferences,.class-tools,#ink-layer){display:none!important}
+@media print {#teaching-preferences,.class-tools,#ink-layer,#class-notes {display:none!important}}

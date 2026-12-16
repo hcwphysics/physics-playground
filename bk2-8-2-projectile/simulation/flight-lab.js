@@ -92,6 +92,8 @@ function announce(text, landed = false) {
 }
 function updateControls() {
   const setting = activity();
+  el('share-tools').hidden=mode!=='study';
+  el('share-study').disabled=Boolean(drag);
   for (const key of ['speed', 'angle']) {
     const input = el(key), value = setting[key];
     const formatted = key === 'speed' ? value.toFixed(1) : String(value);
@@ -498,6 +500,7 @@ function releaseDrag(restore) {
   if (!drag) return;
   const saved=drag; drag=null;
   if (restore) Object.assign(activity(),{ speed:saved.speed, angle:saved.angle });
+  else if (mode==='study') syncStudyUrl();
   if (canvas.hasPointerCapture(saved.id)) canvas.releasePointerCapture(saved.id);
 }
 function cancelInteraction() {
@@ -659,15 +662,84 @@ canvas.addEventListener('keydown',event => {
     event.preventDefault(); if (flight?.stepping) nextMoment(); else if (flight) pause(); else launch();
   }
 });
+// A shared setup has exactly four inputs. Scores, shot history and temporary
+// drawings never enter the URL. A parent presentation keeps its own hash.
+const setupKeys=['u','angle','lock','show'];
+const shareStudy=el('share-study'), manualCopy=el('manual-copy');
+const copyLabel=shareStudy.textContent;
+let shareNotice=0;
+function studyPreset(params){
+  const s=modes.study;
+  function number(key,control,fallback) {
+    const raw=params.get(key), slider=el(control);
+    if (!raw || !/^\d{1,2}(?:\.\d)?$/.test(raw)) return fallback;
+    const value=Number(raw), min=+slider.min, max=+slider.max;
+    return value>=min && value<=max && Number.isInteger((value-min)/Number(slider.step)) ? value:fallback;
+  }
+  s.speed=number('u','speed',12);s.angle=number('angle','angle',45);
+  const lock=params.get('lock');
+  s.lock=lock==='none'?null:lock==='speed'?'speed':'angle';
+  const show=params.get('show');
+  const visible=show==='none'?'':/^(H|R|t|HR|Ht|Rt|HRt)$/.test(show)?show:'HRt';
+  for (const box of filters)box.checked=visible.includes(quantities[box.dataset.show].symbol);
+}
+function setStudyQuery(url) {
+  const s=modes.study;
+  const visible=filters.filter(box=>box.checked).map(box=>quantities[box.dataset.show].symbol).join('');
+  url.searchParams.set('u',s.speed);
+  url.searchParams.set('angle',s.angle);
+  url.searchParams.set('lock',s.lock||'none');
+  url.searchParams.set('show',visible||'none');
+  return url;
+}
+function syncStudyUrl(){
+  clearTimeout(shareNotice);
+  manualCopy.hidden=true;shareStudy.textContent=copyLabel;
+  if (embedded || modeFromHash()!==mode || location.protocol==='file:')return;
+  const url=new URL(location.href);
+  if(mode==='study')setStudyQuery(url);
+  else for(const key of setupKeys)url.searchParams.delete(key);
+  if (url.href!==location.href)try {history.replaceState(history.state,'',url.href);} catch {}
+}
+function studyLink(){
+  // A file:// path on the teacher's PC cannot be opened by a student's iPad.
+  const url=location.protocol==='file:' ?
+    new URL('https://hcwphysics.github.io/physics-playground/bk2-8-2-projectile/simulation/flight-lab.html') :
+    new URL('./flight-lab.html',location.href);
+  url.searchParams.set('v','studio1');url.hash='study';
+  return setStudyQuery(url).href;
+}
+shareStudy.addEventListener('click',async()=>{
+  if (mode!=='study')return;
+  syncStudyUrl();
+  const link=studyLink();
+  try {
+    await navigator.clipboard.writeText(link);
+    if(mode!=='study'||studyLink()!==link)return;
+    shareStudy.textContent='✓ 已複製設定連結';
+    shareNotice=setTimeout(()=>{shareStudy.textContent=copyLabel;},2600);
+  } catch {
+    if(mode!=='study'||studyLink()!==link)return;
+    manualCopy.hidden=false;
+    const field=el('study-link');
+    field.value=link;field.focus();field.select();field.setSelectionRange(0,link.length);
+  }
+});
+el('study-link').addEventListener('click',e=>e.target.select());
 for (const key of ['speed','angle']) el(key).addEventListener('input',() => {
   replayLanded=false;
   activity()[key]=el(key).valueAsNumber; updateControls(); draw();
+  if(mode==='study')syncStudyUrl();
 });
 for (const button of locks) button.addEventListener('click',() => {
   const setting=activity(), key=button.dataset.lock;
   setting.lock=setting.lock===key ? null : key; updateControls();
+  syncStudyUrl();
 });
-for (const checkbox of filters) checkbox.addEventListener('change',render);
+for (const checkbox of filters) checkbox.addEventListener('change',()=>{
+  if(mode==='study')syncStudyUrl();
+  render();
+});
 function showMode(nextMode) {
   if (mode === nextMode) return;
   cancelInteraction(); mode=nextMode; selected=null;
@@ -677,6 +749,7 @@ function showMode(nextMode) {
   el('manual').open=mode!=='trial';
   el('records').open=!compactPanels.matches;
   announce(mode==='study' ? '鎖定一項發射設定，每次只改另一項。' : '');
+  syncStudyUrl();
   render();
 }
 function modeFromHash() {
@@ -777,5 +850,6 @@ world.addEventListener('webglcontextlost',event => { event.preventDefault(); dra
 world.addEventListener('webglcontextrestored',() => { resize(); });
 new ResizeObserver(resize).observe(canvas);
 const initialMode = modeFromHash();
+if (initialMode==='study') studyPreset(new URLSearchParams(location.search));
 if (initialMode !== mode) showMode(initialMode);
 else render();

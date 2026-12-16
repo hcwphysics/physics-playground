@@ -361,6 +361,7 @@
     sync();
   });
   Reveal.initialize({
+    scrollActivationWidth:null,
     width:1440,height:810,margin:0,minScale:.2,maxScale:2.5,center:false,
     controls:true,controlsBackArrows:'visible',slideNumber:'c/t',progress:true,
     hash:true,transition:'none',backgroundTransition:'none',
