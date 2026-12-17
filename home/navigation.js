@@ -7,6 +7,31 @@
   const active = () => panels.find(p => "#" + p.id === location.hash);
   const key = panel => "playground.last." + panel.id;
   const slug = link => link?.getAttribute("href")?.split("/")[0];
+  const lessons=document.getElementById("lessons"), simulations=document.getElementById("simulations");
+  const labRows=[...simulations.querySelectorAll(".entries li")];
+  const bookId=el=>el.closest("details").querySelector(".book-number").textContent;
+  const topic=el=>el.querySelector(".topic").textContent;
+  // Keep the source order for the remaining labs. A chapter number alone
+  // isn't unique across books, and the orbital lab has its own URL.
+  function showLabs(entry) {
+    const lesson=read(lessons)?.entry;
+    const link=lesson && [...lessons.querySelectorAll(".entries a")].find(a=>slug(a)===lesson);
+    const match=labRows.find(row=>entry ? slug(row.querySelector("a"))===entry :
+      link && bookId(row)===bookId(link) && topic(row)===topic(link));
+    const previous=simulations.querySelector(".related-lab");
+    if(previous && previous!==match){
+      previous.classList.remove("related-lab");
+      const list=previous.parentElement;
+      list.append(...labRows.filter(row=>row.parentElement===list));
+    }
+    const ready=simulations.querySelectorAll("details:not(.coming)");
+    if(match){
+      match.parentElement.prepend(match);
+      match.classList.add("related-lab");
+      for(const book of ready)book.open=book.contains(match);
+      simulations.querySelector(".book-list").scrollTop=0;
+    }else if(ready.length===1)ready[0].open=true;
+  }
   function read(panel) {
     if (!enabled()) return null;
     try { return JSON.parse(sessionStorage.getItem(key(panel))); } catch { return null; }
@@ -59,6 +84,11 @@
         return;
       }
       if (entry || !panel.querySelector("details[open]")) restore(panel, entry);
+      if(panel===simulations)showLabs(entry);
+      if(panel===lessons && entry){
+        const link=[...lessons.querySelectorAll(".entries a")].find(a=>slug(a)===entry);
+        if(link)remember(lessons,link);
+      }
       if (entry) {
         url.searchParams.delete("entry");
         try { history.replaceState(history.state, "", url.href); } catch {}
@@ -105,6 +135,16 @@
         book.classList.add("coming");
       }
     }
+    if(panel===simulations){
+      const future=books.filter(b=>b.classList.contains("coming"));
+      if(future.length){
+        const line=document.createElement("p"),names=document.createElement("span");
+        line.className="soon";
+        line.textContent="準備中";
+        names.textContent=future.map(book=>book.querySelector(".book-number").nextSibling.textContent.trim()).join("、");
+        line.append(names);list.append(line);
+      }
+    }
     let rows=[],current=null,frame=0;
     function measure() {
       frame=0;
@@ -112,7 +152,7 @@
       if (!opened || !panel.offsetWidth) {
         info.hidden=true; current=null;list.removeAttribute("data-more");return;
       }
-      if (opened!==current) {
+      if (opened!==current || rows[0]!==opened.querySelector(".entries a")) {
         rows=[...opened.querySelectorAll(".entries a")];
         const chapters=new Set();
         jump.replaceChildren(new Option("跳至章節",""));
@@ -131,7 +171,8 @@
         const b=row.getBoundingClientRect();
         if (b.top+b.height*.5>=top && b.top+b.height*.5<=r.bottom) {if (!first) first=i+1;last=i+1;}
       }
-      count.textContent=first===last?first+" / "+rows.length:first+"–"+last+" / "+rows.length;
+      count.textContent=first===1 && last===rows.length ? "" :
+        (first===last?first:first+"–"+last)+" / "+rows.length;
       list.toggleAttribute("data-more",list.scrollHeight-list.clientHeight-list.scrollTop>4);
     }
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure);};

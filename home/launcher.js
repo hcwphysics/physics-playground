@@ -77,10 +77,10 @@
     if (!still.hasAttribute("src")) still.src="home/shiba-still.webp?v=shiba-front3";
     // Keep the still in front while WebGL is deferred or unavailable.
     const list=document.querySelector(".catalogue:target .book-list")?.getBoundingClientRect();
-    const left=list && !portrait.matches ? list.right+1.45*unit : innerWidth*.204;
+    const left=list && !portrait.matches ? list.right+1.45*unit : innerWidth*(portrait.matches ? .238 : .353);
     Object.assign(still.style,{
       width:4.4*unit+"px",left:Math.min(left,innerWidth-1.45*unit)+"px",
-      top:Math.min(innerHeight*.829,innerHeight-46-.55*unit)+"px"
+      top:Math.min(innerHeight*(portrait.matches ? .830 : .792),innerHeight-46-.55*unit)+"px"
     });
   }
   new ResizeObserver(fitPoster).observe(table);
@@ -108,7 +108,7 @@
     if (!booting && play && !failed) {
       booting=true;
       const script=document.createElement("script");
-      script.src="home/playground.js?v=shiba-hop1";script.onerror=player.fail;
+      script.src="home/playground.js?v=quiet1";script.onerror=player.fail;
       document.head.append(script);
     }
     window.dispatchEvent(new Event("playground-sync"));

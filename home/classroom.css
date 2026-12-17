@@ -59,6 +59,9 @@ body #ink-layer.active{pointer-events:auto}
 #class-preferences #erase-deck {margin-top:3px;color:#933522;border-color:#d4b2aa}
 #class-details {margin-top:16px;border-top:1px solid #c6d9d4;padding-top:13px}
 #class-links {display:flex;gap:5px;flex-wrap:wrap}
+#class-lab {display:flex;align-items:center;min-height:44px;color:#105b56;
+  font-weight:650;text-underline-offset:4px;border-bottom:1px solid #c6d9d4}
+#class-lab:focus-visible {outline:2px solid #166960;outline-offset:1px}
 #class-preferences .class-keys {font-size:13px;margin:13px 0 0}
 #class-notes {width:min(540px,calc(100vw - 28px))}
 #class-notes>div {margin-top:12px;white-space:pre-line}

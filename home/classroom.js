@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const root=document.documentElement, prefs=window.PlaygroundPrefs;
+  const {classLab,labName}=document.currentScript?.dataset || {};
   const byId=id=>document.getElementById(id);
   const storageKey="pp.ink."+location.pathname.replace(/(?:index\.html)?$/,"");
   const hasSlides=()=>window.Reveal?.getCurrentSlide?.();
@@ -76,6 +77,15 @@
       </dialog>`;
     document.body.append(host);
     const modal=byId("class-preferences"), open=byId("class-open"), erase=byId("erase-deck");
+    const shortcut=document.createElement("a");
+    if(classLab){
+      shortcut.id="class-lab";
+      shortcut.target="_blank";
+      shortcut.rel="noopener";
+      shortcut.textContent="開啟實驗 · "+labName+" ↗";
+      shortcut.setAttribute("aria-label","另開分頁啟動實驗："+labName);
+      modal.querySelector("form").after(shortcut);
+    }
     const project=byId("project-mode"), ink=byId("keep-ink");
     const classic=!!document.querySelector(".class-tools--classic");
     if(classic)byId("project-explain").textContent="暫時隱藏頁碼，保留教學內容、動畫和翻頁鍵。";
@@ -92,6 +102,12 @@
     }
     function references(){
       const slide=hasSlides(), links=byId("class-links");
+      if(classLab){
+        const lab=new URL(classLab,document.baseURI);
+        // Prefer the slide's own activity, e.g. trial, study or challenge.
+        const activity=slide?.querySelector("a.lab-open");
+        shortcut.href=activity && activity.pathname===lab.pathname ? activity.href : lab.href;
+      }
       links.replaceChildren();
       const source=slide?.querySelector(".meta > span:first-child, .source-ref")?.textContent || "";
       const locationText=byId("place")?.textContent || document.querySelector(".reveal .slide-number")?.textContent || "";
